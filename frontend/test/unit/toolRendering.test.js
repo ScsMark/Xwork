@@ -999,6 +999,84 @@ test('失败工具保留工具图标与明确的失败文字，未知工具使�
   }
 })
 
+test('操作状态查询从实时和历史回执展示结果未知及设备原因', async () => {
+  const receipt = {
+    operation_id: 'op-fixture', status: 'outcome_unknown', result: {},
+    error: { code: 'outcome_unknown', message: 'The operation will not be replayed',
+      cause: { code: 'execution_unconfirmed', message: 'The device could not confirm execution' } }
+  }
+  for (const fields of [
+    { status: 'error', error_message: JSON.stringify(receipt), tool_call_result: { content: JSON.stringify(receipt) } },
+    { result: [{ type: 'text', text: JSON.stringify(receipt) }] }
+  ]) {
+    const html = await render(ToolCallRenderer, {
+      toolCall: { name: 'operation_status', args: { operation_id: 'op-fixture', wait_seconds: 10 }, ...fields },
+      defaultExpanded: true
+    })
+    const [visible, raw] = html.split('<details')
+    assert.match(visible, /查看操作状态/)
+    assert.match(visible, /执行结果未知/)
+    assert.doesNotMatch(visible, /执行失败|outcome_unknown/)
+    assert.match(visible, /The operation will not be replayed/)
+    assert.match(visible, /The device could not confirm execution/)
+    assert.match(raw, /原始结果/)
+    assert.doesNotMatch(raw, /^[^>]*\bopen/)
+  }
+})
+
+test('操作状态仅保留终态回执时仍折叠原始结果', async () => {
+  const html = await render(ToolCallRenderer, {
+    toolCall: { name: 'operation_status', status: 'error', result: { status: 'outcome_unknown' } },
+    defaultExpanded: true
+  })
+  assert.match(html.split('<details')[0], /执行结果未知/)
+  assert.match(html, /<details[^>]*><summary[^>]*>原始结果/)
+})
+
+test('操作状态查询展示进行中与终态的结果', async () => {
+  for (const [receipt, expected] of [
+    [{ status: 'dispatched', output: { stdout: 'partial output' } }, ['操作处理中', 'partial output']],
+    [{ status: 'executed', result: { steps_completed: 2, value: 'script output' } }, ['操作已执行', '已完成 2 个步骤', 'script output']],
+    [{ status: 'executed', result_available: false }, ['操作结果已过期']],
+    [{ status: 'refused', error: { message: 'Access denied' } }, ['操作被拒绝', 'Access denied']],
+    [{ status: 'cancelled' }, ['操作已取消']]
+  ]) {
+    const html = await render(ToolCallRenderer, {
+      toolCall: { name: 'operation_status', result: receipt }, defaultExpanded: true
+    })
+    const visible = html.split('<details')[0]
+    for (const text of expected) assert.ok(visible.includes(text), text)
+  }
+})
+
+test('取消设备操作区分已请求、已取消与结果未知', async () => {
+  for (const [receipt, expected] of [
+    [{ status: 'cancel_requested' }, '已请求取消'],
+    [{ status: 'cancelled', error: { code: 'operation_cancelled', message: '脚本已停止' } }, '操作已取消'],
+    [{ status: 'refused' }, '操作被拒绝'],
+    [{ status: 'outcome_unknown', error: { message: '请核对设备' } }, '执行结果未知']
+  ]) {
+    const html = await render(ToolCallRenderer, {
+      toolCall: { name: 'operation_cancel', result: [{ type: 'text', text: JSON.stringify(receipt) }] },
+      appearance: 'timeline', defaultExpanded: true
+    })
+    const visible = html.split('<details')[0]
+    assert.match(visible, /取消设备操作/)
+    assert.match(visible, /lucide-square/)
+    assert.ok(visible.includes(expected), expected)
+    if (receipt.status !== 'cancelled') assert.doesNotMatch(visible, /操作已取消/)
+    if (receipt.status === 'cancelled') {
+      assert.match(visible, /脚本已停止/)
+      assert.match(visible, /tool-status-icon--completed/)
+    }
+    if (receipt.status === 'refused') assert.match(visible, /tool-status-icon--error/)
+    if (receipt.status === 'outcome_unknown') {
+      assert.match(visible, /请核对设备/)
+      assert.doesNotMatch(visible, /tool-status-icon--completed/)
+    }
+  }
+})
+
 test('设备命令状态展示已结束和运行中输出，并保留超时与截断提示', async () => {
   for (const [receipt, expected, label] of [
     [{ status: 'executed', result: { stdout: 'done-output', stderr: '', exit_code: 0 }, output_truncated: true }, ['done-output', '输出已截断'], '命令已结束'],
