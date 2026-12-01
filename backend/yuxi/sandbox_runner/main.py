@@ -88,7 +88,7 @@ async def _expiry_loop() -> None:
 
 
 app = FastAPI(
-    title="Yuxi sandbox runner",
+    title="XWork sandbox runner",
     docs_url=None,
     redoc_url=None,
     openapi_url=None,

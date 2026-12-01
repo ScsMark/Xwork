@@ -55,7 +55,7 @@
           <a-alert
             v-else-if="data.state === 'login_required'"
             type="info"
-            :message="`使用 Yuxi 账户登录 aBridge，确认对 Yuxi 的连接授权后刷新设备。${grantScope}`"
+            :message="`使用平台账户登录 aBridge，确认对平台的连接授权后刷新设备。${grantScope}`"
             show-icon
           />
           <template v-else>

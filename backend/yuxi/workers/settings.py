@@ -22,7 +22,7 @@ def worker_max_jobs() -> int:
 
 
 class WorkerSettings:
-    """为 ARQ 提供 Yuxi 任务、并发和生命周期配置。"""
+    """为 ARQ 提供平台任务、并发和生命周期配置。"""
 
     functions = [
         func(process_agent_run, timeout=RUN_TIMEOUT_SECONDS + 30, keep_result=0),

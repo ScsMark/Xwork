@@ -1,4 +1,4 @@
-"""拥有 Yuxi 的 ARQ 领取适配，执行与恢复协议仍由 ARQ 管理。"""
+"""拥有 平台的 ARQ 领取适配，执行与恢复协议仍由 ARQ 管理。"""
 
 from arq.worker import Worker, get_kwargs
 

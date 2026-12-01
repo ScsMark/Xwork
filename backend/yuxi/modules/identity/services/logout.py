@@ -1,4 +1,4 @@
-"""当前 Yuxi 凭据退出，不操作认证中心的共享会话。"""
+"""当前平台凭据退出，不操作认证中心的共享会话。"""
 
 from datetime import UTC, datetime
 

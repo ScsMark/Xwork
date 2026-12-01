@@ -1,12 +1,12 @@
 # ARCHITECTURE.md
 
-本文档是 Yuxi 的代码地图，只描述相对稳定的系统边界、目录职责、核心运行链路和架构不变量。它用于帮助贡献者判断“一个改动应该落在哪里”，不替代具体模块文档、测试规范或源码注释。
+本文档是 平台 的代码地图，只描述相对稳定的系统边界、目录职责、核心运行链路和架构不变量。它用于帮助贡献者判断“一个改动应该落在哪里”，不替代具体模块文档、测试规范或源码注释。
 
 修改不熟悉的模块前，先阅读对应章节，再使用符号搜索定位具体类型、函数和路由。开发与运行拓扑始终以 `docker-compose.yml` 为准。
 
 ## 鸟瞰
 
-Yuxi 是一个面向 RAG、知识图谱和多智能体工作流的知识库平台。用户通过 Vue 前端管理智能体、知识库、模型、工具、Skills、插件、MCP 与协作会话；前端通过 `/api` 调用 FastAPI；后端服务层协调 PostgreSQL、Redis、MinIO、Milvus、Neo4j、LangGraph 和沙盒。
+平台 是一个面向 RAG、知识图谱和多智能体工作流的知识库平台。用户通过 Vue 前端管理智能体、知识库、模型、工具、Skills、插件、MCP 与协作会话；前端通过 `/api` 调用 FastAPI；后端服务层协调 PostgreSQL、Redis、MinIO、Milvus、Neo4j、LangGraph 和沙盒。
 
 普通智能体消息先在 PostgreSQL Input 中保存原始内容，Receipt 保存幂等接收事实。调度器消费就绪输入时原子创建正式 Message、Turn 与首个 Run；steer 优先于 follow-up，运行中在安全边界接续当前 Turn。人工等待恢复沿用当前 Turn，产生下一段 Run。消费事务提交后，pending Run 通过 Redis/ARQ 交给独立 worker 执行。Redis Stream 保存短期增量，PostgreSQL 保存执行和业务终态，前端分别显示待处理队列和正式消息历史。
 
@@ -32,7 +32,7 @@ API 在 `/api/mcp` 提供只读知识库 MCP，与 HTTP API 共用进程和端�
 
 `modules/identity` 另提供可选的 OIDC 身份签发端，限定显式登记的静态客户端，复用当前有效人类用户完成登录，使用独立持久 RSA 密钥。
 
-可选 aBridge 集成通过 OIDC 接收 Yuxi 身份。Yuxi 的 aBridge 接入位于 `modules/extensions/plugins/abridge`。Web 设备管理、Public API 托管浏览器和系统配置装配直接使用包内对应模块。智能体加载 `abridge` 插件后获得设备提示和 MCP 工具。aBridge 拥有外部身份映射及设备授权。每次 MCP 出站按当前用户签发最长一分钟的专用委托，不保存个人 refresh token。部署装配和失效边界见 [aBridge 接入](docs/advanced/abridge.md)。
+可选 aBridge 集成通过 OIDC 接收 平台 身份。平台 的 aBridge 接入位于 `modules/extensions/plugins/abridge`。Web 设备管理、Public API 托管浏览器和系统配置装配直接使用包内对应模块。智能体加载 `abridge` 插件后获得设备提示和 MCP 工具。aBridge 拥有外部身份映射及设备授权。每次 MCP 出站按当前用户签发最长一分钟的专用委托，不保存个人 refresh token。部署装配和失效边界见 [aBridge 接入](docs/advanced/abridge.md)。
 
 ## 后端代码地图
 
@@ -45,7 +45,7 @@ API 在 `/api/mcp` 提供只读知识库 MCP，与 HTTP API 共用进程和端�
 - `bootstrap/api.py` 装配 API 必需与可选组件；`infrastructure/postgres/models.py` 显式注册分域 ORM，维持 business 与 knowledge 两套 metadata。
 - `bootstrap/app.py` 是 app-init 入口，调用 `migrations/main.py` 的空库初始化与各域共享内容同步；`migrations/schema.py` 拥有 DDL；`infrastructure/postgres/schema.py` 向 API/worker 提供只读版本检查。
 
-Yuxi 默认交付完整知识能力。部署开关 `YUXI_KNOWLEDGE_ENABLED` 由启动装配读取；显式关闭时 API 不装配知识库、图谱、评估及知识视图入口，discovery 宣告知识能力关闭，worker 暂停知识作业派发和投影清理，保留持久数据与待执行意图。内置 Skill 文件保留，知识工具不进入可用目录，会话知识选择保留，普通聊天保持可用。Compose 切换方式由[部署指南](docs/advanced/deployment.md)维护。聊天附件仅在真实解析动作发生时加载 parser。
+平台 默认交付完整知识能力。部署开关 `YUXI_KNOWLEDGE_ENABLED` 由启动装配读取；显式关闭时 API 不装配知识库、图谱、评估及知识视图入口，discovery 宣告知识能力关闭，worker 暂停知识作业派发和投影清理，保留持久数据与待执行意图。内置 Skill 文件保留，知识工具不进入可用目录，会话知识选择保留，普通聊天保持可用。Compose 切换方式由[部署指南](docs/advanced/deployment.md)维护。聊天附件仅在真实解析动作发生时加载 parser。
 
 ### 业务模块
 
@@ -119,7 +119,7 @@ Yuxi 默认交付完整知识能力。部署开关 `YUXI_KNOWLEDGE_ENABLED` 由�
 - `pending` Run 是持久化投递意图；`running` / `cancel_requested` Run 必须由唯一 attempt lease 拥有。Heartbeat 只能由当前 owner 续租，终态或 retry publication 清除 lease，过期 ownership 不能被另一个执行者静默接管。
 - Turn 结果以 `result_run_id` 指向的顶层 Run 及其 `output_message_id` 为权威；消息、事件和 artifact 均绑定明确的 Input/Turn/Run，禁止从未完成、其他 Turn 的子 Run 或相邻 Run 猜测输出。每个子任务的 Turn 结果只属于自身 Run。
 - `/api/system/health` 只表达 API 进程 liveness；Compose 以 `/api/system/ready` 判断启动完成、PostgreSQL/Redis 可用且存在完成启动的兼容 worker。worker 同时续租短 TTL ARQ 消费健康、AgentRun lease reconciliation 与 后台作业 reconciliation 成功事实；持久 key、超长 TTL、错误 Redis DSN 或持续无法收敛失联执行都不能维持 readiness。业务正确性仍由真实链路测试证明。
-- Yuxi 数据库空库 Schema 由 `app-init` 在 PostgreSQL advisory lock 内初始化并记录 business/knowledge 域版本，历史结构升级由显式离线迁移执行；API 与 worker 不建表或同步发布内置定义，并在任一域版本缺失、过旧或过新时拒绝启动；各自保留真实环境配置校验、连接和缓存初始化、运行恢复与 readiness。
+- 平台 数据库空库 Schema 由 `app-init` 在 PostgreSQL advisory lock 内初始化并记录 business/knowledge 域版本，历史结构升级由显式离线迁移执行；API 与 worker 不建表或同步发布内置定义，并在任一域版本缺失、过旧或过新时拒绝启动；各自保留真实环境配置校验、连接和缓存初始化、运行恢复与 readiness。
 - app-init 在同一 PostgreSQL advisory lock 内同步代码拥有的共享定义与内置 Skill 文件，任一步骤失败均阻止 API/worker 启动；内置 MCP 定义同步只处理本地发布内容，外部 MCP 的连接与调用按启用状态执行。
 - 跨 repository 的身份管理用例只有一个 service 事务 Owner；Department 与 User 同一提交。API Key 由独立服务端主密钥和客户端幂等 ID 确定性派生，只保存 hash；原始创建意图使用不可变指纹校验，撤销保留 request-id tombstone，同一请求可恢复响应但不能复活已撤销凭据。
 - 前端 API 调用集中在 `frontend/src/apis`，组件不要散落拼接普通 HTTP 接口。

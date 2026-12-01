@@ -48,7 +48,7 @@ class KnowledgeMCP:
         """以现有 Schema 注册固定只读工具并创建无状态传输。"""
         self.authenticate_api_key = authenticate_api_key
         self.server = Server(
-            "Yuxi Knowledge",
+            "XWork Knowledge",
             instructions=(
                 "只读知识库检索：先 list_kbs，根据名称与描述选择 kb_id；"
                 "查找内容用 query_kb，kb_id 可传单个 ID 或多个 ID 的数组；查找文件名或浏览文件用 search_file。"

@@ -1,7 +1,7 @@
 <template>
   <main class="provider-view">
     <section class="provider-panel" aria-live="polite">
-      <h1>使用 Yuxi 登录</h1>
+      <h1>使用平台账号登录</h1>
       <template v-if="errorMessage">
         <a-alert type="error" :message="errorMessage" show-icon />
         <a-button @click="authorize">重试</a-button>

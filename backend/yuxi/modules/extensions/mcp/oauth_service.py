@@ -366,7 +366,7 @@ class MCPOAuthService:
             metadata["registration_endpoint"],
             origins={origin(config.issuer_url)},
             json={
-                "client_name": "Yuxi",
+                "client_name": "XWork",
                 "redirect_uris": [callback],
                 "grant_types": ["authorization_code", "refresh_token"],
                 "response_types": ["code"],

@@ -37,7 +37,7 @@ async def initialize_schema(manager: PostgresManager) -> None:
         await require_workspace_schema(manager)
         return
     if versions:
-        raise RuntimeError(f"Unsupported Yuxi schema versions: {versions}; required {current}")
+        raise RuntimeError(f"Unsupported schema versions: {versions}; required {current}")
 
     await _require_empty_database(manager)
     try:
@@ -79,4 +79,4 @@ async def _require_empty_database(manager: PostgresManager) -> None:
         rows = await conn.execute(text("SELECT tablename FROM pg_tables WHERE schemaname = current_schema()"))
         existing = owned_tables.intersection(rows.scalars().all())
     if existing:
-        raise RuntimeError(f"Fresh Yuxi schema requires an empty database; found {', '.join(sorted(existing))}")
+        raise RuntimeError(f"Fresh schema requires an empty database; found {', '.join(sorted(existing))}")

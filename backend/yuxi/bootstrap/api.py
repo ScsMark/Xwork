@@ -96,7 +96,7 @@ async def startup(app: FastAPI) -> None:
     ░██      ░█████░██ ░██    ░██ ░██  v{get_version()}
 
     """)
-    logger.info("Yuxi backend startup complete")
+    logger.info("平台后端启动完成")
 
 
 async def shutdown_component(name: str, operation: Callable[[], object]) -> None:

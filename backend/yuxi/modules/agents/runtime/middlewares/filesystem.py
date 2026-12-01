@@ -3,7 +3,7 @@
 from deepagents.backends import CompositeBackend
 from deepagents.middleware.filesystem import TOOLS_EXCLUDED_FROM_EVICTION, FilesystemMiddleware, FsToolName
 
-# Yuxi 在 DeepAgents 内建排除集之上额外豁免知识库文档工具结果，
+# 平台在 DeepAgents 内建排除集之上额外豁免知识库文档工具结果，
 # 避免 read_file/offload 循环：该工具自带分页与引用语义。
 _TOOL_RESULT_EVICTION_EXEMPT_TOOLS = frozenset(TOOLS_EXCLUDED_FROM_EVICTION) | {"open_kb_document"}
 

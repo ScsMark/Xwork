@@ -35,7 +35,7 @@ async def list_public_threads(
     after: str | None = Query(default=None),
     order: Literal["asc", "desc"] = Query(default="desc"),
     archived: bool = Query(default=False),
-    is_pinned: bool | None = Query(default=None, description="按 Yuxi 置顶状态筛选，不改变游标排序。"),
+    is_pinned: bool | None = Query(default=None, description="按平台置顶状态筛选，不改变游标排序。"),
     limit: int = Query(default=50, ge=1, le=100),
     context: PublicAgentContext = Depends(require_public_context),
     db: AsyncSession = Depends(get_db),

@@ -1,4 +1,4 @@
-"""Yuxi 对 DeepAgents 会话摘要中间件的适配。"""
+"""平台对 DeepAgents 会话摘要中间件的适配。"""
 
 from __future__ import annotations
 
@@ -68,7 +68,7 @@ class YuxiSummarizationMiddleware(SummarizationMiddleware):
         handler: Callable[[ModelRequest], ModelResponse],
     ) -> ModelResponse:
         """同步入口不能执行依赖异步授权池的摘要流程。"""
-        raise RuntimeError("Yuxi 摘要仅支持异步调用，请使用 awrap_model_call")
+        raise RuntimeError("平台摘要仅支持异步调用，请使用 awrap_model_call")
 
     async def awrap_model_call(
         self,

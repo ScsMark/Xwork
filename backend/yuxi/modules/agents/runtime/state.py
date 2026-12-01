@@ -21,7 +21,7 @@ class RuntimeWarning(TypedDict):
 
 
 class BaseState(AgentState):
-    """Shared state fields for Yuxi agents."""
+    """Shared state fields for platform agents."""
 
     artifacts: Annotated[list[str], merge_artifacts]
     warnings: list[RuntimeWarning]

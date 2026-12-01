@@ -1,4 +1,4 @@
-"""aBridge 与 Yuxi 沙盒之间的模型使用约束；具体协议由工具描述拥有。"""
+"""aBridge 与平台沙盒之间的模型使用约束；具体协议由工具描述拥有。"""
 
 DEVICE_TOOLS_PROMPT = """
 <| 设备控制（aBridge） |>

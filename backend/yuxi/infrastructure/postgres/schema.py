@@ -17,7 +17,7 @@ SCHEMA_VERSION_TABLE = "yuxi_schema_migrations"
 
 
 async def get_schema_versions(manager: PostgresManager) -> dict[str, int]:
-    """读取当前数据库已完成的 Yuxi Schema 版本。"""
+    """读取当前数据库已完成的平台 Schema 版本。"""
     manager.require_initialized()
     async with manager.async_engine.connect() as conn:
         exists = await conn.scalar(

@@ -34,7 +34,7 @@ async def jwks():
 
 @router.get("/authorize")
 async def start_authorization(request: Request):
-    """确认回调可信后进入携带 Yuxi 登录凭据的站内页面。"""
+    """确认回调可信后进入携带平台登录凭据的站内页面。"""
     try:
         if len(request.query_params.multi_items()) != len(request.query_params):
             raise ProviderError("invalid_request", "授权参数不能重复")

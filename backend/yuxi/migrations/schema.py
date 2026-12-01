@@ -55,7 +55,7 @@ async def schema_migration_lock(manager):
             await conn.commit()
             if unlocked is not True:
                 await conn.close()
-                raise RuntimeError("Failed to release Yuxi schema migration advisory lock")
+                raise RuntimeError("Failed to release schema migration advisory lock")
 
 
 async def create_schema_version_table(manager) -> None:

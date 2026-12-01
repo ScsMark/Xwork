@@ -32,7 +32,7 @@ class FeishuKB(ReadOnlyConnectors):
                     "label": "User Access Token",
                     "type": "password",
                     "required": True,
-                    "description": "用户凭证需有知识库和新版文档只读权限；到期后需更换。获授权的 Yuxi 用户共享该凭证的读取范围。",
+                    "description": "用户凭证需有知识库和新版文档只读权限；到期后需更换。获授权的平台用户共享该凭证的读取范围。",
                 },
                 {
                     "key": "feishu_space_id",

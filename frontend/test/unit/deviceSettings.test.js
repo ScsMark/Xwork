@@ -290,7 +290,7 @@ test('未开户显示登录引导，危险管理链接不能成为可点击入�
     })
   })
   try {
-    assert.ok(view.find((node) => node.props.message?.includes('使用 Yuxi 账户登录')))
+    assert.ok(view.find((node) => node.props.message?.includes('使用平台账户登录')))
     assert.equal(view.button('进入 aBridge'), undefined)
   } finally {
     await view.close()

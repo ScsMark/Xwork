@@ -110,9 +110,9 @@ class SessionCreate(WireModel):
         description="初始用户输入；字符串等价于一条 input_text 用户消息，省略创建空会话。首条有文本的消息用于隐式工作目录命名。",
     )
     stream: StrictBool = Field(default=False, description="true 返回长期 text/event-stream；必须同时提供 input，客户端自行关闭订阅。")
-    project_id: str | None = Field(default=None, description="Yuxi 扩展：当前用户的 Project；省略时创建隐式 Project。")
-    title: str | None = Field(default=None, max_length=255, description="Yuxi 扩展：会话展示标题。")
-    tool_approval_mode: str | None = Field(default=None, description="Yuxi 扩展：后续输入默认工具审批模式。")
+    project_id: str | None = Field(default=None, description="平台扩展：当前用户的 Project；省略时创建隐式 Project。")
+    title: str | None = Field(default=None, max_length=255, description="平台扩展：会话展示标题。")
+    tool_approval_mode: str | None = Field(default=None, description="平台扩展：后续输入默认工具审批模式。")
 
 
 class SessionUpdateOptions(WireModel):
@@ -295,7 +295,7 @@ class SessionAgent(BaseModel):
 
 
 class EventAccepted(BaseModel):
-    """仅证明事件持久接收的 Yuxi 扩展回执。"""
+    """仅证明事件持久接收的平台扩展回执。"""
 
     object: Literal["yuxi.session.event.accepted"] = "yuxi.session.event.accepted"
     event_id: str

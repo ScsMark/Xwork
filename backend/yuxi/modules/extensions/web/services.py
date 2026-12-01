@@ -79,7 +79,7 @@ async def fetch_web(
     api_key: str | None = None,
     db: AsyncSession | None = None,
 ) -> dict:
-    """通过官方正文接口读取单个网页，不在 Yuxi 主机下载目标 URL。"""
+    """通过官方正文接口读取单个网页，不在平台主机下载目标 URL。"""
     provider, key = await _resolve_credentials("fetch", provider, api_key, db)
     payload = providers.fetch_payload(provider, request)
     started = perf_counter()
