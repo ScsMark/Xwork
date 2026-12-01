@@ -2,6 +2,7 @@ import assert from 'node:assert/strict'
 import test from 'node:test'
 import { setImmediate } from 'node:timers'
 import { readFileSync } from 'node:fs'
+import { fileURLToPath } from 'node:url'
 import { compileScript, parse } from 'vue/compiler-sfc'
 import { createRenderer, h, nextTick } from 'vue'
 import { createTestServer } from '../helpers/createTestServer.js'
@@ -20,8 +21,9 @@ async function renderSettings(component, api) {
           if (id === 'ant-design-vue') return '\0virtual:sandbox-ant'
           if (id.endsWith('/ActionDropdown.vue')) return '\0virtual:action-dropdown'
           if (id === '../model/sandboxTiming')
-            return new URL('../../src/modules/settings/model/sandboxTiming.js', import.meta.url)
-              .pathname
+            return fileURLToPath(
+              new URL('../../src/modules/settings/model/sandboxTiming.js', import.meta.url)
+            )
           if (id.endsWith('SandboxBrowserSettings.vue')) return '\0virtual:sandbox-browser'
           if (
             [
