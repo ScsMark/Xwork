@@ -1,5 +1,7 @@
 x-api-worker-env: &api-worker-env
   HOST_IP: ${HOST_IP:-}
+  # 容器内进程以不同 UID 运行，禁止写入 .pyc 缓存，避免 bind mount 源目录出现 root 属主文件。
+  PYTHONDONTWRITEBYTECODE: "1"
   YUXI_KNOWLEDGE_ENABLED: ${YUXI_KNOWLEDGE_ENABLED:-true}
   RUNNING_IN_DOCKER: "true"
   YUXI_ENV: development
