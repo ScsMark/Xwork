@@ -2,7 +2,7 @@
  * 认证相关 API
  */
 
-import { apiAdminGet, apiDelete, apiGet, apiPost, apiPut, apiSuperAdminGet } from './base'
+import { apiAdminGet, apiDelete, apiGet, apiPost, apiPut, apiSuperAdminGet, buildQuery } from './base'
 
 /**
  * 获取 OIDC 配置
@@ -22,8 +22,24 @@ async function getOIDCLoginUrl(redirectPath = '/') {
   return apiGet(`/api/auth/oidc/login-url?${params}`, {}, false)
 }
 
+/** 查询管理页面的用户授权选项。 */
+async function getUserAccessOptions({ search, includeUids, roles, limit } = {}) {
+  const query = buildQuery({
+    search: (search || '').trim() || undefined,
+    include_uids: includeUids?.length ? includeUids.join(',') : undefined,
+    roles: roles?.length ? roles.join(',') : undefined,
+    limit
+  })
+  return apiAdminGet(`/api/auth/users/access-options${query ? `?${query}` : ''}`)
+}
+
+/** 只撤销当前 Yuxi 凭据，保留认证中心的共享登录状态。 */
+async function logout() {
+  return apiPost('/api/auth/oidc/logout', {})
+}
+
 /**
- * 使用一次性 code 交换 OIDC 登录结果
+ * 使用一次性 code 交换 OIDC 登录结果。
  * @param {string} code - 一次性登录 code
  * @returns {Promise<{
  *   access_token: string,
@@ -38,15 +54,6 @@ async function getOIDCLoginUrl(redirectPath = '/') {
  *   department_name: string | null
  * }>}
  */
-async function getUserAccessOptions() {
-  return apiAdminGet('/api/auth/users/access-options')
-}
-
-/** 只撤销当前 Yuxi 凭据，保留认证中心的共享登录状态。 */
-async function logout() {
-  return apiPost('/api/auth/oidc/logout', {})
-}
-
 async function exchangeOIDCCode(code) {
   return apiPost('/api/auth/oidc/exchange-code', { code }, {}, false)
 }
