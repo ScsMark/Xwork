@@ -192,12 +192,14 @@ const mainList = computed(() => {
       activeIcon: Server
     })
   }
-  items.push({
-    name: '系统管理',
-    path: '/system-manage',
-    icon: UserRoundCog,
-    activeIcon: UserRoundCog
-  })
+  if (userStore.isAdmin) {
+    items.push({
+      name: '系统管理',
+      path: '/system-manage',
+      icon: UserRoundCog,
+      activeIcon: UserRoundCog
+    })
+  }
 
 
   return items
