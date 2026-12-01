@@ -30,9 +30,6 @@
             <CircleUser class="icon" :size="18" />
             <span>账户设置</span>
           </button>
-          <button v-if="userStore.isLoggedIn" class="sider-item device-nav" :class="{ activesec: activeTab === 'devices' }" :aria-pressed="activeTab === 'devices'" @click="activeTab = 'devices'">
-            <Monitor class="icon" :size="18" aria-hidden="true" /><span>设备管理</span>
-          </button>
           <button
             type="button"
             class="sider-item"
@@ -77,19 +74,40 @@
             <Globe class="icon" :size="18" />
             <span>网络搜索</span>
           </button>
-          <button
-            type="button"
-            class="sider-item"
-            :class="{ activesec: activeTab === 'agentEnv' }"
-            :aria-pressed="activeTab === 'agentEnv'"
-            @click="activeTab = 'agentEnv'"
-            v-if="userStore.isLoggedIn"
-          >
-            <SquareTerminal class="icon" :size="18" />
-            <span>运行环境</span>
-          </button>
         </div>
 
+        <div v-if="showStarCard" class="settings-star-card">
+          <div class="star-card-header">
+            <div class="star-card-badge">
+              <Star :size="12" />
+              <span>支持项目</span>
+            </div>
+            <button
+              class="star-card-close lucide-icon-btn"
+              @click="dismissStarCard"
+              aria-label="关闭 Star 提示"
+            >
+              <X :size="14" />
+            </button>
+          </div>
+          <p class="star-card-title">给 Yuxi 点个 Star</p>
+          <p class="star-card-description">
+            如果这个项目帮到了你，欢迎去 GitHub 点亮一个 Star，让更多人看到它。
+          </p>
+          <a
+            class="star-card-link"
+            :href="projectRepoUrl"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <img
+              class="star-card-link-image"
+              src="https://img.shields.io/github/stars/xerrors/Yuxi?label=Yuxi&style=social"
+              alt="GitHub stars for Yuxi"
+            />
+            <ExternalLink :size="13" />
+          </a>
+        </div>
       </div>
 
       <!-- 顶部导航 (Mobile) -->
@@ -104,17 +122,6 @@
         >
           账户设置
         </button>
-        <button
-          type="button"
-          class="nav-item"
-          :class="{ active: activeTab === 'agentEnv' }"
-          :aria-pressed="activeTab === 'agentEnv'"
-          @click="activeTab = 'agentEnv'"
-          v-if="userStore.isLoggedIn"
-        >
-          运行环境
-        </button>
-        <button v-if="userStore.isLoggedIn" class="nav-item device-nav" :class="{ active: activeTab === 'devices' }" :aria-pressed="activeTab === 'devices'" @click="activeTab = 'devices'">设备管理</button>
         <button
           type="button"
           class="nav-item"
@@ -165,21 +172,6 @@
             <AccountSettingsComponent />
           </div>
 
-          <div
-            v-show="activeTab === 'agentEnv'"
-            v-if="userStore.isLoggedIn && loadedTabs.has('agentEnv')"
-          >
-            <AgentEnvSettingsCard :active="activeTab === 'agentEnv'" />
-          </div>
-
-          <div
-            v-show="activeTab === 'devices'"
-            v-if="userStore.isLoggedIn && loadedTabs.has('devices')"
-            class="settings-devices-panel"
-          >
-            <DeviceSettingsSection />
-          </div>
-
           <div v-show="activeTab === 'base'" v-if="userStore.isSuperAdmin && loadedTabs.has('base')">
             <BasicSettingsSection />
           </div>
@@ -200,16 +192,16 @@
 </template>
 
 <script setup>
-import { computed, ref, watch } from 'vue'
+import { computed, onMounted, ref, watch } from 'vue'
 import { useUserStore } from '@/modules/identity'
 import {
   CircleUser,
-  Monitor,
+  ExternalLink,
   Globe,
   Settings,
   ShieldCheck,
   ScanText,
-  SquareTerminal,
+  Star,
   X
 } from '@lucide/vue'
 import { createAsyncPanel } from '@/shared/lib/asyncPanel'
@@ -217,8 +209,6 @@ import { createAsyncPanel } from '@/shared/lib/asyncPanel'
 const AccountSettingsComponent = createAsyncPanel(
   () => import('@/modules/settings/ui/AccountSettingsComponent.vue')
 )
-const AgentEnvSettingsCard = createAsyncPanel(() => import('@/modules/settings/ui/AgentEnvSettingsCard.vue'))
-const DeviceSettingsSection = createAsyncPanel(() => import('@/modules/settings/ui/DeviceSettingsSection.vue'))
 const BasicSettingsSection = createAsyncPanel(() => import('@/modules/settings/ui/BasicSettingsSection.vue'))
 const SecuritySettingsSection = createAsyncPanel(() => import('@/modules/settings/ui/SecuritySettingsSection.vue'))
 const OCRSettingsSection = createAsyncPanel(() => import('@/modules/settings/ui/OCRSettingsSection.vue'))
@@ -240,6 +230,10 @@ const emit = defineEmits(['update:visible', 'close'])
 const userStore = useUserStore()
 const activeTab = ref('account')
 const loadedTabs = ref(new Set())
+const showStarCard = ref(true)
+
+const STAR_CARD_STORAGE_KEY = 'yuxi-settings-star-card-dismissed'
+const projectRepoUrl = 'https://github.com/xerrors/Yuxi'
 
 const visible = computed({
   get: () => props.visible,
@@ -248,7 +242,7 @@ const visible = computed({
 
 const availableTabs = computed(() => {
   const tabs = []
-  if (userStore.isLoggedIn) tabs.push('account', 'agentEnv', 'devices')
+  if (userStore.isLoggedIn) tabs.push('account')
   if (userStore.isSuperAdmin) tabs.push('base', 'security', 'ocr', 'webSearch')
   return tabs
 })
@@ -264,6 +258,15 @@ const setActiveTab = (preferredTab) => {
 const handleClose = () => {
   emit('close')
 }
+
+const dismissStarCard = () => {
+  showStarCard.value = false
+  localStorage.setItem(STAR_CARD_STORAGE_KEY, 'true')
+}
+
+onMounted(() => {
+  showStarCard.value = localStorage.getItem(STAR_CARD_STORAGE_KEY) !== 'true'
+})
 
 watch(
   () => [props.visible, props.initialTab],
@@ -395,6 +398,85 @@ watch(
     }
   }
 
+  .settings-star-card {
+    width: 100%;
+    margin-top: auto;
+    padding: 14px 12px 12px;
+    border-radius: 12px;
+    border: 1px solid var(--gray-150);
+    background: var(--gray-0);
+    overflow: hidden;
+  }
+
+  .star-card-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+
+  .star-card-badge {
+    width: fit-content;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 8px;
+    border-radius: 999px;
+    background: var(--main-30);
+    color: var(--main-700);
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 1;
+  }
+
+  .star-card-close {
+    width: 24px;
+    height: 24px;
+    border: none;
+    border-radius: 999px;
+    background: var(--gray-50);
+    color: var(--gray-600);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    flex-shrink: 0;
+
+    &:hover {
+      background: var(--gray-0);
+      color: var(--gray-900);
+    }
+  }
+
+  .star-card-title {
+    margin: 10px 0 6px;
+    color: var(--gray-900);
+    font-size: 15px;
+    font-weight: 600;
+    line-height: 1.35;
+  }
+
+  .star-card-description {
+    margin: 0;
+    color: var(--gray-600);
+    font-size: 12px;
+    line-height: 1.5;
+  }
+
+  .star-card-link {
+    margin-top: 12px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 6px;
+    text-decoration: none;
+    color: var(--gray-600);
+  }
+
+  .star-card-link-image {
+    display: block;
+    height: 20px;
+  }
 }
 
 /* Content Area */
@@ -410,10 +492,6 @@ watch(
 
 :root.dark .settings-modal .settings-content-wrapper {
   background: var(--gray-10);
-}
-
-.settings-devices-panel {
-  height: 100%;
 }
 
 .settings-content-wrapper {
