@@ -3,8 +3,8 @@
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from yuxi.modules.documents.options import DOCUMENT_OPTIONS
-from yuxi.modules.extensions.abridge.options import abridge_options
 from yuxi.modules.extensions.options import WEB_PROVIDER_OPTIONS, remote_skill_source_policy
+from yuxi.modules.extensions.plugins.abridge.options import abridge_options
 from yuxi.modules.knowledge.options import knowledge_url_import_policy
 from yuxi.modules.system.infrastructure_options import infrastructure_connections_opts
 from yuxi.modules.system.options import system_options
