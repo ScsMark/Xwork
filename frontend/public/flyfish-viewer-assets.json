@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "generatedBy": "@file-viewer/vite-plugin",
+  "rendererIds": [
+    "office-word-openxml",
+    "office-word-binary",
+    "open-document",
+    "spreadsheet-openxml",
+    "spreadsheet-dbf",
+    "office-presentation"
+  ],
+  "assets": [
+    {
+      "rendererId": "office-presentation",
+      "id": "pptx-worker",
+      "to": "E:\\doubaohn\\Yuxi\\frontend\\public\\vendor\\pptx\\pptx.worker.js",
+      "copied": true
+    },
+    {
+      "rendererId": "office-word-openxml",
+      "id": "docx-worker",
+      "to": "E:\\doubaohn\\Yuxi\\frontend\\public\\vendor\\docx\\docx.worker.js",
+      "copied": true
+    },
+    {
+      "rendererId": "office-word-openxml",
+      "id": "docx-worker-jszip",
+      "to": "E:\\doubaohn\\Yuxi\\frontend\\public\\vendor\\docx\\jszip.min.js",
+      "copied": true
+    },
+    {
+      "rendererId": "spreadsheet-openxml",
+      "id": "spreadsheet-worker",
+      "to": "E:\\doubaohn\\Yuxi\\frontend\\public\\vendor\\xlsx\\sheet.worker.js",
+      "copied": true,
+      "sourcePackage": "@file-viewer/renderer-spreadsheet",
+      "sourceVersion": "3.3.6"
+    }
+  ]
+}
