@@ -6,7 +6,13 @@ import tempfile
 import uuid
 from collections.abc import Iterator
 from contextlib import ExitStack, contextmanager
-from fcntl import LOCK_EX, LOCK_NB, LOCK_SH, flock
+try:
+    from fcntl import LOCK_EX, LOCK_NB, LOCK_SH, flock
+except ImportError:  # 非 POSIX 平台无 fcntl，退化为无锁语义
+    LOCK_EX = LOCK_NB = LOCK_SH = 0
+
+    def flock(fd, operation):
+        return None
 from pathlib import Path
 from typing import NamedTuple
 
@@ -56,7 +62,7 @@ def workspace_cleanup(uid: str, *, data_root: Path | None = None) -> Iterator[No
 def workspace_usage_scan_lock() -> Iterator[bool]:
     """锁定共享标记目录，巡检进程退出时由内核释放。"""
     try:
-        fd = os.open(_marker_root(), os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW)
+        fd = os.open(_marker_root(), os.O_RDONLY | getattr(os, "O_DIRECTORY", 0) | getattr(os, "O_NOFOLLOW", 0))
     except FileNotFoundError:
         yield False
         return
@@ -119,6 +125,13 @@ def _marker_root(data_root: Path | None = None) -> Path:
     return (data_root if data_root is not None else get_user_data_dir()) / ".workspace-usage"
 
 
+def _fchmod(fd: int, mode: int) -> None:
+    """设置文件权限位；非 POSIX 平台无 fchmod 时跳过。"""
+    fchmod = getattr(os, "fchmod", None)
+    if fchmod is not None:
+        fchmod(fd, mode)
+
+
 def _publish_marker(marker: Path, uid: str) -> None:
     """发布新代次；读者只读取完整标记，同一代次不随文件数增长。"""
     with tempfile.NamedTemporaryFile(dir=marker.parent, delete=False) as temporary:
@@ -127,7 +140,7 @@ def _publish_marker(marker: Path, uid: str) -> None:
             temporary.write(f"{uuid.uuid4().hex}\n{uid}".encode())
             temporary.flush()
             # runner 以 root 启动，API 与 worker 依赖目录权限访问标记。
-            os.fchmod(temporary.fileno(), 0o644)
+            _fchmod(temporary.fileno(), 0o644)
             staging.replace(marker)
         finally:
             staging.unlink(missing_ok=True)
@@ -138,7 +151,7 @@ def _marker_lock(marker: Path, operation: int) -> Iterator[bool]:
     """锁 inode 保留在索引外，避免删除标记后并发进程锁到不同 inode。"""
     locks = marker.parent / "locks"
     lock_path = locks / marker.stem
-    flags = os.O_RDONLY | os.O_NOFOLLOW
+    flags = os.O_RDONLY | getattr(os, "O_NOFOLLOW", 0)
     try:
         fd = os.open(lock_path, flags)
     except FileNotFoundError:
@@ -147,7 +160,7 @@ def _marker_lock(marker: Path, operation: int) -> Iterator[bool]:
         with tempfile.NamedTemporaryFile(dir=locks, delete=False) as candidate:
             temporary = Path(candidate.name)
             try:
-                os.fchmod(candidate.fileno(), 0o644)
+                _fchmod(candidate.fileno(), 0o644)
                 try:
                     os.link(temporary, lock_path, follow_symlinks=False)
                 except FileExistsError:

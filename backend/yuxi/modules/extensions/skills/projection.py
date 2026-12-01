@@ -3,13 +3,17 @@
 from __future__ import annotations
 
 import asyncio
-import fcntl
 import os
 import shutil
 import threading
 import uuid
 from contextlib import contextmanager
 from pathlib import Path
+
+try:
+    import fcntl
+except ImportError:  # 非 POSIX 平台无 fcntl，文件锁退化为无操作
+    fcntl = None
 
 from sqlalchemy import select, text
 from sqlalchemy.ext.asyncio import AsyncSession
@@ -188,11 +192,13 @@ def _user_skills_file_lock(uid: str):
     lock_dir.mkdir(parents=True, exist_ok=True)
     lock_path = lock_dir / f"{workspace_uid_dirname(uid)}.lock"
     with lock_path.open("a+b") as lock_file:
-        fcntl.flock(lock_file.fileno(), fcntl.LOCK_EX)
+        if fcntl is not None:
+            fcntl.flock(lock_file.fileno(), fcntl.LOCK_EX)
         try:
             yield
         finally:
-            fcntl.flock(lock_file.fileno(), fcntl.LOCK_UN)
+            if fcntl is not None:
+                fcntl.flock(lock_file.fileno(), fcntl.LOCK_UN)
 
 
 def _remove_skill_from_user_projection(uid: str, slug: str) -> None:
