@@ -32,6 +32,8 @@ services:
     restart: unless-stopped
     environment:
       ABRIDGE_DB: /data/server.db
+      # 纯内网 HTTP 部署时在 .env 中设 ABRIDGE_ALLOW_INSECURE_HTTP=true 放行
+      ABRIDGE_ALLOW_INSECURE_HTTP: ${ABRIDGE_ALLOW_INSECURE_HTTP:-false}
       ABRIDGE_ADMIN_TOKEN: ${ABRIDGE_ADMIN_TOKEN:?Run scripts/init_abridge.py first}
       ABRIDGE_PUBLIC_ORIGIN: ${ABRIDGE_PUBLIC_ORIGIN:?Set browser-accessible aBridge origin}
       ABRIDGE_ALLOWED_HOSTS: abridge:8765
