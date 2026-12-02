@@ -560,6 +560,26 @@ test('会话查询只展示真实范围和本页计数，历史回执不冒充�
   }
 })
 
+test('流式分组标题显示正在执行的工具图标，明细保留加载状态', async () => {
+  for (const [name, args, icon] of [
+    ['browser_exec', {}, 'square-terminal'],
+    ['load_plugin', { plugin_id: 'abridge' }, 'computer'],
+    ['browser_act', { action: { type: 'click' } }, 'mouse-pointer-click'],
+    ['web_fetch', {}, 'globe'],
+    ['unknown_tool', {}, 'wrench']
+  ]) {
+    const html = await render(ToolCallsGroup, { isActive: true, toolCalls: [
+      { id: 'first', name: 'read_file', args: {}, result: '内容' },
+      { id: 'latest', name, args }
+    ] })
+    const [heading, panel] = html.split('class="tool-calls-collapse-panel')
+    assert.match(heading, /tool-status-icon--running/)
+    assert.ok(heading.includes(`lucide-${icon}`), name)
+    assert.doesNotMatch(heading, /lucide-loader/)
+    assert.match(panel, /lucide-loader/)
+  }
+})
+
 test('真实工具分组中的会话查询与智能体列表共用摘要结构和状态', async () => {
   const html = await render(ToolCallsGroup, {
     toolCalls: [
@@ -899,15 +919,15 @@ test('Abridge 连接按声明能力显示浏览器或设备，设备和桌面文
 })
 
 
-test('Abridge 设备命令参考命令工具直接展示标准输出，参数和折叠回执同时保留', async () => {
+test('Abridge 设备命令显示命令预览和标准输出，无参数区并保留折叠回执', async () => {
   const html = await render(ToolCallRenderer, {
     toolCall: {
-      name: 'command_execute', args: { command: 'example-command' },
+      name: 'command_execute', args: { command: 'example-command', timeout: 20 },
       result: [{ type: 'input_text', text: JSON.stringify({ status: 'executed', result: { stdout: 'Finder, Chrome', stderr: '', exit_code: 0 } }) }]
     }, defaultExpanded: true, appearance: 'timeline'
   })
-  assert.match(html, /<pre[^>]*>Finder, Chrome<\/pre>/)
-  assert.match(html, /参数:/)
+  assert.match(html, /<code[^>]*>example-command<\/code>[\s\S]+<pre[^>]*>Finder, Chrome<\/pre>/)
+  assert.doesNotMatch(html, /class="tool-params"|&quot;timeout&quot;/)
   assert.match(html, /<details[^>]*><summary[^>]*>原始结果/)
   assert.doesNotMatch(html, /标准错误：|输出已截断|命令执行超时/)
 })

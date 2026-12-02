@@ -44,6 +44,7 @@ EXPLICIT_CORS_HEADERS = (
     "Authorization",
     "Content-Type",
     "Idempotency-Key",
+    "If-None-Match",
     "Last-Event-ID",
     "X-End-User-Id",
     "X-Requested-With",
@@ -77,6 +78,7 @@ def build_cors_options(origins: list[str] | None = None) -> dict[str, object]:
             "allow_credentials": False,
             "allow_methods": ["*"],
             "allow_headers": ["*"],
+            "expose_headers": ["ETag"],
         }
 
     return {
@@ -84,7 +86,7 @@ def build_cors_options(origins: list[str] | None = None) -> dict[str, object]:
         "allow_credentials": True,
         "allow_methods": list(EXPLICIT_CORS_METHODS),
         "allow_headers": list(EXPLICIT_CORS_HEADERS),
-        "expose_headers": ["Content-Disposition", "X-Lock-Remaining", "X-App-Id"],
+        "expose_headers": ["Content-Disposition", "ETag", "X-Lock-Remaining", "X-App-Id"],
     }
 
 
@@ -95,7 +97,7 @@ app = FastAPI(
             "name": "agents-public-v1",
             "description": (
                 "对外智能体 Session API。JWT 或 Bearer API Key 鉴权；APP Key 用 X-End-User-Id 区分终端用户。"
-                "创建和事件提交必须携带 Idempotency-Key。支持 OpenAI Agents 核心会话协议子集，扩展有明确说明。"
+                "创建和事件提交必须携带 Idempotency-Key。支持 OpenAI Agents 核心会话协议子集，平台扩展有明确说明。"
                 "SSE 为长期订阅，调用方按 Turn 终态回读结果并主动关闭。"
             ),
         }
