@@ -42,7 +42,7 @@ services:
       ABRIDGE_OIDC_BACKCHANNEL_ORIGIN: http://api:5050
       ABRIDGE_DELEGATION_ENABLED: "true"
     ports:
-      - "127.0.0.1:${YUXI_ABRIDGE_PORT:-18765}:8765"
+      - "${YUXI_ABRIDGE_BIND:-127.0.0.1}:${YUXI_ABRIDGE_PORT:-18765}:8765"
     volumes:
       - abridge-data:/data
     networks:
