@@ -11,7 +11,7 @@ from urllib.parse import urlsplit
 from dotenv import dotenv_values
 
 
-def initialize(env_file: Path, yuxi_url: str, abridge_origin: str) -> None:
+def initialize(env_file: Path, yuxi_url: str, abridge_origin: str, *, allow_insecure_http: bool = False) -> None:
     """幂等补齐专用配置，保留已存在的凭据与其他环境变量。"""
     for value in (yuxi_url, abridge_origin):
         parsed = urlsplit(value)
@@ -29,8 +29,8 @@ def initialize(env_file: Path, yuxi_url: str, abridge_origin: str) -> None:
             "localhost",
             "127.0.0.1",
             "::1",
-        }:
-            raise ValueError("远程公开地址必须使用 HTTPS")
+        } and not allow_insecure_http:
+            raise ValueError("远程公开地址必须使用 HTTPS；纯内网部署可用 --allow-insecure-http 放行")
     lines = env_file.read_text().splitlines() if env_file.exists() else []
     current = {key: (value or "").replace("$$", "$") for key, value in dotenv_values(env_file, interpolate=False).items()}
     default_key = env_file.resolve().parent / ".yuxi-identity" / (env_file.name.lstrip(".") + ".pem")
@@ -81,7 +81,12 @@ if __name__ == "__main__":
     parser.add_argument("--env-file", type=Path, default=Path(".env"))
     parser.add_argument("--yuxi-url", required=True)
     parser.add_argument("--abridge-origin", required=True)
+    parser.add_argument(
+        "--allow-insecure-http",
+        action="store_true",
+        help="纯内网部署放行 HTTP 公开地址（默认要求 HTTPS）",
+    )
     args = parser.parse_args()
     os.umask(0o077)
-    initialize(args.env_file, args.yuxi_url, args.abridge_origin)
+    initialize(args.env_file, args.yuxi_url, args.abridge_origin, allow_insecure_http=args.allow_insecure_http)
     print("aBridge 配置已保存；未启动服务。请妥善保存环境文件和独立签名密钥。")
