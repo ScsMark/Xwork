@@ -21,9 +21,7 @@ async function renderSettings(component, api) {
           if (id === 'ant-design-vue') return '\0virtual:sandbox-ant'
           if (id.endsWith('/ActionDropdown.vue')) return '\0virtual:action-dropdown'
           if (id === '../model/sandboxTiming')
-            return fileURLToPath(
-              new URL('../../src/modules/settings/model/sandboxTiming.js', import.meta.url)
-            )
+            return fileURLToPath(new URL('../../src/modules/settings/model/sandboxTiming.js', import.meta.url))
           if (id.endsWith('SandboxBrowserSettings.vue')) return '\0virtual:sandbox-browser'
           if (
             [

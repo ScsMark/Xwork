@@ -6,7 +6,6 @@ import {
   getApiToken
 } from './auth_context'
 import { message } from 'ant-design-vue'
-import { withApiBase } from '@/shared/lib/apiBase'
 
 function safeRequestMetadata(url, requestOptions, response = null) {
   let path = '[invalid-url]'
@@ -135,15 +134,12 @@ function publicErrorMessage(url, status, headers, requiresAuth) {
  * @param {string} url - API端点
  * @param {Object} options - 请求选项
  * @param {boolean} requiresAuth - 是否需要认证头
- * @param {string} responseType - 响应类型: 'json' | 'text' | 'blob'
+ * @param {string} responseType - 响应类型: 'json' | 'text' | 'blob' | 'response'
  * @returns {Promise} - 请求结果
  */
 export async function apiRequest(url, options = {}, requiresAuth = true, responseType = 'json') {
   try {
     const isFormData = options?.body instanceof FormData
-    // 运行时 API 基址：部署到任意机器时由 runtime-config.js 指定后端地址。
-    // 未配置时保持相对路径，由 Nginx 或 vite dev server 反向代理转发。
-    const requestUrl = withApiBase(url)
     // 默认请求配置
     const requestOptions = {
       ...options,
@@ -164,7 +160,11 @@ export async function apiRequest(url, options = {}, requiresAuth = true, respons
     }
 
     // 发送请求
-    const response = await fetch(requestUrl, requestOptions)
+    const response = await fetch(url, requestOptions)
+    if (responseType === 'response' && response.status === 304 &&
+      requestOptions.method === 'GET' && requestOptions.headers['If-None-Match']) {
+      return response
+    }
 
     // 处理API返回的错误
     if (!response.ok) {
@@ -244,7 +244,7 @@ export async function apiRequest(url, options = {}, requiresAuth = true, respons
  * @param {string} url - API端点
  * @param {Object} options - 请求选项
  * @param {boolean} requiresAuth - 是否需要认证
- * @param {string} responseType - 响应类型: 'json' | 'text' | 'blob'
+ * @param {string} responseType - 响应类型: 'json' | 'text' | 'blob' | 'response'
  * @returns {Promise} - 请求结果
  */
 export function apiGet(url, options = {}, requiresAuth = true, responseType = 'json') {

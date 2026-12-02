@@ -13,7 +13,6 @@ from pathlib import Path
 from urllib.parse import urlparse
 
 from yuxi.infrastructure.filesystem import await_io
-from yuxi.infrastructure.observability.logging import logger
 from yuxi.modules.agents.runtime.sandbox import UserSandboxBackend
 from yuxi.modules.agents.runtime.sandbox.container import SandboxRunnerClient
 from yuxi.modules.agents.runtime.sandbox.download import download_sandbox_directory
@@ -27,20 +26,6 @@ CLI_TIMEOUT_SECONDS = 300
 GITHUB_REPO_PATTERN = re.compile(r"^[A-Za-z0-9](?:[A-Za-z0-9-]*[A-Za-z0-9])?/(?!\.{1,2}$)[A-Za-z0-9_.-]+$")
 GITHUB_HOST = "github.com"
 INVALID_SOURCE_MESSAGE = "source 仅支持远程 Skill 来源白名单中的 HTTPS 地址"
-CLI_ATTEMPTS = 3
-CLI_RETRY_DELAY_SECONDS = 3.0
-# 源仓库克隆/文件下载的瞬时网络故障；只有命中这些特征才重试，避免掩盖真实错误。
-TRANSIENT_CLI_ERROR_RE = re.compile(
-    r"(GnuTLS|TLS connection|Failed to clone|ECONNRESET|ETIMEDOUT|EAI_AGAIN|ECONNREFUSED|socket hang up|HTTP (?:429|5\d\d))",
-    re.IGNORECASE,
-)
-
-
-def _output_tail(output: object, *, lines: int = 6, limit: int = 600) -> str:
-    """取 CLI 输出的末几行，用于把真实失败原因透传给界面。"""
-    text = ANSI_ESCAPE_RE.sub("", str(output or ""))
-    tail = " ".join(text.strip().splitlines()[-lines:]).strip()
-    return tail[-limit:] or "无输出"
 
 
 @dataclass(frozen=True, slots=True)
@@ -118,26 +103,14 @@ async def download_remote_skills(
         try:
             temp_home = tempfile.mkdtemp(prefix=".remote-skills-")
             cli_failed = False
-            cli_error = ""
             # 每个 runner 请求最多接受 205 个参数，固定参数占用 8 个位置。
             for batch in batched(requests, 98):
                 skill_args = [argument for _index, name in batch for argument in ("--skill", name)]
-                command = ["npx", "-y", "skills", "add", normalized_source, *skill_args, "-g", "-y", "--copy"]
-                # 拉取源仓库时的 TLS 中断、连接重置属瞬时故障，重试可恢复。
-                for attempt in range(CLI_ATTEMPTS):
-                    try:
-                        await sandbox.run(command)
-                        cli_error = ""
-                        break
-                    except ValueError as exc:
-                        # 某个包未匹配时 CLI 会失败，其他已经获取的目录仍可使用。
-                        cli_error = str(exc)
-                        retryable = TRANSIENT_CLI_ERROR_RE.search(cli_error) is not None
-                        if not retryable or attempt == CLI_ATTEMPTS - 1:
-                            break
-                        logger.warning("skills CLI 瞬时失败，第 {} 次重试：{}", attempt + 1, cli_error[:200])
-                        await asyncio.sleep(CLI_RETRY_DELAY_SECONDS * (attempt + 1))
-                cli_failed = bool(cli_error)
+                try:
+                    await sandbox.run(["npx", "-y", "skills", "add", normalized_source, *skill_args, "-g", "-y", "--copy"])
+                except ValueError:
+                    # 某个包未匹配时 CLI 会失败，其他已经获取的目录仍可使用。
+                    cli_failed = True
 
             downloaded_dirs: dict[str, Path | None] = {}
             for original_index, name in requests:
@@ -150,7 +123,7 @@ async def download_remote_skills(
                         downloaded_dirs[name] = None
                 installed_dir = downloaded_dirs[name]
                 if installed_dir is None:
-                    error_msg = cli_error if cli_failed and cli_error else "skills CLI 未生成预期的技能目录"
+                    error_msg = "CLI 安装失败" if cli_failed else "skills CLI 未生成预期的技能目录"
                     results[original_index] = SkillDownloadFailure(slug=name, error=error_msg)
                     continue
                 results[original_index] = DownloadedSkill(slug=name, source_dir=installed_dir)
@@ -218,7 +191,7 @@ class _RemoteSkillRequest:
                 asyncio.to_thread(self.runner.fetch_skills, uid=self.backend.id, request_id=Path(self.home).name, args=args)
             )
             if result.get("exit_code") != 0 or result.get("truncated") is not False or not isinstance(result.get("output"), str):
-                raise ValueError(f"skills CLI 执行失败：{_output_tail(result.get('output'))}")
+                raise ValueError("skills CLI 执行失败，请检查来源或稍后重试")
             return result["output"]
 
         workspace = f"{self.home}/workspace"
@@ -232,7 +205,7 @@ class _RemoteSkillRequest:
         result = await self.backend.aexecute(command, timeout=CLI_TIMEOUT_SECONDS)
         output = str(result.output or "")
         if result.exit_code != 0:
-            raise ValueError(f"skills CLI 执行失败：{_output_tail(output)}")
+            raise ValueError("skills CLI 执行失败，请检查来源或稍后重试")
         return output
 
     async def download_skill(self, name: str, target_dir: Path) -> None:

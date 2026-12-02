@@ -36,13 +36,6 @@ async def check_sandbox_provider() -> None:
     await asyncio.to_thread(get_sandbox_provider().health)
 
 
-def reset_sandbox_provider() -> None:
-    """丢弃进程级执行客户端，使下次调用按当前生效地址重建。"""
-
-    global _sandbox_provider
-    _sandbox_provider = None
-
-
 def validate_sandbox_configuration() -> str:
     """只校验业务进程连接当前执行后端所需的部署配置。"""
     backend = os.environ.get("SANDBOX_BACKEND", "container").strip().lower()

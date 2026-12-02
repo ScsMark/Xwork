@@ -2,12 +2,7 @@ from contextlib import AsyncExitStack, asynccontextmanager
 
 from fastapi import FastAPI
 
-from yuxi.bootstrap.api import (
-    close_neo4j_connection,
-    shutdown_component,
-    startup,
-    stop_connection_refresh,
-)
+from yuxi.bootstrap.api import close_neo4j_connection, shutdown_component, startup
 from yuxi.infrastructure.postgres.manager import pg_manager
 from yuxi.infrastructure.redis.queue import close_queue_clients
 
@@ -27,7 +22,6 @@ async def lifespan(app: FastAPI):
             yield
     finally:
         app.state.startup_complete = False
-        await stop_connection_refresh()
         await shutdown_component("queue_clients", close_queue_clients)
         await shutdown_component("neo4j", close_neo4j_connection)
         await shutdown_component("postgres", pg_manager.close)

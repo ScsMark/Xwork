@@ -706,6 +706,26 @@ test('服务端 5xx 文案不泄露部署命令且保留错误状态', async () 
   })
 })
 
+test('只有带验证标识的原始 GET 可以直接读取 304', async () => {
+  await withServer(async (server) => {
+    const { apiRequest } = await server.ssrLoadModule('/src/apis/base.js')
+    const conditional = { 'If-None-Match': '"page"' }
+    globalThis.fetch = async () => new Response(null, { status: 304 })
+    for (const [method, headers, responseType] of [
+      ['GET', {}, 'response'],
+      ['POST', conditional, 'response'],
+      ['GET', conditional, 'json']
+    ]) {
+      await assert.rejects(
+        apiRequest('/api/v1/agents/sessions', { method, headers }, false, responseType),
+        error => error.status === 304
+      )
+    }
+    const validated = await apiRequest('/api/v1/agents/sessions', { method: 'GET', headers: conditional }, false, 'response')
+    assert.equal(validated.status, 304)
+  })
+})
+
 test('Skill 详情通过实际 skillApi 对象读取隐藏的单个绑定资源', async () => {
   await withServer(async (server) => {
     globalThis.__apiBoundaryMessages = []
@@ -724,5 +744,29 @@ test('Skill 详情通过实际 skillApi 对象读取隐藏的单个绑定资源'
     const detail = await skillApi.getSkillDetail('agent-bound-fixture')
     assert.equal(requestedPath, '/api/system/skills/agent-bound-fixture')
     assert.equal(detail.data.bound_agent_id, 1)
+  })
+})
+
+test('共享权限候选查询把 search/roles/include_uids 下推为查询串，空参数不带', async () => {
+  await withServer(async (server) => {
+    storageValues.set('user_token', 'fixture-token')
+    const { configureApiAuth } = await server.ssrLoadModule('/src/apis/auth_context.js')
+    configureApiAuth({ getToken: () => 'fixture-token', isAdmin: () => true })
+    const requests = []
+    globalThis.fetch = async (url) => {
+      requests.push(String(url))
+      return new Response(JSON.stringify([]), { headers: { 'content-type': 'application/json' } })
+    }
+    const { authApi } = await server.ssrLoadModule('/src/apis/auth_api.js')
+    await authApi.getUserAccessOptions({ search: ' zhang ', includeUids: ['u1', 'u2'], roles: ['admin', 'superadmin'], limit: 50 })
+    const pushed = decodeURIComponent(requests[0])
+    assert.match(pushed, /search=zhang/)
+    assert.match(pushed, /include_uids=u1,u2/)
+    assert.match(pushed, /roles=admin,superadmin/)
+    await authApi.getUserAccessOptions({ includeUids: ['u2'], limit: 0 })
+    const selectedQuery = new URL(requests[1], 'https://example.test').searchParams
+    assert.deepEqual(Array.from(selectedQuery), [['include_uids', 'u2'], ['limit', '0']])
+    await authApi.getUserAccessOptions()
+    assert.equal(requests[2], '/api/auth/users/access-options')
   })
 })

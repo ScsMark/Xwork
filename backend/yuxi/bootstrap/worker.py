@@ -5,7 +5,6 @@ import inspect
 import time
 
 from yuxi.bootstrap.capabilities import knowledge_enabled
-from yuxi.infrastructure.connections import refresh_connections, refresh_loop
 from yuxi.infrastructure.observability.logging import logger
 from yuxi.infrastructure.postgres.manager import pg_manager
 from yuxi.infrastructure.postgres.schema import require_current_schema
@@ -37,7 +36,6 @@ from yuxi.workers.background_jobs import reconcile_and_publish_jobs
 _RECONCILIATION_TASK_KEY = "agent_run_reconciliation_task"
 _JOB_RECONCILIATION_TASK_KEY = "background_job_reconciliation_task"
 _SANDBOX_CLEANUP_TASK_KEY = "sandbox_cleanup_task"
-_CONNECTION_REFRESH_TASK_KEY = "infrastructure_connection_refresh_task"
 _CHECKPOINT_SWEEP_TASK_KEY = "checkpoint_sweep_task"
 _WORKSPACE_USAGE_TASK_KEY = "workspace_usage_task"
 
@@ -81,9 +79,6 @@ async def startup(ctx: dict) -> None:
     ctx[_RECONCILIATION_TASK_KEY] = asyncio.create_task(_reconcile_agent_run_leases_forever())
     ctx[_JOB_RECONCILIATION_TASK_KEY] = asyncio.create_task(_reconcile_background_jobs_forever())
     ctx[_SANDBOX_CLEANUP_TASK_KEY] = asyncio.create_task(_reconcile_sandboxes_forever())
-    # 装载连接地址快照并启动周期刷新：设置页保存后 worker 无需重启即可生效。
-    await refresh_connections()
-    ctx[_CONNECTION_REFRESH_TASK_KEY] = asyncio.create_task(refresh_loop())
     ctx[_CHECKPOINT_SWEEP_TASK_KEY] = asyncio.create_task(_sweep_checkpoint_garbage_forever())
     ctx[_WORKSPACE_USAGE_TASK_KEY] = asyncio.create_task(_scan_workspace_usage_forever())
 
@@ -96,7 +91,6 @@ async def shutdown(ctx: dict) -> None:
             ctx.pop(_RECONCILIATION_TASK_KEY, None),
             ctx.pop(_JOB_RECONCILIATION_TASK_KEY, None),
             ctx.pop(_SANDBOX_CLEANUP_TASK_KEY, None),
-            ctx.pop(_CONNECTION_REFRESH_TASK_KEY, None),
             ctx.pop(_CHECKPOINT_SWEEP_TASK_KEY, None),
             ctx.pop(_WORKSPACE_USAGE_TASK_KEY, None),
         ]

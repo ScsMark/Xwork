@@ -77,7 +77,6 @@ async def get_agent_state_view(
             response["parent_thread_id"] = agent_session.parent_thread_id
 
         if not projection_fresh and terminal_run and checkpoint_id is not None:
-            # 懒回填：兜底读为属主本人行幂等回写，冷线程打开一次即转快路径；非终态不写，避免把演进中的状态定格成新鲜投影。
             await _save_state_projection_best_effort(
                 db,
                 uid=current_uid,

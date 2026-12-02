@@ -53,6 +53,8 @@ cache
 .yuxi-identity/
 .pytest_cache
 .zcode
+/.zcodeignore
+/CLAUDE.md
 
 *.secret*
 *.nogit*
@@ -70,8 +72,3 @@ frontend/package-lock.json
 docker/volumes
 docs/vibe
 /backend/test/ci-reports/
-
-# local runtime logs
-.local/
-
-deploy/local.env

@@ -49,10 +49,6 @@ RUN find /app/yuxi -type d -exec chmod 0755 {} + \
     && find /app/yuxi -type f -exec chmod 0644 {} +
 
 # 依赖版本与发行文件下载地址由锁文件固定。
-# 锁文件已指向国内镜像（见 backend/uv.lock 的 registry），此处同时设置默认源，
-# 便于临时改动锁文件后仍走镜像，避免访问官方 CDN 超时。
-ENV UV_DEFAULT_INDEX=https://mirrors.aliyun.com/pypi/simple/
-ENV UV_HTTP_TIMEOUT=120
 RUN uv sync --no-cache --group test --no-dev --frozen
 
 COPY --chown=0:0 --chmod=0755 docker/api-entrypoint.sh /usr/local/bin/yuxi-entrypoint

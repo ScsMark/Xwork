@@ -24,7 +24,6 @@ export const ABRIDGE_TOOL_NAMES = {
   browser_act: '操作网页'
 }
 
-/** 查询与取消操作的回执可携带浏览器脚本或命令输出。 */
 export const ABRIDGE_OPERATION_RECEIPT_TOOLS = ['operation_status', 'operation_cancel']
 
 /** 从 aBridge 的文本与截图混合回执中读取结构化执行结果。 */

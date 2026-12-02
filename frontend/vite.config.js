@@ -2,6 +2,8 @@ import fs from 'node:fs'
 import { createRequire } from 'node:module'
 import path from 'node:path'
 import { fileURLToPath, URL } from 'node:url'
+import { constants } from 'node:zlib'
+import compression from 'compression'
 import { defineConfig, loadEnv } from 'vite'
 import esbuild from 'esbuild'
 import vue from '@vitejs/plugin-vue'
@@ -44,6 +46,20 @@ const jszipEsmPlugin = {
 }
 
 // 只压缩开发模块及其内联 source map，API 代理和 SSE 直接流式交付。
+const devModuleCompression = {
+  name: 'dev-module-compression',
+  configureServer(server) {
+    const compress = compression({
+      level: constants.Z_BEST_SPEED,
+      brotli: { params: { [constants.BROTLI_PARAM_QUALITY]: 1 } }
+    })
+    server.middlewares.use('/src', compress)
+    server.middlewares.use('/node_modules', compress)
+    server.middlewares.use('/@vite', compress)
+    server.middlewares.use('/@id', compress)
+  }
+}
+
 // 快照只在构建进程读取，浏览器只接收展示字段；模型覆盖随锁定依赖更新。
 const modelMetadataPlugin = {
   name: 'model-display-metadata',
@@ -165,6 +181,7 @@ export default defineConfig(({ mode }) => {
           config.optimizeDeps.exclude = [...exclude]
         }
       },
+      devModuleCompression
     ],
     resolve: {
       alias: {
