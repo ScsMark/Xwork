@@ -24,12 +24,23 @@ from yuxi.shared.errors import StateConflictError, UpstreamError
 MAX_STDIN_BYTES = 100 * 1024 * 1024
 
 
+def _resolve_sandbox_runner_url(base_url: str | None) -> str:
+    """解析沙箱执行器地址：显式参数优先，其次设置页生效值，最后环境变量。"""
+
+    if base_url:
+        return base_url.rstrip("/")
+    from yuxi.infrastructure.connections import get_connection
+
+    resolved = get_connection("SANDBOX_RUNNER_URL") or os.environ.get("SANDBOX_RUNNER_URL", "")
+    return (resolved or "http://sandbox-runner:8090").rstrip("/")
+
+
 class SandboxRunnerClient:
     """通过窄 HTTP 契约访问持有 Docker socket 的独立 runner。"""
 
     def __init__(self, *, base_url: str | None = None, token: str | None = None):
         """地址与令牌只从部署配置取得，不接受模型输入。"""
-        self.base_url = (base_url or os.environ.get("SANDBOX_RUNNER_URL", "http://sandbox-runner:8090")).rstrip("/")
+        self.base_url = _resolve_sandbox_runner_url(base_url)
         self.token = token if token is not None else os.environ.get("SANDBOX_RUNNER_TOKEN", "")
 
     def health(self) -> dict:

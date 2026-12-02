@@ -106,6 +106,19 @@ const router = createRouter({
       }
     },
     {
+      path: '/infrastructure',
+      name: 'infrastructure',
+      component: AppLayout,
+      children: [
+        {
+          path: '',
+          name: 'InfrastructureComp',
+          component: () => import('../../pages/InfraView.vue'),
+          meta: { keepAlive: false, requiresAuth: true, requiresSuperAdmin: true }
+        }
+      ]
+    },
+    {
       path: '/agent-manage',
       name: 'agent-manage',
       component: AppLayout,

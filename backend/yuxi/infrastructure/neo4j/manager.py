@@ -14,6 +14,14 @@ _shared_neo4j_connection: Neo4jConnectionManager | None = None
 _shared_neo4j_connection_lock = threading.Lock()
 
 
+def _resolve_neo4j_uri() -> str:
+    """解析 Neo4j 地址：优先设置页配置的生效值，其次环境变量，最后内置默认。"""
+
+    from yuxi.infrastructure.connections import get_connection
+
+    return get_connection("NEO4J_URI") or os.environ.get("NEO4J_URI") or "bolt://localhost:7687"
+
+
 def safe_neo4j_label(value: str) -> str:
     """校验并返回可安全拼接进 Cypher 的标签名。"""
     if not _SAFE_NEO4J_LABEL_RE.match(value or ""):
@@ -58,7 +66,7 @@ class Neo4jConnectionManager:
         if self.driver and self._is_connected():
             return
 
-        uri = os.environ.get("NEO4J_URI", "bolt://localhost:7687")
+        uri = _resolve_neo4j_uri()
         username = os.environ.get("NEO4J_USERNAME", "neo4j")
         password = os.environ.get("NEO4J_PASSWORD", "0123456789")
 

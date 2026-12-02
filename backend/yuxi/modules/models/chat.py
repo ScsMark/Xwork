@@ -152,6 +152,78 @@ class ChatAnthropicAdapter(ObserveModelStream, ChatAnthropic):
         return payload
 
 
+def flatten_system_block_content(payload: dict) -> None:
+    """把 system 消息的 content 块数组拍平为字符串。
+
+    llama.cpp/minja 的 qwen3.5 内嵌模板在 tools 分支中对块数组 system content
+    渲染失败，误报 "System message must be at the beginning"（实际顺序正常）。
+    当 system content 为全 text 块的数组时，用换行 join 拍平成纯字符串。
+    """
+    messages = payload.get("messages")
+    if not isinstance(messages, list):
+        return
+    for message in messages:
+        if not isinstance(message, dict) or message.get("role") != "system":
+            continue
+        content = message.get("content")
+        if (
+            isinstance(content, list)
+            and content
+            and all(
+                isinstance(block, dict)
+                and block.get("type") == "text"
+                and isinstance(block.get("text"), str)
+                for block in content
+            )
+        ):
+            message["content"] = "\n".join(block["text"] for block in content)
+
+
+def merge_leading_system_messages(payload: dict) -> None:
+    """把散落的 system 消息合并进首条。
+
+    Qwen3.5 / Mistral 等严格模板会在模板里 raise "System message must be at the beginning"，
+    只要 messages[1:] 出现 system 就整条请求 500。此处统一收敛为唯一首条 system，
+    其余非 system 消息顺序不变。
+    """
+    messages = payload.get("messages")
+    if not isinstance(messages, list) or len(messages) < 2:
+        return
+    if not any(isinstance(message, dict) and message.get("role") == "system" for message in messages[1:]):
+        return
+
+    def as_text(content) -> str:
+        if isinstance(content, str):
+            return content
+        if isinstance(content, list):
+            return "\n".join(
+                block.get("text", "")
+                for block in content
+                if isinstance(block, dict) and block.get("type") == "text"
+            )
+        return ""
+
+    parts: list[str] = []
+    others: list[dict] = []
+    for message in messages:
+        if not isinstance(message, dict):
+            others.append(message)
+            continue
+        if message.get("role") == "system":
+            text = as_text(message.get("content"))
+            if text:
+                parts.append(text)
+            continue
+        others.append(message)
+
+    merged = "\n\n".join(parts)
+    logger.warning(
+        "检测到非首条 system 消息，已合并到首条；原始角色序列: {}",
+        [message.get("role") if isinstance(message, dict) else type(message).__name__ for message in messages],
+    )
+    payload["messages"] = ([{"role": "system", "content": merged}] if merged else []) + others
+
+
 class ChatCompletionsAdapter(ObserveModelStream, ChatOpenAI):
     """在解析边界保留扩展字段，HTTP、重试和工具绑定由上游负责。"""
 
@@ -221,6 +293,8 @@ class ChatCompletionsAdapter(ObserveModelStream, ChatOpenAI):
             if message.get("role") == "tool" and isinstance(content, list):
                 if all(isinstance(block, dict) and block.get("type") == "text" and isinstance(block.get("text"), str) for block in content):
                     message["content"] = "\n".join(block["text"] for block in content)
+        merge_leading_system_messages(payload)
+        flatten_system_block_content(payload)
         return payload
 
     def _restore_wire_reasoning(self, originals: list, wire_messages: list[dict]) -> None:

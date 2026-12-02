@@ -22,6 +22,14 @@ _DEFAULT_PUBLIC_PORT = 9000
 _DEFAULT_PUBLIC_ENDPOINT = f"localhost:{_DEFAULT_PUBLIC_PORT}"
 
 
+def _resolve_minio_endpoint() -> str:
+    """解析 MinIO 地址：优先设置页配置的生效值，其次环境变量，最后内置默认。"""
+
+    from yuxi.infrastructure.connections import get_connection
+
+    return get_connection("MINIO_URI") or os.getenv("MINIO_URI") or "http://minio:9000"
+
+
 class StorageError(Exception):
     """存储相关异常基类。"""
 
@@ -71,7 +79,7 @@ class MinIOClient:
 
     def __init__(self):
         """初始化 MinIO 客户端配置，连接在首次使用时建立。"""
-        self.endpoint: str = os.getenv("MINIO_URI") or "http://minio:9000"
+        self.endpoint: str = _resolve_minio_endpoint()
         self.access_key: str = os.getenv("MINIO_ACCESS_KEY") or "minioadmin"
         self.secret_key: str = os.getenv("MINIO_SECRET_KEY") or "minioadmin"
         self.public_base_url: str = _public_base_url()
@@ -371,6 +379,13 @@ def get_minio_client() -> MinIOClient:
     if _default_client is None:
         _default_client = MinIOClient()
     return _default_client
+
+
+def reset_minio_client() -> None:
+    """丢弃进程级客户端，使下次访问按当前生效地址重建连接。"""
+
+    global _default_client
+    _default_client = None
 
 
 async def aupload_file_to_minio(bucket_name: str, file_name: str, data: bytes) -> str:

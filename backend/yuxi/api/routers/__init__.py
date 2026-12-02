@@ -20,6 +20,7 @@ from yuxi.api.routers.identity.departments import department
 from yuxi.api.routers.identity.provider import router as identity_provider_router
 from yuxi.api.routers.identity.sandbox import router as user_sandbox_router
 from yuxi.api.routers.identity.users import user_router
+from yuxi.api.routers.infrastructure import router as infrastructure_router
 from yuxi.api.routers.knowledge.dashboard import knowledge_dashboard
 from yuxi.api.routers.knowledge.evaluation import evaluation
 from yuxi.api.routers.knowledge.graphs import graph
@@ -67,6 +68,7 @@ router.include_router(user_router)  # /api/user/* 用户级配置与凭据
 router.include_router(filesystem_router)  # /api/viewer/filesystem/* 工作台文件系统视图
 router.include_router(workspace_routes)  # /api/workspace/* 用户个人工作区
 router.include_router(mention_router)  # /api/mention/* 提及文件搜索接口
+router.include_router(infrastructure_router)  # /api/infrastructure/* 连接地址配置与服务状态
 
 if knowledge_enabled():
     router.include_router(public_knowledge_router)
