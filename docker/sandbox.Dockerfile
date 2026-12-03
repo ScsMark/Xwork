@@ -14,6 +14,8 @@ RUN apt-get update \
         ca-certificates \
         curl \
         file \
+        fonts-wqy-zenhei \
+        fonts-wqy-microhei \
         git \
         iproute2 \
         jq \
@@ -46,7 +48,14 @@ RUN pip install --no-cache-dir \
         openpyxl \
         pillow \
         pymysql \
-        requests
+        requests \
+    && pip install --no-cache-dir \
+        matplotlib==3.10.0 \
+        numpy==2.1.3 \
+        pandas==2.2.3 \
+        python-docx==1.1.2 \
+        xlrd==2.0.1 \
+        xlsxwriter==3.2.0
 
 COPY --from=ghcr.io/astral-sh/uv:0.12.6 /uv /uvx /usr/local/bin/
 
