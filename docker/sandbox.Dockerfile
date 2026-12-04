@@ -42,20 +42,25 @@ RUN ln -s ../lib/node_modules/npm/bin/npm-cli.js /usr/local/bin/npm \
 
 RUN npm install --global skills@1.7.4 && npm cache clean --force
 
-RUN pip install --no-cache-dir \
+# 索引可覆盖：镜像站缺包时用 --build-arg PIP_INDEX_URL=... 换源，无需改 Dockerfile。
+ARG PIP_INDEX_URL=
+ARG PIP_TRUSTED_HOST=
+
+RUN pip_args=""; \
+    if [ -n "$PIP_INDEX_URL" ]; then pip_args="--index-url $PIP_INDEX_URL"; fi; \
+    if [ -n "$PIP_TRUSTED_HOST" ]; then pip_args="$pip_args --trusted-host $PIP_TRUSTED_HOST"; fi; \
+    pip install --no-cache-dir --retries 5 --timeout 60 $pip_args \
         beautifulsoup4 \
         httpx \
         openpyxl \
         pillow \
         pymysql \
         requests \
-    && pip install --no-cache-dir \
-        matplotlib==3.10.0 \
-        numpy==2.1.3 \
-        pandas==2.2.3 \
-        python-docx==1.1.2 \
-        xlrd==2.0.1 \
-        xlsxwriter==3.2.0
+        "matplotlib>=3.10,<3.11" \
+        "pandas>=2.2.3,<2.4" \
+        "python-docx>=1.1.2,<2" \
+        "xlrd>=2.0.1,<3" \
+        "xlsxwriter>=3.2,<4"
 
 COPY --from=ghcr.io/astral-sh/uv:0.12.6 /uv /uvx /usr/local/bin/
 
