@@ -22,6 +22,8 @@ values.update(
     SANDBOX_BACKEND="container",
     SANDBOX_RUNNER_URL="http://sandbox-runner:8090",
     SANDBOX_RUNNER_TOKEN=secrets.token_urlsafe(32),
+    SANDBOX_QUEUE_SIGNING_KEY=secrets.token_hex(32),
+    SANDBOX_POSTGRES_PASSWORD=secrets.token_hex(32),
     YUXI_ENCRYPTION_KEY=base64.urlsafe_b64encode(secrets.token_bytes(32)).decode(),
     CUBE_API_URL="",
     CUBE_API_KEY="",

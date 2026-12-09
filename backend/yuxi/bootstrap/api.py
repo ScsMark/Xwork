@@ -1,6 +1,5 @@
 """API 进程启动组件、readiness 状态与资源关闭适配。"""
 
-import asyncio
 import inspect
 from collections.abc import Callable
 
@@ -8,20 +7,15 @@ from fastapi import FastAPI
 
 from yuxi import get_version
 from yuxi.bootstrap.capabilities import knowledge_enabled
-from yuxi.infrastructure.connections import refresh_connections, refresh_loop
 from yuxi.infrastructure.observability.logging import logger
 from yuxi.infrastructure.postgres.manager import pg_manager
 from yuxi.infrastructure.postgres.schema import require_current_schema
-from yuxi.modules.agents.runtime.sandbox import check_sandbox_provider
 from yuxi.modules.agents.services.transport import get_redis_client
 from yuxi.modules.identity.oidc import get_oidc_config
 from yuxi.modules.identity.provider import require_provider_config
 from yuxi.modules.identity.security import AuthUtils
 from yuxi.modules.knowledge.mcp.auth import require_knowledge_delegation_config
 from yuxi.modules.workspace.services.quota import get_workspace_quota_bytes
-
-# 连接地址周期刷新任务句柄（进程级单例）
-_connection_refresh_task: asyncio.Task | None = None
 
 
 class RequiredStartupComponentError(RuntimeError):
@@ -77,8 +71,6 @@ async def startup(app: FastAPI) -> None:
     except Exception as exc:
         logger.warning(f"Run queue redis unavailable on startup: error_type={type(exc).__name__}")
 
-    await _initialize_startup_component(app, name="sandbox_provider", required=True, operation=check_sandbox_provider)
-
     # 装载连接地址快照并启动周期刷新：管理员在设置页保存后本进程自动生效，无需重启。
     await _initialize_startup_component(
         app, name="infrastructure_connections", required=False, operation=_initialize_connection_addresses
@@ -96,7 +88,7 @@ async def startup(app: FastAPI) -> None:
     ░██      ░█████░██ ░██    ░██ ░██  v{get_version()}
 
     """)
-    logger.info("平台后端启动完成")
+    logger.info("Yuxi backend startup complete")
 
 
 async def shutdown_component(name: str, operation: Callable[[], object]) -> None:
@@ -114,35 +106,6 @@ def close_neo4j_connection() -> object:
     from yuxi.infrastructure.neo4j import close_shared_neo4j_connection
 
     return close_shared_neo4j_connection()
-
-
-async def _initialize_connection_addresses() -> None:
-    """装载连接地址快照并启动周期刷新任务。
-
-    管理员在设置页保存地址后，api 与 worker 都会在刷新周期内自动生效，
-    不需要重启容器。地址变化时由注册表负责重置持有旧地址的客户端。
-    """
-
-    global _connection_refresh_task
-
-    await refresh_connections()
-    _connection_refresh_task = asyncio.create_task(refresh_loop())
-
-
-async def stop_connection_refresh() -> None:
-    """停止连接地址周期刷新任务（进程退出时调用）。"""
-
-    global _connection_refresh_task
-
-    task = _connection_refresh_task
-    _connection_refresh_task = None
-    if task is None:
-        return
-    task.cancel()
-    try:
-        await task
-    except (asyncio.CancelledError, Exception):  # noqa: BLE001
-        pass
 
 
 async def _initialize_startup_component(app: FastAPI, *, name: str, required: bool, operation: Callable[[], object]) -> None:
@@ -176,3 +139,34 @@ async def _run_operation(operation: Callable[[], object]) -> None:
     result = operation()
     if inspect.isawaitable(result):
         await result
+
+_connection_refresh_task: asyncio.Task | None = None
+
+
+async def _initialize_connection_addresses() -> None:
+    """装载连接地址快照并启动周期刷新任务。
+
+    管理员在设置页保存地址后，api 与 worker 都会在刷新周期内自动生效，
+    不需要重启容器。地址变化时由注册表负责重置持有旧地址的客户端。
+    """
+
+    global _connection_refresh_task
+
+    await refresh_connections()
+    _connection_refresh_task = asyncio.create_task(refresh_loop())
+
+
+async def stop_connection_refresh() -> None:
+    """停止连接地址周期刷新任务（进程退出时调用）。"""
+
+    global _connection_refresh_task
+
+    task = _connection_refresh_task
+    _connection_refresh_task = None
+    if task is None:
+        return
+    task.cancel()
+    try:
+        await task
+    except (asyncio.CancelledError, Exception):  # noqa: BLE001
+        pass
