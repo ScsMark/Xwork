@@ -19,6 +19,9 @@ ENV TZ=Asia/Shanghai \
 RUN npm config set registry https://registry.npmmirror.com --global \
     && npm cache clean --force
 
+# 换用国内 Debian 软件源：deb.debian.org 走 Fastly CDN，境内直连经常超时
+RUN sed -i 's@deb\.debian\.org@mirrors.aliyun.com@g' /etc/apt/sources.list.d/debian.sources
+
 # 设置时区并使用基础镜像的软件源安装系统依赖
 RUN set -ex \
     && ln -snf /usr/share/zoneinfo/$TZ /etc/localtime && echo $TZ > /etc/timezone \
