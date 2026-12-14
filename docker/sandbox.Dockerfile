@@ -40,7 +40,7 @@ RUN ln -s ../lib/node_modules/npm/bin/npm-cli.js /usr/local/bin/npm \
     && ln -s ../lib/node_modules/npm/bin/npx-cli.js /usr/local/bin/npx \
     && node --version && npm --version
 
-RUN npm install --global skills@1.7.4 && npm cache clean --force
+RUN npm install --global --ignore-scripts skills@1.11.0 && npm cache clean --force
 
 # 索引可覆盖：镜像站缺包时用 --build-arg PIP_INDEX_URL=... 换源，无需改 Dockerfile。
 ARG PIP_INDEX_URL=
