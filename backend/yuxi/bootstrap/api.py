@@ -1,5 +1,6 @@
 """API 进程启动组件、readiness 状态与资源关闭适配。"""
 
+import asyncio
 import inspect
 from collections.abc import Callable
 
