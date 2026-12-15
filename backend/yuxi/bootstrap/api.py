@@ -8,6 +8,7 @@ from fastapi import FastAPI
 
 from yuxi import get_version
 from yuxi.bootstrap.capabilities import knowledge_enabled
+from yuxi.infrastructure.connections import refresh_connections, refresh_loop
 from yuxi.infrastructure.observability.logging import logger
 from yuxi.infrastructure.postgres.manager import pg_manager
 from yuxi.infrastructure.postgres.schema import require_current_schema

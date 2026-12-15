@@ -220,7 +220,7 @@ def _reset_clients(changed: list[str]) -> None:
             logger.warning(f"Failed to close Neo4j connection: error_type={type(exc).__name__}")
     if "SANDBOX_RUNNER_URL" in changed:
         try:
-            from yuxi.modules.agents.runtime.sandbox.provider import reset_sandbox_provider
+            from yuxi.modules.sandbox.environment import reset_sandbox_provider
 
             reset_sandbox_provider()
         except Exception as exc:  # noqa: BLE001

@@ -31,6 +31,12 @@ def get_sandbox_provider() -> SandboxEnvironment:
     return _sandbox_provider
 
 
+def reset_sandbox_provider() -> None:
+    """丢弃持有旧地址的实例，下次调用按当前配置重建。"""
+    global _sandbox_provider
+    _sandbox_provider = None
+
+
 def validate_sandbox_configuration() -> str:
     """只校验业务进程连接当前执行后端所需的部署配置。"""
     backend = os.environ.get("SANDBOX_BACKEND", "container").strip().lower()
