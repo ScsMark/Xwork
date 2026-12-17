@@ -980,11 +980,6 @@ div.header,
     }
   }
 }
-@media (prefers-reduced-motion: reduce) {
-  .header {
-    transition: none;
-  }
-}
 @media (max-width: 767px) {
   .app-layout {
     min-width: 0;
