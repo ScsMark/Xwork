@@ -33,12 +33,23 @@ _SERVICE_ERRORS = {
 }
 
 
+def _resolve_sandbox_runner_url(base_url: str | None) -> str:
+    """解析沙盒执行器地址：显式参数优先，其次设置页生效值，最后环境变量。"""
+
+    if base_url:
+        return base_url.rstrip("/")
+    from yuxi.infrastructure.connections import get_connection
+
+    resolved = get_connection("SANDBOX_RUNNER_URL") or os.environ.get("SANDBOX_RUNNER_URL", "")
+    return (resolved or "http://sandbox-runner:8090").rstrip("/")
+
+
 class SandboxClient:
     """所有操作通过 Runner 执行，除启动和重建外，取消时关闭正在等待的 HTTP 请求。"""
 
     def __init__(self, *, base_url: str | None = None, token: str | None = None):
         """内部令牌与服务地址不可来自用户输入或模型参数。"""
-        self._url = base_url or os.environ.get("SANDBOX_RUNNER_URL", "http://sandbox-runner:8090")
+        self._url = _resolve_sandbox_runner_url(base_url)
         self._token = (token if token is not None else os.environ.get("SANDBOX_RUNNER_TOKEN", "")).strip()
 
     @staticmethod

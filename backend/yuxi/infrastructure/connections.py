@@ -3,8 +3,8 @@
 平台允许管理员在设置页调整各基础组件的连接地址。取值优先级为
 「数据库中的管理员配置 → 部署环境变量 → 内置默认地址」。
 
-地址变化后重置持有旧地址的客户端（MinIO / Neo4j / 沙箱执行器），
-使后续调用立即使用新地址；Milvus 按知识库实例创建，新实例自然生效。
+地址变化后重置持有旧地址的客户端（MinIO / Neo4j），
+使后续调用立即使用新地址；沙箱客户端每次调用按当前地址创建，Milvus 按知识库实例创建，新实例自然生效。
 """
 
 from __future__ import annotations
@@ -218,13 +218,6 @@ def _reset_clients(changed: list[str]) -> None:
             close_shared_neo4j_connection()
         except Exception as exc:  # noqa: BLE001
             logger.warning(f"Failed to close Neo4j connection: error_type={type(exc).__name__}")
-    if "SANDBOX_RUNNER_URL" in changed:
-        try:
-            from yuxi.modules.sandbox.environment import reset_sandbox_provider
-
-            reset_sandbox_provider()
-        except Exception as exc:  # noqa: BLE001
-            logger.warning(f"Failed to reset sandbox provider: error_type={type(exc).__name__}")
 
 
 async def refresh_connections() -> list[str]:
