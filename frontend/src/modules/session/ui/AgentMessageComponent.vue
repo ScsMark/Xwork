@@ -238,7 +238,7 @@ const messageContent = computed(() => MessageProcessor.parseAssistantMessageBody
     padding: 10px 16px;
     box-shadow:
       inset 0 1px 0 rgba(255, 255, 255, 0.16),
-      0 6px 18px rgba(4, 106, 130, 0.18);
+      0 6px 18px rgba(23, 108, 107, 0.18);
 
     :deep(.mention-ref-token) {
       color: rgba(255, 255, 255, 0.94);

@@ -4,23 +4,37 @@
  */
 
 body {
+  font-family: var(--font-family);
   font-size: 14px;
-  line-height: 1.6;
-  background: var(--bg-page);
+  line-height: 1.55;
+  color: var(--ink-2);
+  background:
+    radial-gradient(circle at 12% -8%, rgba(23, 108, 107, 0.08), transparent 34%),
+    linear-gradient(180deg, var(--page-top) 0%, var(--page-mid) 46%, var(--page-bottom) 100%);
+  background-attachment: fixed;
 }
 
-/* 页面与主内容区统一使用冷灰蓝底色，纯白卡片在其上形成分层。 */
+/* 页面与主内容区透出冷雾纸底，纯白卡片与浮层在其上形成清晰层级。 */
 #app-router-view {
-  background: var(--bg-page);
+  background: transparent;
+}
+
+h1,
+h2,
+h3,
+.ant-modal-title {
+  font-family: var(--font-display);
+  letter-spacing: -0.01em;
 }
 
 ::selection {
-  background: color-mix(in srgb, var(--main-500) 24%, transparent);
+  background: rgba(23, 108, 107, 0.22);
 }
 
 /* ---------- 按钮 ---------- */
 .ant-btn {
-  font-weight: 500;
+  font-weight: 600;
+  border-radius: var(--radius-control) !important;
   box-shadow: none;
   transition:
     background-color 0.18s ease,
@@ -38,7 +52,7 @@ body {
 
 .ant-btn-default:not(:disabled):not(.ant-btn-disabled):hover {
   border-color: var(--border-surface-hover);
-  background: var(--gray-0);
+  background: var(--gray-5);
   color: var(--main-700);
 }
 
@@ -47,15 +61,17 @@ body {
   background: var(--gradient-primary) !important;
   color: #ffffff !important;
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.22),
-    0 4px 12px rgba(4, 106, 130, 0.2) !important;
+    inset 0 1px 0 rgba(255, 255, 255, 0.16),
+    0 1px 2px rgba(10, 30, 29, 0.16),
+    0 10px 20px -10px rgba(15, 84, 83, 0.55) !important;
 }
 
 .ant-btn-primary:not(.ant-btn-dangerous):not(:disabled):not(.ant-btn-disabled):hover {
   background: var(--gradient-primary-hover) !important;
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.26),
-    0 6px 16px rgba(4, 106, 130, 0.28) !important;
+    inset 0 1px 0 rgba(255, 255, 255, 0.2),
+    0 2px 4px rgba(10, 30, 29, 0.16),
+    0 14px 24px -10px rgba(15, 84, 83, 0.6) !important;
   transform: translateY(-1px);
 }
 
@@ -63,7 +79,7 @@ body {
   transform: translateY(0);
   box-shadow:
     inset 0 1px 2px rgba(0, 0, 0, 0.14),
-    0 2px 6px rgba(4, 106, 130, 0.18) !important;
+    0 2px 6px rgba(15, 84, 83, 0.2) !important;
 }
 
 .ant-btn:focus-visible {
@@ -80,7 +96,8 @@ body {
 .ant-select-multiple .ant-select-selector {
   border-radius: var(--radius-control) !important;
   border-color: var(--border-surface) !important;
-  background: var(--gray-0);
+  background: var(--gray-5);
+  color: var(--ink-1);
 }
 
 .ant-input:hover,
@@ -98,23 +115,21 @@ body {
 .ant-input-number-focused,
 .ant-picker-focused,
 .ant-select-focused:not(.ant-select-disabled):not(.ant-select-customize-input) .ant-select-selector {
-  border-color: var(--main-500) !important;
+  border-color: var(--main-700) !important;
   box-shadow: 0 0 0 3px var(--color-focus-ring) !important;
 }
 
 .ant-input::placeholder,
 .ant-select-selection-placeholder {
-  color: var(--gray-400);
+  color: var(--gray-500);
 }
 
 /* ---------- 浮层 ---------- */
 .ant-modal .ant-modal-content {
   border: 1px solid var(--border-surface);
-  border-radius: var(--radius-dialog) !important;
+  border-radius: 24px !important;
   background: var(--gray-0);
-  box-shadow:
-    0 24px 64px rgba(16, 24, 40, 0.18),
-    var(--shadow-popover) !important;
+  box-shadow: var(--shadow-popover) !important;
 }
 
 .ant-dropdown .ant-dropdown-menu,
@@ -124,6 +139,7 @@ body {
 .ant-dropdown-menu-submenu .ant-dropdown-menu {
   border: 1px solid var(--border-surface);
   border-radius: 12px !important;
+  background: var(--gray-0);
   box-shadow: var(--shadow-popover) !important;
   overflow: hidden;
 }
@@ -181,10 +197,11 @@ body {
   padding-top: 11px !important;
   padding-bottom: 11px !important;
   border-bottom: 1px solid var(--border-surface) !important;
-  background: color-mix(in srgb, var(--main-500) 5%, var(--gray-25)) !important;
-  color: var(--gray-600) !important;
-  font-size: 13px;
+  background: var(--panel-2) !important;
+  color: var(--ink-3) !important;
+  font-size: 12.5px;
   font-weight: 600;
+  letter-spacing: 0.02em;
 }
 
 .ant-table-wrapper .ant-table-thead > tr > th::before {
@@ -196,7 +213,7 @@ body {
 }
 
 .ant-table-wrapper .ant-table-tbody > tr:not(.ant-table-placeholder):hover > td {
-  background: color-mix(in srgb, var(--main-500) 7%, var(--gray-0)) !important;
+  background: color-mix(in srgb, var(--main-500) 5%, var(--gray-0)) !important;
 }
 
 .ant-table-wrapper .ant-table-tbody > tr.ant-table-row-selected > td {
@@ -226,7 +243,7 @@ html {
   background: linear-gradient(180deg, var(--gray-0) 0%, var(--gray-10) 100%);
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.8),
-    0 1px 2px rgba(7, 38, 48, 0.04);
+    0 1px 2px rgba(15, 35, 34, 0.04);
 }
 
 .ant-btn-default:not(.ant-btn-dangerous):not(:disabled):not(.ant-btn-disabled):hover {
@@ -235,7 +252,7 @@ html {
   color: var(--main-700);
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.86),
-    0 5px 12px -7px rgba(7, 38, 48, 0.22);
+    0 5px 12px -7px rgba(15, 35, 34, 0.22);
 }
 
 .ant-btn-default:not(.ant-btn-dangerous):not(:disabled):not(.ant-btn-disabled):active {
@@ -255,28 +272,30 @@ html {
 }
 
 .ant-tag {
-  padding-inline: 8px;
-  border-radius: 6px;
+  padding-inline: 9px;
+  border-radius: var(--radius-pill);
   border-color: var(--border-surface);
-  background: var(--gray-25);
+  background: var(--panel-2);
   color: var(--gray-700);
   font-size: 12px;
   line-height: 20px;
+  font-weight: 550;
 }
 
 .ant-segmented {
-  border-radius: 11px;
+  border: 1px solid var(--border-surface);
+  border-radius: var(--radius-control);
   padding: 3px;
+  background: color-mix(in srgb, var(--gray-0) 68%, transparent);
 }
 
 .ant-segmented .ant-segmented-item {
-  border-radius: 8px;
+  border-radius: 6px;
 }
 
 :root:not(.dark) .ant-segmented .ant-segmented-item-selected {
-  box-shadow:
-    0 1px 2px rgba(7, 38, 48, 0.06),
-    0 4px 10px -7px rgba(7, 38, 48, 0.22);
+  background: var(--gray-0);
+  box-shadow: 0 1px 2px rgba(15, 35, 34, 0.08);
 }
 
 .ant-alert {
@@ -316,7 +335,7 @@ html {
 .ant-picker,
 .ant-select-single:not(.ant-select-customize-input) .ant-select-selector,
 .ant-select-multiple .ant-select-selector {
-  box-shadow: inset 0 1px 2px rgba(7, 38, 48, 0.025);
+  box-shadow: inset 0 1px 2px rgba(15, 35, 34, 0.025);
 }
 
 .ant-input:focus,
@@ -328,12 +347,18 @@ html {
 .ant-select-focused:not(.ant-select-disabled):not(.ant-select-customize-input) .ant-select-selector {
   box-shadow:
     0 0 0 4px var(--color-focus-ring),
-    inset 0 1px 2px rgba(7, 38, 48, 0.03) !important;
+    inset 0 1px 2px rgba(15, 35, 34, 0.03) !important;
 }
 
 /* ---------- 深浅主题细分 ---------- */
+:root.dark body {
+  background:
+    radial-gradient(circle at 12% -8%, rgba(108, 199, 189, 0.08), transparent 34%),
+    linear-gradient(180deg, var(--page-top) 0%, var(--page-mid) 50%, var(--page-bottom) 100%);
+}
+
 :root.dark .ant-btn-default {
-  background: linear-gradient(180deg, var(--gray-10) 0%, var(--gray-20) 100%);
+  background: var(--gray-10);
   color: var(--gray-800);
 }
 
@@ -342,8 +367,22 @@ html {
   color: var(--main-700);
 }
 
+:root.dark .ant-input,
+:root.dark .ant-input-affix-wrapper,
+:root.dark .ant-input-number,
+:root.dark .ant-picker,
+:root.dark .ant-select-single:not(.ant-select-customize-input) .ant-select-selector,
+:root.dark .ant-select-multiple .ant-select-selector {
+  background: var(--gray-5);
+}
+
 :root.dark .ant-modal .ant-modal-content {
   box-shadow:
     0 28px 72px rgba(0, 0, 0, 0.5),
     var(--shadow-popover) !important;
+}
+
+/* 统一细滚动条，避免浅底上出现过重的系统滚动条。 */
+* {
+  scrollbar-color: color-mix(in srgb, var(--gray-400) 60%, transparent) transparent;
 }

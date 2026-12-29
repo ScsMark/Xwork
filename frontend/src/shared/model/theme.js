@@ -80,9 +80,9 @@ export const useThemeStore = defineStore('theme', () => {
         colorSplit: css('--border-surface'),
         colorFillAlter: css('--gray-25'),
         controlOutline: css('--color-focus-ring'),
-        borderRadius: 10,
+        borderRadius: 8,
         borderRadiusLG: 14,
-        borderRadiusSM: 7,
+        borderRadiusSM: 6,
         controlHeight: 38,
         controlHeightSM: 30,
         controlHeightLG: 44,
@@ -102,7 +102,7 @@ export const useThemeStore = defineStore('theme', () => {
           colorError: css('--color-error-700'),
           colorErrorHover: css('--color-error-700'),
           colorErrorActive: css('--color-error-900'),
-          primaryShadow: '0 4px 12px rgba(4, 106, 130, 0.18)'
+          primaryShadow: '0 1px 2px rgba(10, 30, 29, 0.16), 0 10px 20px -10px rgba(15, 84, 83, 0.55)'
         },
         Input: {
           activeBorderColor: css('--main-500'),
@@ -123,10 +123,10 @@ export const useThemeStore = defineStore('theme', () => {
           headerBg: css('--gray-0')
         },
         Tooltip: {
-          colorBgDefault: css('--gray-900'),
-          colorTextLightSolid: css('--gray-0')
+          colorBgDefault: css('--world-1'),
+          colorTextLightSolid: '#effaf7'
         },
-        Tag: { borderRadiusSM: 6 },
+        Tag: { borderRadiusSM: 999 },
         Table: {
           colorBgContainer: css('--gray-0'),
           headerBg: css('--gray-25'),
@@ -136,7 +136,7 @@ export const useThemeStore = defineStore('theme', () => {
           cellPaddingBlock: 14
         },
         Menu: {
-          itemBorderRadius: 10,
+          itemBorderRadius: 8,
           itemHeight: 38,
           itemSelectedBg: css('--main-40'),
           itemSelectedColor: css('--main-700'),

@@ -1325,8 +1325,8 @@ defineExpose({
   border: 1px solid color-mix(in srgb, var(--main-500) 18%, transparent);
   background: linear-gradient(180deg, var(--gray-0) 0%, var(--main-30) 100%);
   box-shadow:
-    0 1px 2px rgba(7, 38, 48, 0.05),
-    0 8px 20px -10px rgba(4, 106, 130, 0.28);
+    0 1px 2px rgba(15, 35, 34, 0.05),
+    0 8px 20px -10px rgba(23, 108, 107, 0.28);
   color: var(--main-700);
 }
 

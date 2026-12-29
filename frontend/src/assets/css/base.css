@@ -1,98 +1,137 @@
 /* color palette from <https://github.com/vuejs/theme> */
-/* https://material-foundation.github.io/material-theme-builder/ */
+/* 冷雾纸底 + 深青世界色 + 陶土告警色：与《XWork 工作台-样式原型》保持一致。 */
 :root {
-  --font-family: -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'Microsoft YaHei UI', 'HarmonyOS Sans SC',
-    'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+  --font-family: 'Segoe UI Variable', 'Segoe UI', 'PingFang SC', 'Microsoft YaHei UI', 'Microsoft YaHei',
+    'Noto Sans SC', 'HarmonyOS Sans SC', system-ui, -apple-system, sans-serif;
+  --font-display: 'Bahnschrift', 'Segoe UI Variable Display', 'Segoe UI', 'PingFang SC', 'Microsoft YaHei UI',
+    'Microsoft YaHei', sans-serif;
+  --font-mono: 'Cascadia Mono', 'SFMono-Regular', Consolas, 'Courier New', monospace;
   /* 字号设置缩放倍率；视口单位（vh/dvh/vw）统一按倍率换算为 1% 变量，避免放大后弹窗和布局溢出。 */
   --ui-scale: 1;
   --vh: calc(1vh / var(--ui-scale, 1));
   --dvh: calc(1dvh / var(--ui-scale, 1));
   --vw: calc(1vw / var(--ui-scale, 1));
-  --radius-control: 10px;
+  --radius-control: 8px;
   --radius-card: 14px;
-  --radius-dialog: 18px;
+  --radius-dialog: 22px;
+  --radius-shell: 28px;
+  --radius-pill: 999px;
+
+  /* 原型语义 token：页面、表面、墨色、强调色与世界色。 */
+  --page-top: #edf3f2;
+  --page-mid: #e9eeed;
+  --page-bottom: #e6eceb;
+  --page: #e9eeed;
+  --bg: #ffffff;
+  --panel-2: #f1f5f4;
+  --border: rgba(16, 38, 38, 0.08);
+  --border-strong: rgba(16, 38, 38, 0.15);
+  --ink-1: #0f2322;
+  --ink-2: #3a4b4a;
+  --ink-3: #5f7372;
+  --accent: #176c6b;
+  --accent-strong: #0f5453;
+  --accent-2: #c4633f;
+  --accent-soft: rgba(23, 108, 107, 0.1);
+  --on-accent: #ffffff;
+  --glow: rgba(23, 108, 107, 0.24);
+  --world-1: #0d3534;
+  --world-2: #114845;
+  --world-3: #17605b;
+  --mint: #a9e5d8;
+  --ok: #2c7a62;
+  --ok-ink: #1d5c49;
+  --warn: #b77a16;
+  --warn-ink: #8a4b04;
+  --bad: #c0453c;
+  --bad-ink: #8f2d26;
+
   --color-on-primary: #ffffff;
   --color-text-inverse: #ffffff;
-  --shadow-popover: 0 18px 42px -12px rgba(7, 38, 48, 0.22), 0 3px 10px rgba(7, 38, 48, 0.07);
-  --shadow-card: 0 1px 2px rgba(7, 38, 48, 0.05), 0 10px 28px -12px rgba(7, 38, 48, 0.14);
-  --shadow-card-hover: 0 2px 4px rgba(7, 38, 48, 0.06), 0 20px 40px -18px rgba(7, 38, 48, 0.22);
-  --shadow-sidebar: 8px 0 32px -8px rgba(7, 38, 48, 0.12);
-  --shadow-composer: 0 1px 2px rgba(7, 38, 48, 0.05), 0 18px 42px -10px rgba(7, 38, 48, 0.16), 0 42px 90px -42px rgba(7, 38, 48, 0.26);
-  --gradient-primary: linear-gradient(135deg, #046a82 0%, #0689a4 52%, #0196b2 100%);
-  --gradient-primary-hover: linear-gradient(135deg, #035c71 0%, #047b94 52%, #0188a3 100%);
-  --gradient-title: linear-gradient(115deg, #023e51 0%, #046a82 44%, #0192ae 100%);
-  --color-focus-ring: rgba(4, 106, 130, 0.14);
+  --shadow-popover: 0 2px 6px rgba(15, 35, 34, 0.06), 0 18px 42px -12px rgba(15, 35, 34, 0.18),
+    0 48px 80px -40px rgba(15, 35, 34, 0.2);
+  --shadow-card: 0 1px 2px rgba(15, 35, 34, 0.04), 0 10px 24px -8px rgba(15, 35, 34, 0.1),
+    0 28px 48px -30px rgba(15, 35, 34, 0.14);
+  --shadow-card-hover: 0 2px 4px rgba(15, 35, 34, 0.06), 0 20px 40px -16px rgba(15, 35, 34, 0.18),
+    0 36px 64px -34px rgba(15, 35, 34, 0.2);
+  --shadow-sidebar: 8px 0 30px -18px rgba(15, 35, 34, 0.14);
+  --shadow-composer: 0 2px 6px rgba(15, 35, 34, 0.06), 0 18px 42px -12px rgba(15, 35, 34, 0.18),
+    0 48px 80px -40px rgba(15, 35, 34, 0.2);
+  --gradient-primary: linear-gradient(145deg, #176c6b 0%, #0f5453 100%);
+  --gradient-primary-hover: linear-gradient(145deg, #1a7775 0%, #0d4c4b 100%);
+  --gradient-title: linear-gradient(115deg, #0d3534 0%, #176c6b 58%, #0f5453 100%);
+  --color-focus-ring: rgba(23, 108, 107, 0.18);
   --color-accent-gold: var(--second-500);
-  --color-accent-gold-bg: rgba(201, 152, 60, 0.12);
+  --color-accent-gold-bg: rgba(196, 99, 63, 0.12);
 
-  --main-1000: #01151f;
-  --main-900: #023944;
-  --main-800: #035065;
-  --main-700: #046a82;
-  --main-600: #24839a;
-  --main-500: #3996ae;
-  --main-400: #5faec2;
-  --main-300: #82c3d6;
-  --main-200: #a3d8e8;
-  --main-100: #c4eaf5;
-  --main-50: #e1f6fb;
-  --main-40: #eaf3f5;
-  --main-30: #f7fbfd;
-  --main-20: #f6f9fa;
-  --main-10: #fafcfd;
-  --main-5: #fcfefe;
-  --main-1: #fefefe;
+  --main-1000: #062421;
+  --main-900: #0d3534;
+  --main-800: #0f5453;
+  --main-700: #176c6b;
+  --main-600: #1f7f7c;
+  --main-500: #2b918d;
+  --main-400: #4fa7a2;
+  --main-300: #7ac0b9;
+  --main-200: #a9d8d2;
+  --main-100: #cbe9e4;
+  --main-50: #e2f1ee;
+  --main-40: #edf5f4;
+  --main-30: #f3f8f7;
+  --main-20: #f5f9f8;
+  --main-10: #f8fbfa;
+  --main-5: #fbfdfc;
+  --main-1: #fdfefe;
   --main-0: #ffffff;
 
   /* 保留原有的 main 变量 */
   --main-color: var(--main-700);
-  --main-bright: #0188a6;
+  --main-bright: #1f8b87;
 
-  /* 辅助色：暖金色系，基准 --second-500 #c9983c，刻度与 --main-* 对齐 */
-  --second-1000: #2e2108;
-  --second-900: #4a350d;
-  --second-800: #6b4d14;
-  --second-700: #8a641d;
-  --second-600: #a97e2b;
-  --second-500: #c9983c;
-  --second-400: #d4ac5f;
-  --second-300: #dfc183;
-  --second-200: #ead5a8;
-  --second-100: #f4e8cc;
-  --second-50: #faf3e2;
-  --second-40: #f6efe0;
-  --second-30: #fbf8f0;
-  --second-20: #faf7ee;
-  --second-10: #fcfbf6;
-  --second-5: #fefdfa;
+  /* 辅助色：陶土色系，只用于需关注与暖色点缀，基准 --second-500 #c4633f */
+  --second-1000: #2f160d;
+  --second-900: #4c2213;
+  --second-800: #6c301b;
+  --second-700: #8a3f24;
+  --second-600: #a8502f;
+  --second-500: #c4633f;
+  --second-400: #d27e5f;
+  --second-300: #e0a089;
+  --second-200: #ecc2b3;
+  --second-100: #f4dbd1;
+  --second-50: #fbf1eb;
+  --second-40: #f8eee8;
+  --second-30: #fbf7f3;
+  --second-20: #faf6f2;
+  --second-10: #fcfaf7;
+  --second-5: #fefdfb;
   --second-1: #fefefe;
   --second-0: #ffffff;
 
   --second-color: var(--second-600);
 
   --gray-10000: #000000; /* 保持纯黑 */
-  --gray-2000: #0b1f26; /* 极深冷墨色，用于主标题 */
-  --gray-1000: #122a31; /* 深冷灰，适用于主文本 */
-  --gray-900: #1d373f;
-  --gray-800: #304c54; /* 标准深灰，适合背景 */
-  --gray-700: #456169;
-  --gray-600: #607a82; /* 调和中灰，适合次要文本 */
-  --gray-500: #7f969d; /* 更柔和的中灰色 */
-  --gray-400: #a9bbc1;
-  --gray-300: #c8d6db;
-  --gray-200: #bfd0d6; /* 边框悬停与强分隔 */
-  --gray-150: #dce6ea;
-  --gray-100: #eaf0f3;
-  --gray-50: #f2f6f8;
-  --gray-40: #f5f8fa;
-  --gray-30: #f6f9fa;
-  --gray-25: #f7fafb;
-  --gray-20: #f9fbfc;
-  --gray-10: #fbfdfd;
+  --gray-2000: #0a1c1b; /* 极深墨绿，用于主标题 */
+  --gray-1000: #0f2322; /* 深墨绿主文本 */
+  --gray-900: #1c3231;
+  --gray-800: #2e4645;
+  --gray-700: #3a4b4a;
+  --gray-600: #5f7372; /* 次要文本 */
+  --gray-500: #7b8f8e;
+  --gray-400: #9fb0af;
+  --gray-300: #bccbc9;
+  --gray-200: #cfdbd9; /* 强分隔与悬停边框 */
+  --gray-150: #dce6e4;
+  --gray-100: #e7efed;
+  --gray-50: #f1f5f4;
+  --gray-40: #f4f8f7;
+  --gray-30: #f6f9f8;
+  --gray-25: #f7faf9;
+  --gray-20: #f9fbfa;
+  --gray-10: #fbfdfc;
   --gray-0: #ffffff;
 
-  --border-surface: #dce6ea;
-  --border-surface-hover: #b8cbd2;
+  --border-surface: rgba(16, 38, 38, 0.09);
+  --border-surface-hover: rgba(16, 38, 38, 0.18);
 
   /* Semantic Color Scale - 语义色阶系统：背景 → 标准色 → 前景，深色模式保持用途。 */
   --color-primary-25: var(--main-30); /* 柔和背景 */
@@ -112,67 +151,72 @@
   --color-secondary-900: var(--gray-900); /* 强前景 */
   --color-secondary-1000: var(--gray-1000); /* 最强前景 */
 
-  --color-success-10: #fafff2; /* 微弱背景 */
-  --color-success-25: #f2fced; /* 柔和背景 */
-  --color-success-50: #e6f7e6; /* 状态背景 */
-  --color-success-100: #b7eb8f; /* 强调背景 */
-  --color-success-500: #52c41a; /* 标准色 */
-  --color-success-700: #389e0d; /* 强调前景 */
-  --color-success-900: #135200; /* 强前景 */
-  --color-success-1000: #092b00; /* 最强前景 */
+  --color-success-10: #f6fbf8; /* 微弱背景 */
+  --color-success-25: #edf6f2; /* 柔和背景 */
+  --color-success-50: #e2f1ea; /* 状态背景 */
+  --color-success-100: #bfe0d0; /* 强调背景 */
+  --color-success-500: #2c7a62; /* 标准色 */
+  --color-success-700: #1d5c49; /* 强调前景 */
+  --color-success-900: #154538; /* 强前景 */
+  --color-success-1000: #0e3128; /* 最强前景 */
 
-  --color-error-10: #fffaf9; /* 微弱背景 */
-  --color-error-25: #fff7f6; /* 柔和背景 */
-  --color-error-50: #fff2f0; /* 状态背景 */
-  --color-error-100: #ffccc7; /* 强调背景 */
-  --color-error-500: #ff4d4f; /* 标准色 */
-  --color-error-700: #cf1322; /* 强调前景 */
-  --color-error-900: #820014; /* 强前景 */
-  --color-error-1000: #45000a; /* 最强前景 */
+  --color-error-10: #fdf7f6; /* 微弱背景 */
+  --color-error-25: #fbeeec; /* 柔和背景 */
+  --color-error-50: #f8e3e1; /* 状态背景 */
+  --color-error-100: #edc2be; /* 强调背景 */
+  --color-error-500: #c0453c; /* 标准色 */
+  --color-error-700: #8f2d26; /* 强调前景 */
+  --color-error-900: #6c201b; /* 强前景 */
+  --color-error-1000: #471310; /* 最强前景 */
 
-  --color-warning-10: #fffef5; /* 微弱背景 */
-  --color-warning-25: #fffdef; /* 柔和背景 */
-  --color-warning-50: #fffbe6; /* 状态背景 */
-  --color-warning-100: #ffe58f; /* 强调背景 */
-  --color-warning-500: #faad14; /* 标准色 */
-  --color-warning-700: #d48806; /* 强调前景 */
-  --color-warning-900: #ad6800; /* 强前景 */
-  --color-warning-1000: #663c00; /* 最强前景 */
+  --color-warning-10: #fdf9f1; /* 微弱背景 */
+  --color-warning-25: #fbf4e6; /* 柔和背景 */
+  --color-warning-50: #f8ecd7; /* 状态背景 */
+  --color-warning-100: #efd4a8; /* 强调背景 */
+  --color-warning-500: #b77a16; /* 标准色 */
+  --color-warning-700: #8a4b04; /* 强调前景 */
+  --color-warning-900: #693803; /* 强前景 */
+  --color-warning-1000: #452401; /* 最强前景 */
 
-  --color-info-10: #f5fbff; /* 微弱背景 */
-  --color-info-25: #effaff; /* 柔和背景 */
-  --color-info-50: #e6f7ff; /* 状态背景 */
-  --color-info-100: #bae7ff; /* 强调背景 */
-  --color-info-500: #1890ff; /* 标准色 */
-  --color-info-700: #096dd9; /* 强调前景 */
-  --color-info-900: #0050b3; /* 强前景 */
-  --color-info-1000: #002c66; /* 最强前景 */
+  --color-info-10: #f6fbfa; /* 微弱背景 */
+  --color-info-25: #edf6f5; /* 柔和背景 */
+  --color-info-50: #e2f1ee; /* 状态背景 */
+  --color-info-100: #bfe0da; /* 强调背景 */
+  --color-info-500: #2b918d; /* 标准色 */
+  --color-info-700: #176c6b; /* 强调前景 */
+  --color-info-900: #0f5453; /* 强前景 */
+  --color-info-1000: #0a3c3b; /* 最强前景 */
 
-  --color-accent-10: #f5fffe; /* 微弱背景 */
-  --color-accent-25: #effffd; /* 柔和背景 */
-  --color-accent-50: #e6fffb; /* 状态背景 */
-  --color-accent-100: #87e8de; /* 强调背景 */
-  --color-accent-500: #13c2c2; /* 标准色 */
-  --color-accent-700: #08979c; /* 强调前景 */
-  --color-accent-900: #006d75; /* 强前景 */
-  --color-accent-1000: #003b40; /* 最强前景 */
+  --color-accent-10: #fdf8f5; /* 微弱背景 */
+  --color-accent-25: #fbefe9; /* 柔和背景 */
+  --color-accent-50: #f7e3d9; /* 状态背景 */
+  --color-accent-100: #eec3b0; /* 强调背景 */
+  --color-accent-500: #c4633f; /* 标准色 */
+  --color-accent-700: #9d4b2d; /* 强调前景 */
+  --color-accent-900: #763721; /* 强前景 */
+  --color-accent-1000: #4e2314; /* 最强前景 */
 
-  /* Chart Palette - 图表调色板：低饱和柔和色带，色相间隔排列避免相邻冲突 */
-  --chart-palette-1: #70b3c4;
-  --chart-palette-2: #8491c8;
-  --chart-palette-3: #dcbd74;
-  --chart-palette-4: #dd8b88;
-  --chart-palette-5: #9cc68b;
-  --chart-palette-6: #af8dc4;
-  --chart-palette-7: #e0a385;
-  --chart-palette-8: #72b696;
-  --chart-palette-9: #d897c0;
-  --chart-palette-10: #a0a0a0;
+  /* Chart Palette - 青绿主调 + 陶土暖调，低饱和且相邻区分清晰 */
+  --chart-palette-1: #2f8f8b;
+  --chart-palette-2: #6ea9a2;
+  --chart-palette-3: #c4633f;
+  --chart-palette-4: #d99a6c;
+  --chart-palette-5: #86b6a0;
+  --chart-palette-6: #7e93b8;
+  --chart-palette-7: #d8b57c;
+  --chart-palette-8: #5f7f7e;
+  --chart-palette-9: #c98f8a;
+  --chart-palette-10: #a3b2b0;
 
-  --bg-sider: #f9fcfc;
-  --bg-sider-hover: #e8f2f5;
-  /* 页面底色与纯白卡片分层，保留青蓝主色与暖金辅助色。 */
-  --bg-page: #eef4f6;
+  --bg-sider: #e9eeed;
+  --bg-sider-top: #e4eeed;
+  --bg-sider-mid: #e9eeed;
+  --bg-sider-bottom: #dfe9e8;
+  --bg-sider-hover: rgba(23, 108, 107, 0.08);
+  /* 冷雾纸底承托白色卡片，深青为主色、陶土色仅做需要关注的信号。 */
+  --bg-page: #e9eeed;
+  --surface-glass: rgba(255, 255, 255, 0.68);
+  --surface-glass-strong: #ffffff;
 
   /* 原生控件、表单与滚动条的 UA 渲染跟随主题；深色由 base.dark.css 覆盖为 dark。 */
   color-scheme: light;

@@ -542,13 +542,11 @@ div.header,
   align-items: stretch;
   gap: 0;
   background:
-    linear-gradient(180deg, #fcfefe 0%, #f5fafb 52%, var(--bg-sider) 100%);
+    linear-gradient(180deg, var(--bg-sider-top) 0%, var(--bg-sider-mid) 52%, var(--bg-sider-bottom) 100%);
   height: 100%;
   width: @sidebar-width;
-  border-right: 0;
-  box-shadow:
-    1px 0 0 var(--border-surface),
-    var(--shadow-sidebar);
+  border-right: 1px solid var(--border, var(--border-surface));
+  box-shadow: none;
   overflow: hidden;
   user-select: none;
   z-index: 5;
@@ -564,14 +562,9 @@ div.header,
     height: 190px;
     background:
       radial-gradient(
-        ellipse 90% 82% at 16% 0%,
-        color-mix(in srgb, var(--main-500) 20%, transparent),
+        ellipse 92% 82% at 16% 0%,
+        rgba(23, 108, 107, 0.14),
         transparent 72%
-      ),
-      radial-gradient(
-        ellipse 58% 58% at 96% 96%,
-        color-mix(in srgb, var(--second-400) 11%, transparent),
-        transparent 74%
       );
     pointer-events: none;
   }
@@ -588,8 +581,8 @@ div.header,
     justify-content: flex-start;
     align-items: stretch;
     position: relative;
-    gap: 4px;
-    margin-top: 12px;
+    gap: 3px;
+    margin-top: 10px;
     padding: 0 @sidebar-padding-x;
   }
 
@@ -664,8 +657,8 @@ div.header,
     border-radius: 9px;
     object-fit: contain;
     box-shadow:
-      0 1px 2px rgba(4, 74, 92, 0.16),
-      0 6px 14px -4px rgba(4, 106, 130, 0.28);
+      0 1px 2px rgba(15, 35, 34, 0.16),
+      0 6px 14px -4px rgba(23, 108, 107, 0.28);
   }
 
   .brand-name {
@@ -726,10 +719,10 @@ div.header,
     height: @sidebar-item-height;
     padding: 0 @sidebar-item-padding-x;
     border: 1px solid transparent;
-    border-radius: 11px;
+    border-radius: 8px;
     background-color: transparent;
     color: var(--gray-700);
-    font-size: 14px;
+    font-size: 13.5px;
     font-weight: 450;
     transition:
       background-color 0.2s ease-in-out,
@@ -772,21 +765,33 @@ div.header,
     }
 
     &.primary-action {
-      margin-bottom: 8px;
-      border-color: color-mix(in srgb, var(--main-500) 16%, var(--gray-150));
-      background: linear-gradient(180deg, var(--gray-0) 0%, var(--gray-10) 100%);
-      color: var(--main-700);
+      min-height: 40px;
+      margin: 2px 2px 14px;
+      border-color: transparent;
+      border-radius: 8px;
+      background: var(--accent, var(--main-700));
+      color: var(--on-accent, #ffffff);
+      font-weight: 650;
       box-shadow:
-        0 1px 2px rgba(7, 38, 48, 0.05),
-        0 6px 16px -8px rgba(4, 106, 130, 0.24);
+        0 1px 2px rgba(10, 30, 29, 0.16),
+        0 10px 20px -10px rgba(15, 84, 83, 0.55);
+
+      .icon {
+        color: currentColor;
+      }
 
       &:hover {
-        border-color: color-mix(in srgb, var(--main-500) 32%, var(--gray-200));
-        background: var(--gray-0);
-        color: var(--main-800);
+        border-color: transparent;
+        background: var(--accent-strong, var(--main-800));
+        color: var(--on-accent, #ffffff);
         box-shadow:
-          0 1px 2px rgba(7, 38, 48, 0.06),
-          0 10px 22px -10px rgba(4, 106, 130, 0.32);
+          0 2px 4px rgba(10, 30, 29, 0.16),
+          0 14px 24px -10px rgba(15, 84, 83, 0.6);
+        transform: translateY(-1px);
+      }
+
+      &:active {
+        transform: translateY(0);
       }
     }
 
@@ -805,29 +810,14 @@ div.header,
     }
 
     &.active {
-      border-color: color-mix(in srgb, var(--main-500) 12%, transparent);
-      background: linear-gradient(
-        92deg,
-        color-mix(in srgb, var(--main-500) 17%, var(--bg-sider)) 0%,
-        color-mix(in srgb, var(--main-500) 7%, var(--bg-sider)) 62%,
-        color-mix(in srgb, var(--main-500) 3%, var(--bg-sider)) 100%
-      );
-      box-shadow:
-        inset 0 0 0 1px color-mix(in srgb, var(--main-500) 9%, transparent),
-        0 6px 16px -12px color-mix(in srgb, var(--main-700) 45%, transparent);
-      font-weight: 600;
-      color: var(--main-800);
+      border-color: transparent;
+      background: var(--accent-soft, rgba(23, 108, 107, 0.1));
+      box-shadow: none;
+      font-weight: 650;
+      color: var(--accent-strong, var(--main-800));
 
       &::before {
-        content: '';
-        position: absolute;
-        top: 8px;
-        bottom: 8px;
-        left: -1px;
-        width: 3px;
-        border-radius: 0 4px 4px 0;
-        background: linear-gradient(180deg, #0489a6 0%, #046a82 100%);
-        box-shadow: 0 0 10px rgba(1, 136, 166, 0.38);
+        display: none;
       }
 
       .icon {
@@ -862,7 +852,7 @@ div.header,
       padding: 0;
       overflow: hidden;
       border: 1px solid transparent;
-      border-radius: 10px;
+      border-radius: 8px;
       background: transparent;
       box-shadow: none;
 
@@ -870,9 +860,9 @@ div.header,
       &:focus-within,
       &:has(.is-open) {
         border-color: var(--border-surface);
-        border-radius: 10px;
-        background: var(--gray-0);
-        box-shadow: var(--shadow-card);
+        border-radius: 8px;
+        background: color-mix(in srgb, var(--gray-0) 62%, transparent);
+        box-shadow: 0 4px 12px -8px rgba(15, 35, 34, 0.28);
       }
 
       :deep(.user-info-component) {
@@ -1027,11 +1017,9 @@ div.header,
       padding: 0 @sidebar-collapsed-icon-padding-x;
 
       &.active {
-        background: linear-gradient(180deg, var(--gray-0) 0%, var(--main-30) 100%);
-        border-color: color-mix(in srgb, var(--main-500) 24%, var(--border-surface));
-        box-shadow:
-          0 1px 2px rgba(7, 38, 48, 0.05),
-          0 6px 14px -8px rgba(4, 106, 130, 0.3);
+        background: var(--accent-soft, rgba(23, 108, 107, 0.1));
+        border-color: transparent;
+        box-shadow: none;
 
         &::before {
           display: none;

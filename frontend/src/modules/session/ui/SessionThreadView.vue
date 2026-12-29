@@ -1225,11 +1225,12 @@ watch(currentChatId, (threadId, oldThreadId) => {
   margin-bottom: calc(6 * var(--vh));
 
   h1 {
-    font-size: 1.9rem;
-    font-weight: 750;
-    letter-spacing: -0.025em;
-    line-height: 1.35;
-    color: var(--gray-1000);
+    font-family: var(--font-display);
+    font-size: 2rem;
+    font-weight: 700;
+    letter-spacing: 0.005em;
+    line-height: 1.3;
+    color: var(--ink-1, var(--gray-1000));
     margin: 0;
     text-wrap: balance;
   }

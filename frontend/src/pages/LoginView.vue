@@ -699,21 +699,9 @@ onUnmounted(() => {
   flex-direction: column;
   background-color: var(--bg-page);
   background-image:
-    radial-gradient(
-      ellipse 44% 42% at 10% 4%,
-      color-mix(in srgb, var(--main-500) 17%, transparent),
-      transparent 70%
-    ),
-    radial-gradient(
-      ellipse 40% 38% at 94% 94%,
-      color-mix(in srgb, var(--second-400) 12%, transparent),
-      transparent 72%
-    ),
-    radial-gradient(
-      color-mix(in srgb, var(--gray-300) 42%, transparent) 0.7px,
-      transparent 0.8px
-    );
-  background-size: auto, auto, 28px 28px;
+    radial-gradient(circle at 12% -8%, rgba(23, 108, 107, 0.08), transparent 34%),
+    radial-gradient(ellipse 42% 38% at 94% 94%, rgba(196, 99, 63, 0.055), transparent 70%);
+  background-size: auto, auto;
 
   &.has-alert {
     padding-top: 60px;
@@ -751,9 +739,10 @@ onUnmounted(() => {
 
 .brand-text {
   margin: 0;
-  font-size: 21px;
-  font-weight: 750;
-  letter-spacing: -0.015em;
+  font-family: var(--font-display);
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: 0.015em;
   line-height: 1;
   display: flex;
   align-items: center;
@@ -770,8 +759,8 @@ onUnmounted(() => {
   height: 34px;
   width: auto;
   object-fit: contain;
-  border-radius: 10px;
-  filter: drop-shadow(0 6px 12px rgba(4, 106, 130, 0.18));
+  border-radius: 8px;
+  filter: drop-shadow(0 6px 12px rgba(15, 84, 83, 0.22));
 }
 
 .top-logo {
@@ -805,13 +794,9 @@ onUnmounted(() => {
   min-height: 420px;
   flex: 0 0 auto;
   background: var(--gray-0);
-  border-radius: 26px;
-  border: 1px solid color-mix(in srgb, var(--border-surface) 78%, white);
-  /* 独立悬浮卡片的极轻环境光，压暗主题下 token 自动减弱 */
-  box-shadow:
-    0 1px 2px rgba(7, 38, 48, 0.06),
-    0 26px 56px -20px rgba(7, 38, 48, 0.28),
-    0 64px 120px -64px rgba(4, 106, 130, 0.32);
+  border-radius: 28px;
+  border: 1px solid var(--border, var(--border-surface));
+  box-shadow: var(--shadow-popover);
   display: flex;
   overflow: hidden;
 }
@@ -846,8 +831,8 @@ onUnmounted(() => {
     inset: 0;
     z-index: 1;
     background:
-      linear-gradient(180deg, rgba(3, 39, 51, 0.02) 0%, rgba(3, 39, 51, 0.18) 100%),
-      linear-gradient(120deg, rgba(4, 106, 130, 0.12) 0%, transparent 45%);
+      linear-gradient(180deg, rgba(10, 30, 29, 0.04) 0%, rgba(10, 30, 29, 0.28) 100%),
+      linear-gradient(132deg, rgba(13, 53, 52, 0.38) 0%, rgba(23, 96, 91, 0.12) 58%, transparent 100%);
     pointer-events: none;
   }
 }
@@ -861,13 +846,7 @@ onUnmounted(() => {
   justify-content: center;
   padding: clamp(28px, calc(4.8dvh / var(--ui-scale, 1)), 46px) 42px;
   overflow-y: auto;
-  background:
-    radial-gradient(
-      ellipse 82% 46% at 100% 0%,
-      color-mix(in srgb, var(--main-500) 8%, transparent),
-      transparent 72%
-    ),
-    linear-gradient(180deg, var(--gray-0) 0%, var(--gray-10) 100%);
+  background: var(--gray-0);
 }
 
 .form-wrapper {
@@ -882,11 +861,12 @@ onUnmounted(() => {
   text-align: left;
   .welcome-title {
     margin: 0;
-    font-size: 28px;
-    font-weight: 750;
-    color: var(--gray-2000);
-    line-height: 1.25;
-    letter-spacing: -0.025em;
+    font-family: var(--font-display);
+    font-size: 30px;
+    font-weight: 700;
+    color: var(--ink-1, var(--gray-2000));
+    line-height: 1.2;
+    letter-spacing: 0.005em;
   }
   .welcome-subtitle {
     margin: 8px 0 0;
