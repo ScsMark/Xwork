@@ -88,3 +88,22 @@ a.ant-btn {
     outline: 1px solid var(--gray-200);
   }
 }
+
+/* 字号缩放通过 body zoom 实现；Ant 浮层使用 dom-align 按视口坐标定位，
+   body zoom 会把浮层位置再次放大，导致下拉菜单/提示框偏移并被视口裁切。
+   先抵消浮层外层继承的 zoom，再用 transform 还原视觉倍率，使定位在未缩放坐标系中计算。 */
+:root.ui-scaled {
+  .ant-dropdown,
+  .ant-select-dropdown,
+  .ant-picker-dropdown,
+  .ant-popover,
+  .ant-tooltip,
+  .ant-mentions-dropdown,
+  .ant-cascader-dropdown,
+  .ant-tree-select-dropdown,
+  .ant-slider-tooltip {
+    zoom: calc(1 / var(--ui-scale, 1)) !important;
+    transform: scale(var(--ui-scale, 1)) !important;
+    transform-origin: top left !important;
+  }
+}

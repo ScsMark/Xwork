@@ -30,11 +30,12 @@ export const useThemeStore = defineStore('theme', () => {
   const fontScaleLabel = computed(() => fontScaleOption.value.label)
   const fontZoom = computed(() => fontScaleOption.value.zoom)
 
-  /** 将字号倍率同步到根节点变量与页面缩放，布局高度由 --ui-scale 抵消。 */
+  /** 将字号倍率同步到根节点变量与页面缩放，布局高度和浮层由 --ui-scale 抵消。 */
   function applyFontScale() {
     const scale = fontZoom.value
     if (typeof document === 'undefined') return
     document.documentElement.style.setProperty('--ui-scale', String(scale))
+    document.documentElement.classList.toggle('ui-scaled', scale !== 1)
     if (document.body) document.body.style.zoom = scale === 1 ? '' : String(scale)
   }
 
