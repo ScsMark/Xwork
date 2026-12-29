@@ -795,12 +795,14 @@ onUnmounted(() => {
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 92px 24px 48px;
+  padding: clamp(64px, calc(9.5dvh / var(--ui-scale, 1)), 92px) 24px
+    clamp(16px, calc(5dvh / var(--ui-scale, 1)), 48px);
 }
 
 .login-card {
   width: min(940px, 100%);
-  height: 580px;
+  height: min(580px, calc(100dvh / var(--ui-scale, 1) - 170px));
+  min-height: 420px;
   flex: 0 0 auto;
   background: var(--gray-0);
   border-radius: 26px;
@@ -857,7 +859,8 @@ onUnmounted(() => {
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 46px 42px;
+  padding: clamp(28px, calc(4.8dvh / var(--ui-scale, 1)), 46px) 42px;
+  overflow-y: auto;
   background:
     radial-gradient(
       ellipse 82% 46% at 100% 0%,
@@ -872,7 +875,7 @@ onUnmounted(() => {
   max-width: 340px;
   display: flex;
   flex-direction: column;
-  gap: 30px;
+  gap: clamp(20px, calc(3.2dvh / var(--ui-scale, 1)), 30px);
 }
 
 .form-header {
@@ -1038,7 +1041,7 @@ onUnmounted(() => {
 
 /* Page Footer */
 .page-footer {
-  padding: 24px;
+  padding: clamp(12px, calc(2.5dvh / var(--ui-scale, 1)), 24px);
   text-align: center;
 }
 
@@ -1134,7 +1137,7 @@ onUnmounted(() => {
   }
 }
 
-@media (max-width: 768px) {
+@media (max-width: 900px) {
   .login-navbar .navbar-content {
     padding: 0 20px;
   }

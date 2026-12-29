@@ -283,7 +283,7 @@ button:focus-visible {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  min-height: 96px;
+  min-height: clamp(64px, calc(10dvh / var(--ui-scale, 1)), 96px);
   gap: 28px;
 }
 .brand {
@@ -356,7 +356,8 @@ button:focus-visible {
   display: flex;
   align-items: center;
   justify-content: center;
-  padding-block: 48px 120px;
+  padding-block: clamp(16px, calc(5dvh / var(--ui-scale, 1)), 48px)
+    clamp(28px, calc(12dvh / var(--ui-scale, 1)), 120px);
 }
 .home-entry {
   position: relative;
@@ -383,9 +384,9 @@ button:focus-visible {
   pointer-events: none;
 }
 .hero-title {
-  margin: 0 0 42px;
+  margin: 0 0 clamp(24px, calc(4.5dvh / var(--ui-scale, 1)), 42px);
   text-align: center;
-  font-size: 31px;
+  font-size: clamp(24px, calc(3.4dvh / var(--ui-scale, 1)), 31px);
   line-height: 1.45;
   font-weight: 550;
   color: var(--gray-600);
@@ -401,7 +402,7 @@ button:focus-visible {
 }
 .hero-title .title-accent {
   margin-top: 6px;
-  font-size: 54px;
+  font-size: clamp(38px, calc(6.4dvh / var(--ui-scale, 1)), 54px);
   font-weight: 750;
   letter-spacing: -0.035em;
   color: var(--gray-1000);
@@ -604,7 +605,7 @@ button.primary-button:active {
   display: flex;
   align-items: center;
   justify-content: center;
-  min-height: 72px;
+  min-height: clamp(48px, calc(7.5dvh / var(--ui-scale, 1)), 72px);
   color: var(--gray-500);
   font-size: 12px;
 }

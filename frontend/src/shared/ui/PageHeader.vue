@@ -86,6 +86,8 @@ function emitChange(item) {
   position: sticky;
   top: 0;
   z-index: 1000;
+  container-type: inline-size;
+  container-name: page-header;
 
   &--bordered {
     border-bottom: 1px solid var(--border-surface);
@@ -214,6 +216,40 @@ function emitChange(item) {
 @keyframes page-header-loading-bar-anim {
   0%, 100% { opacity: 0.25; }
   50% { opacity: 0.7; }
+}
+/* 页头按自身可用宽度收放，字号倍率放大后也能保持单行布局。 */
+@container page-header (max-width: 1120px) {
+  .page-header-left {
+    gap: 8px 10px;
+  }
+  .page-header-copy {
+    gap: 2px;
+  }
+  .page-header-title {
+    font-size: 21px;
+    letter-spacing: -0.02em;
+  }
+  .page-header-desc {
+    max-width: 280px;
+    overflow: hidden;
+    font-size: 12.5px;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+  .page-header-tabs {
+    gap: 2px;
+    min-height: 34px;
+    padding: 3px;
+    border-radius: 10px;
+  }
+  .tab-item {
+    height: 28px;
+    padding: 0 9px;
+    font-size: 12.5px;
+  }
+  .page-header-right {
+    gap: 6px;
+  }
 }
 @media (max-width: 767px) {
   .page-header {

@@ -180,8 +180,8 @@ defineExpose({ focusSearch })
   }
 }
 
-// 页头操作区窄到放不下搜索框时收成图标按钮，点击后再展开。
-@container (max-width: 420px) {
+// 页头操作区放不下完整搜索框时收成图标按钮，点击后再展开。
+@container (max-width: 600px) {
   .page-shoulder--inline {
     .search-input:not(.is-expanded) {
       display: none;
