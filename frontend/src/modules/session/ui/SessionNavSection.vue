@@ -479,15 +479,15 @@ const confirmDeleteProject = (project) => {
   align-items: center;
   gap: 4px;
   width: 100%;
-  padding: 5px 8px;
+  padding: 8px 10px 6px;
   border: 0;
   border-radius: 6px;
   background: transparent;
   color: var(--gray-500);
   cursor: pointer;
-  font-size: 12px;
-  font-weight: 600;
-  letter-spacing: 0.06em;
+  font-size: 11px;
+  font-weight: 650;
+  letter-spacing: 0.12em;
   text-align: left;
   &:hover,
   &:focus-visible {
@@ -525,8 +525,8 @@ const confirmDeleteProject = (project) => {
   position: relative;
   display: flex;
   align-items: center;
-  min-height: 32px;
-  border-radius: 8px;
+  min-height: 34px;
+  border-radius: 10px;
   color: var(--gray-800);
   transition: background-color 0.18s ease;
   &:hover {

@@ -1401,42 +1401,46 @@ defineExpose({
   display: grid;
   width: 100%;
   margin: 0 auto;
-  border: 1px solid color-mix(in srgb, var(--main-500) 16%, var(--border-surface));
-  border-radius: 22px;
+  border: 1px solid color-mix(in srgb, var(--main-500) 15%, var(--border-surface));
+  border-radius: 24px;
   box-shadow:
-    0 0 0 1px var(--gray-0),
-    0 2px 6px rgba(16, 24, 40, 0.04),
-    0 14px 34px rgba(16, 24, 40, 0.08);
+    inset 0 1px 0 rgba(255, 255, 255, 0.9),
+    0 1px 2px rgba(7, 38, 48, 0.06),
+    0 16px 38px -12px rgba(7, 38, 48, 0.16),
+    0 38px 78px -44px rgba(4, 106, 130, 0.26);
   transition:
     border-color 0.2s ease,
     box-shadow 0.2s ease,
     background-color 0.2s ease;
   background: linear-gradient(
     180deg,
-    var(--gray-0) 0%,
+    color-mix(in srgb, var(--gray-0) 96%, transparent) 0%,
     color-mix(in srgb, var(--main-500) 3%, var(--gray-0)) 100%
   );
+  backdrop-filter: blur(16px);
   gap: 0px;
   position: relative;
 
   &:hover:not(.dragging-files) {
     border-color: color-mix(in srgb, var(--main-500) 30%, var(--border-surface));
     box-shadow:
-      0 0 0 1px var(--gray-0),
-      0 2px 8px rgba(16, 24, 40, 0.05),
-      0 16px 38px rgba(16, 24, 40, 0.1);
+      inset 0 1px 0 rgba(255, 255, 255, 0.92),
+      0 1px 2px rgba(7, 38, 48, 0.06),
+      0 18px 42px -12px rgba(7, 38, 48, 0.18),
+      0 42px 84px -44px rgba(4, 106, 130, 0.3);
   }
 
   &:focus-within:not(.dragging-files) {
-    border-color: color-mix(in srgb, var(--main-500) 50%, var(--border-surface));
+    border-color: color-mix(in srgb, var(--main-500) 48%, var(--border-surface));
     box-shadow:
-      0 0 0 1px var(--gray-0),
-      0 0 0 4px var(--color-focus-ring),
-      0 16px 38px rgba(16, 24, 40, 0.1);
+      inset 0 1px 0 rgba(255, 255, 255, 0.94),
+      0 0 0 5px var(--color-focus-ring),
+      0 20px 46px -12px rgba(7, 38, 48, 0.2),
+      0 44px 88px -44px rgba(4, 106, 130, 0.34);
   }
 
   /* Default: Multi-line layout with top/bottom slots */
-  padding: 0.8rem 0.75rem 0.6rem 0.75rem;
+  padding: 0.9rem 0.85rem 0.65rem 0.85rem;
   grid-template-columns: auto 1fr;
   grid-template-rows: auto auto auto;
   grid-template-areas:
@@ -1508,12 +1512,12 @@ defineExpose({
   margin: 0;
   margin-bottom: 0.5rem;
   color: var(--gray-1000);
-  font-size: 14px;
+  font-size: 15px;
   outline: none;
   resize: none;
-  line-height: 1.6;
+  line-height: 1.65;
   font-family: inherit;
-  min-height: 44px; /* Default min-height for multi-line */
+  min-height: 48px; /* Default min-height for multi-line */
   max-height: 200px;
   overflow-y: auto;
   white-space: pre-wrap;
@@ -1526,7 +1530,7 @@ defineExpose({
   }
 
   &::placeholder {
-    color: var(--gray-400);
+    color: var(--gray-500);
   }
 
   &.mention-editor {
@@ -1537,7 +1541,7 @@ defineExpose({
       position: absolute;
       left: 0;
       top: 0;
-      color: var(--gray-400);
+      color: var(--gray-500);
       pointer-events: none;
     }
   }
@@ -1555,16 +1559,16 @@ defineExpose({
 }
 
 .send-button.ant-btn-icon-only {
-  height: 34px;
-  width: 34px;
+  height: 38px;
+  width: 38px;
   cursor: pointer;
   background: var(--gradient-primary);
   border-radius: 50%;
   border: none;
   transition: all 0.2s ease;
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.2),
-    0 4px 12px rgba(4, 106, 130, 0.22);
+    inset 0 1px 0 rgba(255, 255, 255, 0.24),
+    0 6px 16px -2px rgba(4, 106, 130, 0.34);
   color: #ffffff;
   padding: 0;
   display: flex;

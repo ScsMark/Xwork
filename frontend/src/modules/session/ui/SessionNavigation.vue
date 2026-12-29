@@ -469,7 +469,7 @@ const handleDeleteProject = async (projectId) => {
   min-height: 0;
 }
 :deep(.session-list) {
-  padding: 0 8px;
+  padding: 0 10px;
 }
 .session-panel-shell {
   position: absolute;
@@ -486,12 +486,12 @@ const handleDeleteProject = async (projectId) => {
   left: 0;
   width: var(--session-panel-width);
   pointer-events: auto;
-  background: var(--bg-sider);
+  background: linear-gradient(180deg, #fcfefe 0%, var(--bg-sider) 100%);
   // 左缘紧贴图标栏，用柔和阴影代替硬边框
   border-right: 0;
   box-shadow:
     1px 0 0 var(--border-surface),
-    8px 0 26px rgba(16, 24, 40, 0.06);
+    10px 0 30px -10px rgba(7, 38, 48, 0.16);
   transition:
     opacity 0.16s ease,
     transform 0.16s ease,
@@ -548,9 +548,9 @@ const handleDeleteProject = async (projectId) => {
   flex-shrink: 0;
   align-items: center;
   justify-content: space-between;
-  height: 32px;
-  margin-top: 6px;
-  padding: 0 10px;
+  height: 38px;
+  margin-top: 8px;
+  padding: 0 12px;
   gap: 8px;
 }
 .brand-link {
@@ -558,7 +558,7 @@ const handleDeleteProject = async (projectId) => {
   flex: 1;
   min-width: 0;
   align-items: center;
-  height: 32px;
+  height: 34px;
   padding: 0 4px;
   text-decoration: none;
 }
@@ -566,8 +566,9 @@ const handleDeleteProject = async (projectId) => {
   min-width: 0;
   overflow: hidden;
   color: var(--gray-1000);
-  font-size: 15px;
-  font-weight: 650;
+  font-size: 16px;
+  font-weight: 750;
+  letter-spacing: -0.01em;
   line-height: 20px;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -598,41 +599,57 @@ const handleDeleteProject = async (projectId) => {
 }
 .session-panel-nav {
   flex-shrink: 0;
-  padding: 12px 8px 8px;
+  padding: 12px 10px 8px;
 }
 .session-panel-new-chat {
   display: flex;
   align-items: center;
   width: 100%;
-  height: 32px;
-  padding: 0 6px;
-  border: 1px solid transparent;
-  border-radius: 10px;
+  height: 38px;
+  padding: 0 11px;
+  border: 1px solid color-mix(in srgb, var(--main-500) 15%, var(--border-surface));
+  border-radius: 11px;
+  background: linear-gradient(180deg, var(--gray-0) 0%, var(--gray-10) 100%);
+  box-shadow:
+    0 1px 2px rgba(7, 38, 48, 0.04),
+    0 5px 14px -10px rgba(4, 106, 130, 0.26);
   color: var(--gray-700);
   text-decoration: none;
   transition:
     background-color 0.18s ease,
+    border-color 0.18s ease,
     color 0.18s ease,
     box-shadow 0.18s ease;
   .icon {
-    flex: 0 0 16px;
-    width: 16px;
-    height: 16px;
-    color: var(--main-color);
+    flex: 0 0 17px;
+    width: 17px;
+    height: 17px;
+    color: var(--main-700);
   }
   .nav-text {
-    margin-left: 8px;
+    margin-left: 9px;
     font-size: 14px;
-    font-weight: 500;
+    font-weight: 550;
     line-height: 20px;
   }
   &:hover {
-    background: var(--bg-sider-hover);
-    color: var(--gray-1000);
+    border-color: color-mix(in srgb, var(--main-500) 30%, var(--border-surface));
+    background: var(--gray-0);
+    color: var(--main-800);
+    box-shadow:
+      0 1px 2px rgba(7, 38, 48, 0.05),
+      0 9px 20px -12px rgba(4, 106, 130, 0.34);
   }
   &.active {
-    background: color-mix(in srgb, var(--main-500) 11%, var(--gray-0));
-    box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--main-500) 12%, transparent);
+    border-color: color-mix(in srgb, var(--main-500) 22%, transparent);
+    background: linear-gradient(
+      100deg,
+      color-mix(in srgb, var(--main-500) 15%, var(--gray-0)) 0%,
+      color-mix(in srgb, var(--main-500) 5%, var(--gray-0)) 100%
+    );
+    box-shadow:
+      inset 0 0 0 1px color-mix(in srgb, var(--main-500) 7%, transparent),
+      0 6px 16px -12px rgba(4, 106, 130, 0.35);
     color: var(--main-800);
     font-weight: 600;
   }

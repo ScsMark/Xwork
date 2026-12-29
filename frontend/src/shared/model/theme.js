@@ -79,12 +79,12 @@ export const useThemeStore = defineStore('theme', () => {
         colorSplit: css('--border-surface'),
         colorFillAlter: css('--gray-25'),
         controlOutline: css('--color-focus-ring'),
-        borderRadius: 8,
-        borderRadiusLG: 12,
-        borderRadiusSM: 6,
-        controlHeight: 36,
-        controlHeightSM: 28,
-        controlHeightLG: 40,
+        borderRadius: 10,
+        borderRadiusLG: 14,
+        borderRadiusSM: 7,
+        controlHeight: 38,
+        controlHeightSM: 30,
+        controlHeightLG: 44,
         boxShadow: css('--shadow-popover'),
         boxShadowSecondary: css('--shadow-popover'),
         boxShadowTertiary: css('--shadow-card'),
@@ -125,14 +125,32 @@ export const useThemeStore = defineStore('theme', () => {
           colorBgDefault: css('--gray-900'),
           colorTextLightSolid: css('--gray-0')
         },
-        Tag: { borderRadiusSM: 4 },
+        Tag: { borderRadiusSM: 6 },
         Table: {
           colorBgContainer: css('--gray-0'),
           headerBg: css('--gray-25'),
           headerColor: css('--gray-600'),
           rowHoverBg: css('--main-30'),
           borderColor: css('--border-surface'),
-          cellPaddingBlock: 12
+          cellPaddingBlock: 14
+        },
+        Menu: {
+          itemBorderRadius: 10,
+          itemHeight: 38,
+          itemSelectedBg: css('--main-40'),
+          itemSelectedColor: css('--main-700'),
+          itemHoverBg: css('--bg-sider-hover'),
+          subMenuItemBg: 'transparent'
+        },
+        Tabs: {
+          itemSelectedColor: css('--main-700'),
+          itemHoverColor: css('--main-700'),
+          inkBarColor: css('--main-700'),
+          titleFontSize: 14
+        },
+        Pagination: {
+          itemActiveBg: css('--main-40'),
+          itemBg: 'transparent'
         },
         Form: { colorTextHeading: css('--gray-800') },
         Dropdown: {

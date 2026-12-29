@@ -1298,11 +1298,18 @@ defineExpose({
   align-items: center;
   justify-content: center;
   width: 100%;
-  min-height: 220px;
+  min-height: 240px;
   flex-direction: column;
-  border: 1px dashed var(--gray-150);
-  border-radius: 16px;
-  background: linear-gradient(180deg, var(--gray-0) 0%, var(--gray-25) 100%);
+  border: 1px dashed color-mix(in srgb, var(--main-500) 20%, var(--border-surface));
+  border-radius: 20px;
+  background:
+    radial-gradient(
+      ellipse 48% 52% at 50% 34%,
+      color-mix(in srgb, var(--main-500) 7%, transparent),
+      transparent 72%
+    ),
+    linear-gradient(180deg, var(--gray-0) 0%, var(--gray-25) 100%);
+  box-shadow: var(--shadow-card);
   color: var(--gray-500);
   text-align: center;
 }
@@ -1311,12 +1318,16 @@ defineExpose({
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 44px;
-  height: 44px;
-  margin-bottom: 12px;
-  border-radius: 14px;
-  background: var(--gray-50);
-  color: var(--gray-600);
+  width: 52px;
+  height: 52px;
+  margin-bottom: 14px;
+  border-radius: 16px;
+  border: 1px solid color-mix(in srgb, var(--main-500) 18%, transparent);
+  background: linear-gradient(180deg, var(--gray-0) 0%, var(--main-30) 100%);
+  box-shadow:
+    0 1px 2px rgba(7, 38, 48, 0.05),
+    0 8px 20px -10px rgba(4, 106, 130, 0.28);
+  color: var(--main-700);
 }
 
 .skill-empty-title {

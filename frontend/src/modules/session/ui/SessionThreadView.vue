@@ -1222,12 +1222,16 @@ watch(currentChatId, (threadId, oldThreadId) => {
 .chat-greeting-input {
   padding: 10px 0;
   text-align: center;
-  margin-bottom: calc(7 * var(--vh));
+  margin-bottom: calc(6 * var(--vh));
 
   h1 {
-    font-size: 1.4rem;
+    font-size: 1.9rem;
+    font-weight: 750;
+    letter-spacing: -0.025em;
+    line-height: 1.35;
     color: var(--gray-1000);
     margin: 0;
+    text-wrap: balance;
   }
 }
 
@@ -1527,6 +1531,26 @@ watch(currentChatId, (threadId, oldThreadId) => {
     padding: 0;
     border-top: none;
     z-index: 100; /* Ensure it's above other elements */
+
+    &::before {
+      content: '';
+      position: absolute;
+      top: 42%;
+      left: 50%;
+      z-index: -1;
+      width: 104%;
+      height: 300px;
+      border-radius: 50%;
+      background: radial-gradient(
+        ellipse at center,
+        color-mix(in srgb, var(--main-500) 10%, transparent) 0%,
+        color-mix(in srgb, var(--main-500) 4%, transparent) 42%,
+        transparent 70%
+      );
+      filter: blur(36px);
+      transform: translate(-50%, -36%);
+      pointer-events: none;
+    }
   }
 }
 

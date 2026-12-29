@@ -690,11 +690,21 @@
 }
 
 .extension-section-header {
-  padding: 12px var(--page-padding) 0;
-  color: var(--gray-500);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 20px var(--page-padding) 2px;
+  color: var(--gray-600);
   font-size: 12px;
-  font-weight: 600;
-  letter-spacing: 0.4px;
+  font-weight: 650;
+  letter-spacing: 0.12em;
+
+  &::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(to right, var(--border-surface), transparent);
+  }
 }
 
 .extension-card-grid-empty-state {

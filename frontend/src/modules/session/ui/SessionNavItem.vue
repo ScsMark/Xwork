@@ -197,11 +197,11 @@ const renameChat = () => {
   display: flex;
   align-items: center;
   width: 100%;
-  height: 34px;
-  margin-bottom: 2px;
+  height: 36px;
+  margin-bottom: 3px;
   overflow: hidden;
   border: 1px solid transparent;
-  border-radius: 9px;
+  border-radius: 10px;
   background: transparent;
   transition:
     background-color 0.2s ease,
@@ -237,12 +237,15 @@ const renameChat = () => {
   }
 
   &.active {
+    border-color: color-mix(in srgb, var(--main-500) 13%, transparent);
     background: linear-gradient(
-      90deg,
-      color-mix(in srgb, var(--main-500) 14%, var(--bg-sider)) 0%,
-      color-mix(in srgb, var(--main-500) 5%, var(--bg-sider)) 100%
+      92deg,
+      color-mix(in srgb, var(--main-500) 15%, var(--bg-sider)) 0%,
+      color-mix(in srgb, var(--main-500) 6%, var(--bg-sider)) 100%
     );
-    box-shadow: inset 2px 0 0 var(--main-600);
+    box-shadow:
+      inset 3px 0 0 var(--main-600),
+      0 4px 12px -10px color-mix(in srgb, var(--main-700) 45%, transparent);
     color: var(--main-800);
 
     .session-title {

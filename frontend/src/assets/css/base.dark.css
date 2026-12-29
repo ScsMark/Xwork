@@ -2,11 +2,11 @@
 :root.dark {
   color-scheme: dark;
 
-  --shadow-popover: 0 14px 36px rgba(0, 0, 0, 0.42), 0 2px 6px rgba(0, 0, 0, 0.32);
-  --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.24), 0 12px 30px rgba(0, 0, 0, 0.22);
-  --shadow-card-hover: 0 2px 6px rgba(0, 0, 0, 0.3), 0 18px 40px rgba(0, 0, 0, 0.3);
-  --shadow-sidebar: 8px 0 30px rgba(0, 0, 0, 0.3);
-  --shadow-composer: 0 1px 2px rgba(0, 0, 0, 0.24), 0 18px 44px rgba(0, 0, 0, 0.34);
+  --shadow-popover: 0 20px 48px -12px rgba(0, 0, 0, 0.56), 0 3px 10px rgba(0, 0, 0, 0.34);
+  --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.26), 0 12px 30px -12px rgba(0, 0, 0, 0.34);
+  --shadow-card-hover: 0 2px 6px rgba(0, 0, 0, 0.32), 0 20px 44px -16px rgba(0, 0, 0, 0.42);
+  --shadow-sidebar: 8px 0 30px rgba(0, 0, 0, 0.32);
+  --shadow-composer: 0 1px 2px rgba(0, 0, 0, 0.26), 0 18px 44px rgba(0, 0, 0, 0.36);
   --gradient-primary: linear-gradient(135deg, #046a82 0%, #0188a6 100%);
   --gradient-primary-hover: linear-gradient(135deg, #05758f 0%, #0296b7 100%);
   --gradient-title: linear-gradient(120deg, #e1f6fb 0%, #82c3d6 55%, #5faec2 100%);
@@ -69,21 +69,23 @@
   --gray-400: #979999;
   --gray-300: #70767c;
   /* 低阶灰提供表面与交互过渡，优先通过背景区分区域。 */
-  --gray-200: #4b535b;
-  --gray-150: #363c42;
-  --gray-100: #2f3439;
-  --gray-50: #2d3135;
-  --gray-40: #2b2f33;
-  --gray-30: #292d31;
-  --gray-25: #272b2f;
-  --gray-20: #25292d;
-  --gray-10: #222529;
-  --gray-0: #1d2024;
+  --gray-200: #475761;
+  --gray-150: #35434b;
+  --gray-100: #2d3940;
+  --gray-50: #2a353b;
+  --gray-40: #273238;
+  --gray-30: #252f35;
+  --gray-25: #232d33;
+  --gray-20: #212a30;
+  --gray-10: #1f282d;
+  --gray-0: #1a2227;
 
   /* 页面底色独立于表面色，避免页面、卡片、输入框同色。 */
-  --bg-page: #141619;
-  --border-surface: #333a40;
-  --border-surface-hover: #4a545d;
+  --bg-page: #11171a;
+  --bg-sider: #161e22;
+  --bg-sider-hover: #232f35;
+  --border-surface: #303d44;
+  --border-surface-hover: #465862;
 
   /* 语义色阶：主色与次要色继承基础别名，状态色在此适配深色模式。 */
   --color-success-10: #0f1810; /* 微弱背景 */
@@ -144,8 +146,6 @@
   --chart-palette-10: #a8a8a8;
 
   /* 侧栏与主区同层但可区分，避免 main-5 在深色下退化成近纯黑。 */
-  --bg-sider: #191c21;
-  --bg-sider-hover: #252b31;
   --color-accent-gold: var(--second-500);
   --color-accent-gold-bg: rgba(217, 171, 82, 0.14);
   --color-text: #ffffff;

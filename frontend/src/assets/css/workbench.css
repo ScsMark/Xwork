@@ -214,14 +214,132 @@ body {
   outline-color: var(--main-500);
 }
 
+/* ---------- 细节精修 ---------- */
+html {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+.ant-btn-default:not(.ant-btn-dangerous):not(:disabled):not(.ant-btn-disabled) {
+  border-color: var(--border-surface);
+  background: linear-gradient(180deg, var(--gray-0) 0%, var(--gray-10) 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.8),
+    0 1px 2px rgba(7, 38, 48, 0.04);
+}
+
+.ant-btn-default:not(.ant-btn-dangerous):not(:disabled):not(.ant-btn-disabled):hover {
+  border-color: color-mix(in srgb, var(--main-500) 28%, var(--border-surface));
+  background: var(--gray-0);
+  color: var(--main-700);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.86),
+    0 5px 12px -7px rgba(7, 38, 48, 0.22);
+}
+
+.ant-btn-default:not(.ant-btn-dangerous):not(:disabled):not(.ant-btn-disabled):active {
+  background: var(--gray-25);
+  transform: translateY(0);
+}
+
+.ant-modal .ant-modal-header .ant-modal-title {
+  color: var(--gray-2000);
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+}
+
+.ant-modal-mask {
+  backdrop-filter: blur(3px);
+}
+
+.ant-tag {
+  padding-inline: 8px;
+  border-radius: 6px;
+  border-color: var(--border-surface);
+  background: var(--gray-25);
+  color: var(--gray-700);
+  font-size: 12px;
+  line-height: 20px;
+}
+
+.ant-segmented {
+  border-radius: 11px;
+  padding: 3px;
+}
+
+.ant-segmented .ant-segmented-item {
+  border-radius: 8px;
+}
+
+:root:not(.dark) .ant-segmented .ant-segmented-item-selected {
+  box-shadow:
+    0 1px 2px rgba(7, 38, 48, 0.06),
+    0 4px 10px -7px rgba(7, 38, 48, 0.22);
+}
+
+.ant-alert {
+  border-radius: 12px;
+}
+
+.ant-tooltip .ant-tooltip-inner {
+  padding: 7px 10px;
+  border-radius: 8px;
+  font-size: 12px;
+  line-height: 1.5;
+  box-shadow: var(--shadow-popover);
+}
+
+.ant-pagination .ant-pagination-item {
+  border-radius: 9px;
+}
+
+.ant-pagination .ant-pagination-item-active {
+  border-color: color-mix(in srgb, var(--main-500) 32%, transparent);
+  font-weight: 600;
+}
+
+.ant-table-wrapper .ant-table-thead > tr > th {
+  letter-spacing: 0.02em;
+}
+
+.ant-card .ant-card-head-title {
+  color: var(--gray-1000);
+  font-weight: 650;
+  letter-spacing: -0.01em;
+}
+
+.ant-input,
+.ant-input-affix-wrapper,
+.ant-input-number,
+.ant-picker,
+.ant-select-single:not(.ant-select-customize-input) .ant-select-selector,
+.ant-select-multiple .ant-select-selector {
+  box-shadow: inset 0 1px 2px rgba(7, 38, 48, 0.025);
+}
+
+.ant-input:focus,
+.ant-input-focused,
+.ant-input-affix-wrapper:focus,
+.ant-input-affix-wrapper-focused,
+.ant-input-number-focused,
+.ant-picker-focused,
+.ant-select-focused:not(.ant-select-disabled):not(.ant-select-customize-input) .ant-select-selector {
+  box-shadow:
+    0 0 0 4px var(--color-focus-ring),
+    inset 0 1px 2px rgba(7, 38, 48, 0.03) !important;
+}
+
 /* ---------- 深浅主题细分 ---------- */
 :root.dark .ant-btn-default {
-  background: var(--gray-10);
+  background: linear-gradient(180deg, var(--gray-10) 0%, var(--gray-20) 100%);
   color: var(--gray-800);
 }
 
 :root.dark .ant-btn-default:not(:disabled):hover {
-  background: var(--gray-20);
+  background: var(--gray-30);
+  color: var(--main-700);
 }
 
 :root.dark .ant-modal .ant-modal-content {

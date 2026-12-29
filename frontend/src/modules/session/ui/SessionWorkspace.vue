@@ -1121,7 +1121,34 @@ watch(
   overflow: hidden; /* Changed from overflow-x: hidden to overflow: hidden */
   position: relative;
   box-sizing: border-box;
+  background:
+    radial-gradient(
+      ellipse 58% 44% at 50% 32%,
+      color-mix(in srgb, var(--main-500) 8%, transparent),
+      transparent 68%
+    ),
+    radial-gradient(
+      ellipse 40% 36% at 94% 94%,
+      color-mix(in srgb, var(--second-400) 6%, transparent),
+      transparent 72%
+    ),
+    var(--bg-page);
   transition: all 0.3s ease;
+
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    background-image: radial-gradient(
+      color-mix(in srgb, var(--main-700) 12%, transparent) 0.7px,
+      transparent 0.8px
+    );
+    background-size: 28px 28px;
+    mask-image: radial-gradient(ellipse 60% 54% at 50% 38%, #000 4%, transparent 72%);
+    -webkit-mask-image: radial-gradient(ellipse 60% 54% at 50% 38%, #000 4%, transparent 72%);
+  }
 
   .chat-header {
     user-select: none;
@@ -1221,6 +1248,7 @@ watch(
   flex-direction: row;
   overflow: hidden;
   position: relative;
+  z-index: 1;
   width: 100%;
   contain: layout;
 }

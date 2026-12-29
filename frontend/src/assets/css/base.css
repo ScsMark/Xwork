@@ -1,27 +1,27 @@
 /* color palette from <https://github.com/vuejs/theme> */
 /* https://material-foundation.github.io/material-theme-builder/ */
 :root {
-  --font-family: -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'Roboto', 'HarmonyOS Sans SC',
+  --font-family: -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'Microsoft YaHei UI', 'HarmonyOS Sans SC',
     'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
   /* 字号设置缩放倍率；视口单位（vh/dvh/vw）统一按倍率换算为 1% 变量，避免放大后弹窗和布局溢出。 */
   --ui-scale: 1;
   --vh: calc(1vh / var(--ui-scale, 1));
   --dvh: calc(1dvh / var(--ui-scale, 1));
   --vw: calc(1vw / var(--ui-scale, 1));
-  --radius-control: 8px;
-  --radius-card: 12px;
-  --radius-dialog: 16px;
+  --radius-control: 10px;
+  --radius-card: 14px;
+  --radius-dialog: 18px;
   --color-on-primary: #ffffff;
   --color-text-inverse: #ffffff;
-  --shadow-popover: 0 12px 32px rgba(16, 24, 40, 0.12), 0 2px 6px rgba(16, 24, 40, 0.06);
-  --shadow-card: 0 1px 2px rgba(16, 24, 40, 0.04), 0 8px 24px rgba(16, 24, 40, 0.06);
-  --shadow-card-hover: 0 2px 4px rgba(16, 24, 40, 0.05), 0 14px 34px rgba(16, 24, 40, 0.09);
-  --shadow-sidebar: 6px 0 24px rgba(16, 24, 40, 0.05);
-  --shadow-composer: 0 1px 2px rgba(16, 24, 40, 0.04), 0 18px 44px rgba(16, 24, 40, 0.1);
-  --gradient-primary: linear-gradient(135deg, #046a82 0%, #0188a6 100%);
-  --gradient-primary-hover: linear-gradient(135deg, #035e74 0%, #017b96 100%);
-  --gradient-title: linear-gradient(120deg, #035065 0%, #046a82 46%, #0188a6 100%);
-  --color-focus-ring: rgba(4, 106, 130, 0.16);
+  --shadow-popover: 0 18px 42px -12px rgba(7, 38, 48, 0.22), 0 3px 10px rgba(7, 38, 48, 0.07);
+  --shadow-card: 0 1px 2px rgba(7, 38, 48, 0.05), 0 10px 28px -12px rgba(7, 38, 48, 0.14);
+  --shadow-card-hover: 0 2px 4px rgba(7, 38, 48, 0.06), 0 20px 40px -18px rgba(7, 38, 48, 0.22);
+  --shadow-sidebar: 8px 0 32px -8px rgba(7, 38, 48, 0.12);
+  --shadow-composer: 0 1px 2px rgba(7, 38, 48, 0.05), 0 18px 42px -10px rgba(7, 38, 48, 0.16), 0 42px 90px -42px rgba(7, 38, 48, 0.26);
+  --gradient-primary: linear-gradient(135deg, #046a82 0%, #0689a4 52%, #0196b2 100%);
+  --gradient-primary-hover: linear-gradient(135deg, #035c71 0%, #047b94 52%, #0188a3 100%);
+  --gradient-title: linear-gradient(115deg, #023e51 0%, #046a82 44%, #0192ae 100%);
+  --color-focus-ring: rgba(4, 106, 130, 0.14);
   --color-accent-gold: var(--second-500);
   --color-accent-gold-bg: rgba(201, 152, 60, 0.12);
 
@@ -71,28 +71,28 @@
   --second-color: var(--second-600);
 
   --gray-10000: #000000; /* 保持纯黑 */
-  --gray-2000: #0c0d0d; /* 更精致的暗灰，用于极深背景 */
-  --gray-1000: #151616; /* 深灰黑，适用于主文本 */
-  --gray-900: #1e1f1f;
-  --gray-800: #323333; /* 标准深灰，适合背景 */
-  --gray-700: #4c4d4d;
-  --gray-600: #697070; /* 调和中灰，适合次要文本 */
-  --gray-500: #979999; /* 更柔和的中灰色 */
-  --gray-400: #bdbfbf;
-  --gray-300: #d7d9d9; /* 修正了原300/200重复 */
-  --gray-200: #d6dfe5; /* 边框悬停与强分隔 */
-  --gray-150: #e5eaee;
-  --gray-100: #edf1f4;
-  --gray-50: #f5f7f8;
-  --gray-40: #f6f8f8;
-  --gray-30: #f7f9f9;
-  --gray-25: #f8fafa;
-  --gray-20: #f9fbfb;
-  --gray-10: #fbfcfc;
+  --gray-2000: #0b1f26; /* 极深冷墨色，用于主标题 */
+  --gray-1000: #122a31; /* 深冷灰，适用于主文本 */
+  --gray-900: #1d373f;
+  --gray-800: #304c54; /* 标准深灰，适合背景 */
+  --gray-700: #456169;
+  --gray-600: #607a82; /* 调和中灰，适合次要文本 */
+  --gray-500: #7f969d; /* 更柔和的中灰色 */
+  --gray-400: #a9bbc1;
+  --gray-300: #c8d6db;
+  --gray-200: #bfd0d6; /* 边框悬停与强分隔 */
+  --gray-150: #dce6ea;
+  --gray-100: #eaf0f3;
+  --gray-50: #f2f6f8;
+  --gray-40: #f5f8fa;
+  --gray-30: #f6f9fa;
+  --gray-25: #f7fafb;
+  --gray-20: #f9fbfc;
+  --gray-10: #fbfdfd;
   --gray-0: #ffffff;
 
-  --border-surface: #e5eaee;
-  --border-surface-hover: #cfd9df;
+  --border-surface: #dce6ea;
+  --border-surface-hover: #b8cbd2;
 
   /* Semantic Color Scale - 语义色阶系统：背景 → 标准色 → 前景，深色模式保持用途。 */
   --color-primary-25: var(--main-30); /* 柔和背景 */
@@ -169,10 +169,10 @@
   --chart-palette-9: #d897c0;
   --chart-palette-10: #a0a0a0;
 
-  --bg-sider: #fbfdfd;
-  --bg-sider-hover: #eef5f7;
+  --bg-sider: #f9fcfc;
+  --bg-sider-hover: #e8f2f5;
   /* 页面底色与纯白卡片分层，保留青蓝主色与暖金辅助色。 */
-  --bg-page: #f3f6f8;
+  --bg-page: #eef4f6;
 
   /* 原生控件、表单与滚动条的 UA 渲染跟随主题；深色由 base.dark.css 覆盖为 dark。 */
   color-scheme: light;
@@ -214,7 +214,7 @@
   --min-width: 400px;
 
   /* Page Padding - 响应式页面内边距 */
-  --page-padding: 18px;
+  --page-padding: 24px;
 
   /* Ant Design 兼容变量 */
   --color-bg-container: var(--main-0);

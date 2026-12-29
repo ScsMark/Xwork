@@ -482,10 +482,10 @@ provide('settingsModal', {
 @sidebar-padding-y: 6px;
 @sidebar-padding-x: 8px;
 @sidebar-border-width: 1px;
-@sidebar-item-height: 34px;
+@sidebar-item-height: 38px;
 @sidebar-item-padding-x: 10px;
 @sidebar-icon-size: 16px;
-@brand-logo-size: 24px;
+@brand-logo-size: 28px;
 @sidebar-collapsed-content-width: @sidebar-collapsed-width - @sidebar-border-width;
 @sidebar-collapsed-icon-padding-x: (
   (@sidebar-collapsed-content-width - @sidebar-icon-size - (2 * @sidebar-border-width)) / 2
@@ -542,7 +542,7 @@ div.header,
   align-items: stretch;
   gap: 0;
   background:
-    linear-gradient(180deg, var(--bg-sider) 0%, color-mix(in srgb, var(--bg-sider) 92%, var(--main-500)) 100%);
+    linear-gradient(180deg, #fcfefe 0%, #f5fafb 52%, var(--bg-sider) 100%);
   height: 100%;
   width: @sidebar-width;
   border-right: 0;
@@ -561,12 +561,18 @@ div.header,
     content: '';
     position: absolute;
     inset: 0 0 auto;
-    height: 150px;
-    background: radial-gradient(
-      ellipse 95% 88% at 18% 0%,
-      color-mix(in srgb, var(--main-500) 16%, transparent),
-      transparent 72%
-    );
+    height: 190px;
+    background:
+      radial-gradient(
+        ellipse 90% 82% at 16% 0%,
+        color-mix(in srgb, var(--main-500) 20%, transparent),
+        transparent 72%
+      ),
+      radial-gradient(
+        ellipse 58% 58% at 96% 96%,
+        color-mix(in srgb, var(--second-400) 11%, transparent),
+        transparent 74%
+      );
     pointer-events: none;
   }
 
@@ -582,8 +588,8 @@ div.header,
     justify-content: flex-start;
     align-items: stretch;
     position: relative;
-    gap: 3px;
-    margin-top: 10px;
+    gap: 4px;
+    margin-top: 12px;
     padding: 0 @sidebar-padding-x;
   }
 
@@ -655,9 +661,11 @@ div.header,
     flex: 0 0 @brand-logo-size;
     width: @brand-logo-size;
     height: @brand-logo-size;
-    border-radius: 8px;
+    border-radius: 9px;
     object-fit: contain;
-    box-shadow: 0 2px 8px rgba(4, 106, 130, 0.12);
+    box-shadow:
+      0 1px 2px rgba(4, 74, 92, 0.16),
+      0 6px 14px -4px rgba(4, 106, 130, 0.28);
   }
 
   .brand-name {
@@ -665,9 +673,9 @@ div.header,
     margin-left: 10px;
     overflow: hidden;
     color: var(--gray-1000);
-    font-size: 15px;
-    font-weight: 700;
-    letter-spacing: 0.01em;
+    font-size: 16px;
+    font-weight: 750;
+    letter-spacing: -0.01em;
     line-height: 20px;
     text-overflow: ellipsis;
     white-space: nowrap;
@@ -718,7 +726,7 @@ div.header,
     height: @sidebar-item-height;
     padding: 0 @sidebar-item-padding-x;
     border: 1px solid transparent;
-    border-radius: 10px;
+    border-radius: 11px;
     background-color: transparent;
     color: var(--gray-700);
     font-size: 14px;
@@ -765,16 +773,20 @@ div.header,
 
     &.primary-action {
       margin-bottom: 8px;
-      border-color: var(--gray-150);
-      background-color: var(--gray-0);
-      color: var(--main-color);
-      box-shadow: 0 3px 4px var(--shadow-0);
+      border-color: color-mix(in srgb, var(--main-500) 16%, var(--gray-150));
+      background: linear-gradient(180deg, var(--gray-0) 0%, var(--gray-10) 100%);
+      color: var(--main-700);
+      box-shadow:
+        0 1px 2px rgba(7, 38, 48, 0.05),
+        0 6px 16px -8px rgba(4, 106, 130, 0.24);
 
       &:hover {
-        border-color: var(--gray-200);
-        background-color: var(--gray-0);
-        color: var(--gray-900);
-        box-shadow: 0 3px 4px var(--shadow-2);
+        border-color: color-mix(in srgb, var(--main-500) 32%, var(--gray-200));
+        background: var(--gray-0);
+        color: var(--main-800);
+        box-shadow:
+          0 1px 2px rgba(7, 38, 48, 0.06),
+          0 10px 22px -10px rgba(4, 106, 130, 0.32);
       }
     }
 
@@ -793,30 +805,33 @@ div.header,
     }
 
     &.active {
-      border-color: transparent;
+      border-color: color-mix(in srgb, var(--main-500) 12%, transparent);
       background: linear-gradient(
-        90deg,
-        color-mix(in srgb, var(--main-500) 16%, var(--bg-sider)) 0%,
-        color-mix(in srgb, var(--main-500) 5%, var(--bg-sider)) 100%
+        92deg,
+        color-mix(in srgb, var(--main-500) 17%, var(--bg-sider)) 0%,
+        color-mix(in srgb, var(--main-500) 7%, var(--bg-sider)) 62%,
+        color-mix(in srgb, var(--main-500) 3%, var(--bg-sider)) 100%
       );
-      box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--main-500) 10%, transparent);
+      box-shadow:
+        inset 0 0 0 1px color-mix(in srgb, var(--main-500) 9%, transparent),
+        0 6px 16px -12px color-mix(in srgb, var(--main-700) 45%, transparent);
       font-weight: 600;
       color: var(--main-800);
 
       &::before {
         content: '';
         position: absolute;
-        top: 7px;
-        bottom: 7px;
-        left: 0;
+        top: 8px;
+        bottom: 8px;
+        left: -1px;
         width: 3px;
         border-radius: 0 4px 4px 0;
-        background: var(--gradient-primary);
-        box-shadow: 0 0 8px rgba(1, 136, 166, 0.35);
+        background: linear-gradient(180deg, #0489a6 0%, #046a82 100%);
+        box-shadow: 0 0 10px rgba(1, 136, 166, 0.38);
       }
 
       .icon {
-        color: var(--main-color);
+        color: var(--main-700);
       }
     }
 
@@ -1010,6 +1025,18 @@ div.header,
       justify-content: flex-start;
       width: 100%;
       padding: 0 @sidebar-collapsed-icon-padding-x;
+
+      &.active {
+        background: linear-gradient(180deg, var(--gray-0) 0%, var(--main-30) 100%);
+        border-color: color-mix(in srgb, var(--main-500) 24%, var(--border-surface));
+        box-shadow:
+          0 1px 2px rgba(7, 38, 48, 0.05),
+          0 6px 14px -8px rgba(4, 106, 130, 0.3);
+
+        &::before {
+          display: none;
+        }
+      }
 
       .nav-text {
         max-width: 0;

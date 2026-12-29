@@ -132,8 +132,8 @@ defineExpose({ focusSearch })
 .search-input {
   width: 280px;
   max-width: 100%;
-  height: 32px;
-  padding: 0 10px;
+  height: 36px;
+  padding: 0 12px;
   display: flex;
   align-items: center;
 
@@ -148,8 +148,8 @@ defineExpose({ focusSearch })
 
 .search-trigger {
   display: none;
-  width: 32px;
-  height: 32px;
+  width: 36px;
+  height: 36px;
   padding: 0;
   flex: 0 0 auto;
 
