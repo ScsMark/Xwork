@@ -81,7 +81,7 @@ function pointOnStrand(strand, position) {
 function readPalette() {
   const style = getComputedStyle(host.value)
   ink = style.getPropertyValue('--gray-600').trim()
-  paper = style.getPropertyValue('--gray-10').trim()
+  paper = style.getPropertyValue('--bg-page').trim() || style.getPropertyValue('--gray-10').trim()
 }
 
 /** 先铺细线，再绘制稀疏连接和节点，保留中央输入区的留白。 */
@@ -253,7 +253,7 @@ onUnmounted(() => {
   content: '';
   position: absolute;
   inset: 0;
-  background: radial-gradient(ellipse 36% 29% at 50% 41%, var(--gray-10) 40%, transparent 100%);
+  background: radial-gradient(ellipse 36% 29% at 50% 41%, var(--bg-page) 40%, transparent 100%);
 }
 canvas {
   display: block;

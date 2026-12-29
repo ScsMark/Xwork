@@ -12,7 +12,7 @@
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  min-height: 100vh;
+  min-height: calc(100vh / var(--ui-scale, 1));
   padding: 24px;
   background: var(--bg-page);
   color: var(--color-text);

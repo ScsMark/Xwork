@@ -251,7 +251,7 @@ onMounted(() => {
 }
 
 .ocr-selector-dropdown {
-  width: min(360px, calc(100vw - 24px));
+  width: min(360px, calc(100 * var(--vw) - 24px));
   overflow: hidden;
   border: 1px solid var(--gray-100);
   border-radius: 8px;

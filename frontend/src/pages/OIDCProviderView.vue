@@ -57,7 +57,7 @@ onMounted(authorize)
 
 <style scoped lang="less">
 .provider-view {
-  min-height: 100vh;
+  min-height: calc(100vh / var(--ui-scale, 1));
   display: grid;
   place-items: center;
   padding: 24px;

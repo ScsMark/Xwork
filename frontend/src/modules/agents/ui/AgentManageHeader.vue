@@ -34,6 +34,7 @@ function changeTab(tab) {
   <PageHeader
     class="agent-manage-header"
     title="专家智能体"
+    description="创建、配置并调度你的专属智能体"
     :tabs="tabs"
     :active-key="activeKey"
     :loading="loading || saving"

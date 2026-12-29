@@ -257,7 +257,7 @@ export default defineComponent({
   .widget-diagram {
     overflow: auto;
     max-width: 100%;
-    max-height: 75vh;
+    max-height: calc(75 * var(--vh));
     svg {
       width: 100%;
       display: block;

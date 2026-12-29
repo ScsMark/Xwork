@@ -221,30 +221,46 @@ const messageContent = computed(() => MessageProcessor.parseAssistantMessageBody
   word-break: break-word;
   word-wrap: break-word;
   font-size: 14px;
-  line-height: 24px;
+  line-height: 1.65;
   box-sizing: border-box;
-  color: var(--gray-10000);
+  color: var(--gray-900);
   max-width: 100%;
   position: relative;
   letter-spacing: 0.25px;
 
   &.human {
-    max-width: 85%;
-    color: var(--gray-1000);
-    background-color: var(--gray-50);
+    max-width: 82%;
+    color: #ffffff;
+    background: var(--gradient-primary);
     align-self: flex-end;
-    border-radius: 0.5rem;
-    padding: 0.5rem 1rem;
+    border: 1px solid transparent;
+    border-radius: 18px 18px 4px 18px;
+    padding: 10px 16px;
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.16),
+      0 6px 18px rgba(4, 106, 130, 0.18);
+
+    :deep(.mention-ref-token) {
+      color: rgba(255, 255, 255, 0.94);
+      background: rgba(255, 255, 255, 0.12);
+    }
+
+    code {
+      background: rgba(255, 255, 255, 0.18);
+      color: #ffffff;
+    }
   }
 
   &.ai {
-    color: initial;
+    color: var(--gray-900);
     width: 100%;
     text-align: left;
-    margin: 0;
-    padding: 0px;
-    background-color: transparent;
-    border-radius: 0;
+    margin: 8px 0;
+    padding: 16px 20px;
+    background: var(--gray-0);
+    border: 1px solid var(--border-surface);
+    border-radius: 16px 16px 16px 4px;
+    box-shadow: var(--shadow-card);
   }
 
   &.human.has-attachments {
@@ -302,9 +318,10 @@ const messageContent = computed(() => MessageProcessor.parseAssistantMessageBody
 
   .error-hint {
     margin: 10px 0;
-    padding: 8px 16px;
-    border-radius: 8px;
-    font-size: 14px;
+    padding: 10px 14px;
+    border: 1px solid var(--color-error-100);
+    border-radius: 10px;
+    font-size: 13px;
     display: flex;
     align-items: center;
     gap: 8px;

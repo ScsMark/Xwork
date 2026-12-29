@@ -54,7 +54,7 @@ audio {
 video {
   display: block;
   max-width: 100%;
-  max-height: min(100%, 75vh);
+  max-height: min(100%, calc(75 * var(--vh)));
   border-radius: 6px;
 }
 

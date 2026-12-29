@@ -141,8 +141,8 @@ defineExpose({ focus, isActive })
 .reference-source-popover {
   position: fixed;
   z-index: 1100;
-  width: min(330px, calc(100vw - 24px));
-  max-height: calc(100dvh - 24px);
+  width: min(330px, calc(100 * var(--vw) - 24px));
+  max-height: calc(100dvh / var(--ui-scale, 1) - 24px);
   overflow: auto;
   padding: 16px;
   border: 1px solid var(--gray-200);

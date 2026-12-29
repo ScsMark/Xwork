@@ -621,7 +621,7 @@ onUnmounted(() => {
   display: flex;
   align-items: flex-start;
   justify-content: center;
-  padding: 18vh 16px 24px;
+  padding: calc(18 * var(--vh)) 16px 24px;
   background: color-mix(in srgb, var(--gray-0) 72%, transparent);
   backdrop-filter: blur(2px);
 }
@@ -655,8 +655,8 @@ onUnmounted(() => {
 }
 
 .global-search-modal {
-  width: min(680px, calc(100vw - 32px));
-  max-height: min(620px, 72vh);
+  width: min(680px, calc(100 * var(--vw) - 32px));
+  max-height: min(620px, calc(72 * var(--vh)));
   display: flex;
   flex-direction: column;
   overflow: hidden;
@@ -754,7 +754,7 @@ onUnmounted(() => {
 
 .global-search-body {
   min-height: 280px;
-  max-height: calc(72vh - 63px);
+  max-height: calc(72 * var(--vh) - 63px);
   overflow-y: auto;
   padding: 8px;
   scrollbar-width: thin;
@@ -926,7 +926,7 @@ onUnmounted(() => {
 
 @media (max-width: 640px) {
   .global-search-overlay {
-    padding-top: 12vh;
+    padding-top: calc(12 * var(--vh));
   }
 
   .global-search-input {

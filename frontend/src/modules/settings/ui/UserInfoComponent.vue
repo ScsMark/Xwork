@@ -266,7 +266,7 @@ const openProfile = () => {
 
 .user-account-menu {
   width: 260px;
-  max-width: calc(100vw - 24px);
+  max-width: calc(100 * var(--vw) - 24px);
   border-radius: 8px;
 }
 

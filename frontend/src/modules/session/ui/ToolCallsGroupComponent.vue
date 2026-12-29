@@ -250,16 +250,20 @@ const toggleToolCallsExpanded = () => {
     display: inline-flex;
     align-items: center;
     gap: 8px;
-    min-height: 28px;
+    min-height: 30px;
     color: var(--gray-600);
     text-align: left;
     cursor: pointer;
     outline: none;
-    border: none;
-    padding: 0;
-    transition: color 0.15s ease;
+    border: 1px solid var(--border-surface);
+    border-radius: 10px;
+    padding: 4px 9px;
+    transition:
+      color 0.15s ease,
+      background-color 0.15s ease,
+      border-color 0.15s ease;
     user-select: none;
-    background: transparent;
+    background: var(--gray-25);
 
     &:focus-visible {
       outline: 2px solid var(--main-300);
@@ -268,7 +272,9 @@ const toggleToolCallsExpanded = () => {
 
     &:hover,
     &.is-expanded {
-      color: var(--gray-800);
+      border-color: var(--border-surface-hover);
+      background: var(--gray-0);
+      color: var(--main-700);
     }
 
     &:is(:hover, :focus-visible, .is-expanded) .summary-trailing {
@@ -367,9 +373,12 @@ const toggleToolCallsExpanded = () => {
     margin-bottom: 8px;
 
     &.is-grouped {
-      margin-left: 7px;
-      padding-left: 16px;
-      border-left: 1px solid var(--gray-150);
+      margin-left: 0;
+      padding: 10px 12px 10px 14px;
+      border: 1px solid var(--border-surface);
+      border-left: 3px solid color-mix(in srgb, var(--main-500) 45%, var(--border-surface));
+      border-radius: 12px;
+      background: var(--gray-25);
     }
   }
 

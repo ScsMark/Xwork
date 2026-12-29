@@ -264,19 +264,28 @@ const normalizedTags = computed(() => {
   flex-direction: column;
   gap: 10px;
   padding: 16px;
-  border-radius: 8px;
+  border-radius: 12px;
   border: 1px solid var(--border-surface);
   background: var(--gray-0);
+  box-shadow: var(--shadow-card);
   cursor: default;
   &-clickable { cursor: pointer; }
   transition:
     border-color 0.2s ease,
-    background-color 0.2s ease;
+    background-color 0.2s ease,
+    box-shadow 0.2s ease,
+    transform 0.2s ease;
   overflow: hidden;
 
   &:hover {
     border-color: var(--border-surface-hover);
-    background: var(--gray-25);
+    background: var(--gray-0);
+    box-shadow: var(--shadow-card-hover);
+  }
+
+  &-clickable:hover {
+    border-color: color-mix(in srgb, var(--main-500) 28%, var(--border-surface));
+    transform: translateY(-2px);
   }
 
   &-disabled {

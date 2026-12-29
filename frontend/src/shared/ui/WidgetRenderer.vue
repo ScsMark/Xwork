@@ -226,7 +226,7 @@ function confirmSent() {
   }
 
   .ant-modal-content {
-    height: 100dvh;
+    height: calc(100dvh / var(--ui-scale, 1));
     padding: 0;
     border-radius: 0;
     box-shadow: none;
@@ -324,7 +324,7 @@ function confirmSent() {
 
 .widget-viewer-caption {
   margin: 0;
-  max-height: 20vh;
+  max-height: calc(20 * var(--vh));
   padding: 12px 24px;
   overflow: auto;
   overflow-wrap: anywhere;

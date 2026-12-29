@@ -218,7 +218,7 @@ function closeList() {
   font-weight: 500;
 }
 .attention-list {
-  max-height: min(280px, 30vh);
+  max-height: min(280px, calc(30 * var(--vh)));
   padding: 4px 8px 8px;
   border-top: 1px solid var(--gray-100);
   overflow-y: auto;

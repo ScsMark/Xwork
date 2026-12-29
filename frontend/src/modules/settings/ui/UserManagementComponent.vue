@@ -831,7 +831,7 @@ onUnmounted(() => {
 
 <style lang="less" scoped>
 .user-identity-details {
-  max-width: min(320px, 80vw);
+  max-width: min(320px, calc(80 * var(--vw)));
   overflow-wrap: anywhere;
 }
 
@@ -1032,7 +1032,7 @@ onUnmounted(() => {
   flex-direction: column;
   gap: 8px;
   width: 224px;
-  max-width: calc(100vw - 48px);
+  max-width: calc(100 * var(--vw) - 48px);
   padding: 8px;
   border: 1px solid var(--gray-150);
   border-radius: 8px;

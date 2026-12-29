@@ -108,7 +108,7 @@ function handleThreadChange(id) {
   flex-direction: row;
   min-width: 0;
   width: 100%;
-  height: 100vh;
+  height: calc(100vh / var(--ui-scale, 1));
   overflow: hidden;
 }
 .agent-session-workspace {

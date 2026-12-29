@@ -385,7 +385,7 @@ onUnmounted(() => {
   flex-direction: column;
   gap: 1px;
   min-height: 120px;
-  max-height: min(260px, calc(100vh - 220px));
+  max-height: min(260px, calc(100vh / var(--ui-scale, 1) - 220px));
   overflow-y: auto;
   border-bottom: 1px solid var(--gray-100);
   padding: 4px 6px;
@@ -634,7 +634,7 @@ onUnmounted(() => {
 
 @media (max-width: 768px) {
   .project-dropdown-panel {
-    width: min(270px, calc(100vw - 105px));
+    width: min(270px, calc(100 * var(--vw) - 105px));
   }
 }
 </style>

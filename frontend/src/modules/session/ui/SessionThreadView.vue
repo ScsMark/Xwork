@@ -1222,7 +1222,7 @@ watch(currentChatId, (threadId, oldThreadId) => {
 .chat-greeting-input {
   padding: 10px 0;
   text-align: center;
-  margin-bottom: 7vh;
+  margin-bottom: calc(7 * var(--vh));
 
   h1 {
     font-size: 1.4rem;

@@ -1201,7 +1201,7 @@ onUnmounted(() => {
 }
 
 :global(.knowledge-base-edit-modal .ant-modal-body) {
-  max-height: min(680px, 70vh);
+  max-height: min(680px, calc(70 * var(--vh)));
   overflow-y: auto;
 }
 

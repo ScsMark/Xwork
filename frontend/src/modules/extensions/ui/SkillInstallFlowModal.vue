@@ -638,7 +638,7 @@ watch(
 .install-flow-shell {
   display: flex;
   flex-direction: column;
-  max-height: min(82vh, 760px);
+  max-height: min(calc(82 * var(--vh)), 760px);
 }
 
 .install-flow-header {
@@ -750,7 +750,7 @@ watch(
 
 .install-flow-body {
   min-height: 180px;
-  max-height: min(52vh, 480px);
+  max-height: min(calc(52 * var(--vh)), 480px);
   flex: 0 1 auto;
   overflow-y: auto;
   padding: 16px;
@@ -1156,7 +1156,7 @@ watch(
 
 @media (max-width: 600px) {
   .install-flow-shell {
-    min-height: calc(100vh - 48px);
+    min-height: calc(100vh / var(--ui-scale, 1) - 48px);
     max-height: none;
   }
 
@@ -1190,7 +1190,7 @@ body:has(.skill-install-flow-modal) {
     padding: 0;
 
     .ant-modal-content {
-      min-height: 100vh;
+      min-height: calc(100vh / var(--ui-scale, 1));
       border-radius: 0;
     }
   }

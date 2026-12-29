@@ -1302,7 +1302,7 @@ watch(
 
 .side-panel--state .state-panel {
   height: auto;
-  max-height: calc(100vh - 16px);
+  max-height: calc(100vh / var(--ui-scale, 1) - 16px);
 }
 
 .side-panel--state.is-embedded {

@@ -61,6 +61,7 @@ function requestTabChange({ key }) {
     <PageHeader
       :active-key="activeTab"
       title="系统管理"
+      description="查看运行数据，管理用户、模型与系统集成"
       :tabs="tabs"
       :loading="loading"
       :show-border="true"

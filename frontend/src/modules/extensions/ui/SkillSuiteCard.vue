@@ -65,18 +65,23 @@ const statusText = computed(() => {
   min-height: 170px;
   padding: 18px;
   border: 1px solid var(--border-surface);
-  border-radius: 8px;
+  border-radius: 12px;
   background: var(--gray-0);
+  box-shadow: var(--shadow-card);
   color: var(--gray-900);
   text-align: left;
   cursor: pointer;
   transition:
     border-color 0.18s ease,
-    background-color 0.18s ease;
+    background-color 0.18s ease,
+    box-shadow 0.18s ease,
+    transform 0.18s ease;
 
   &:hover {
-    border-color: var(--border-surface-hover);
-    background: var(--gray-10);
+    border-color: color-mix(in srgb, var(--main-500) 26%, var(--border-surface));
+    background: var(--gray-0);
+    box-shadow: var(--shadow-card-hover);
+    transform: translateY(-2px);
   }
 
   &:focus-visible {
@@ -86,7 +91,7 @@ const statusText = computed(() => {
 }
 
 .dark .skill-suite-card {
-  border-color: transparent;
+  border-color: var(--border-surface);
 }
 
 .suite-card-head {

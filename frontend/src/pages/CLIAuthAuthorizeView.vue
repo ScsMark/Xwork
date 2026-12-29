@@ -100,7 +100,7 @@ onMounted(loadSession)
 
 <style scoped lang="less">
 .cli-auth-view {
-  min-height: 100vh;
+  min-height: calc(100vh / var(--ui-scale, 1));
   display: grid;
   place-items: center;
   padding: 32px 16px;

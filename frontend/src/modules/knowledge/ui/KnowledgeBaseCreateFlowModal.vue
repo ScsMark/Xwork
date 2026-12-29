@@ -389,7 +389,7 @@ watch(
 .create-flow-shell {
   display: flex;
   flex-direction: column;
-  max-height: min(82vh, 760px);
+  max-height: min(calc(82 * var(--vh)), 760px);
 }
 .create-flow-header {
   display: flex;
@@ -474,7 +474,7 @@ watch(
 }
 .create-flow-body {
   min-height: 320px;
-  max-height: min(55vh, 500px);
+  max-height: min(calc(55 * var(--vh)), 500px);
   overflow-y: auto;
   padding: 16px;
   border: 1px solid var(--gray-150);
@@ -724,7 +724,7 @@ watch(
     padding: 0;
   }
   .knowledge-base-create-flow-modal .ant-modal-content {
-    min-height: 100vh;
+    min-height: calc(100vh / var(--ui-scale, 1));
     border-radius: 0;
   }
 }

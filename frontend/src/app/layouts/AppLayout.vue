@@ -482,8 +482,8 @@ provide('settingsModal', {
 @sidebar-padding-y: 6px;
 @sidebar-padding-x: 8px;
 @sidebar-border-width: 1px;
-@sidebar-item-height: 32px;
-@sidebar-item-padding-x: 6px;
+@sidebar-item-height: 34px;
+@sidebar-item-padding-x: 10px;
 @sidebar-icon-size: 16px;
 @brand-logo-size: 24px;
 @sidebar-collapsed-content-width: @sidebar-collapsed-width - @sidebar-border-width;
@@ -500,7 +500,7 @@ provide('settingsModal', {
   display: flex;
   flex-direction: row;
   width: 100%;
-  height: 100vh;
+  height: calc(100vh / var(--ui-scale, 1));
   min-width: var(--min-width);
 }
 
@@ -541,15 +541,39 @@ div.header,
   justify-content: flex-start;
   align-items: stretch;
   gap: 0;
-  background-color: var(--bg-sider);
+  background:
+    linear-gradient(180deg, var(--bg-sider) 0%, color-mix(in srgb, var(--bg-sider) 92%, var(--main-500)) 100%);
   height: 100%;
   width: @sidebar-width;
-  border-right: 1px solid var(--gray-100);
+  border-right: 0;
+  box-shadow:
+    1px 0 0 var(--border-surface),
+    var(--shadow-sidebar);
   overflow: hidden;
   user-select: none;
+  z-index: 5;
   transition:
     width 0.18s ease,
     flex-basis 0.18s ease;
+
+  /* 品牌区下方的柔和氛围光，只负责把侧栏与纯白卡片区分开。 */
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0 0 auto;
+    height: 150px;
+    background: radial-gradient(
+      ellipse 95% 88% at 18% 0%,
+      color-mix(in srgb, var(--main-500) 16%, transparent),
+      transparent 72%
+    );
+    pointer-events: none;
+  }
+
+  > * {
+    position: relative;
+    z-index: 1;
+  }
 
   .nav {
     display: flex;
@@ -558,8 +582,8 @@ div.header,
     justify-content: flex-start;
     align-items: stretch;
     position: relative;
-    gap: 2px;
-    margin-top: 12px;
+    gap: 3px;
+    margin-top: 10px;
     padding: 0 @sidebar-padding-x;
   }
 
@@ -588,7 +612,7 @@ div.header,
     z-index: 1;
     flex: 0 0 auto;
     margin-top: auto;
-    background: var(--bg-sider);
+    background: transparent;
     padding: 0 @sidebar-padding-x @sidebar-padding-y;
 
     &::before {
@@ -598,7 +622,7 @@ div.header,
       bottom: 100%;
       left: 0;
       height: @sidebar-footer-fade-height;
-      background: linear-gradient(to bottom, transparent, var(--bg-sider));
+      background: linear-gradient(to bottom, transparent, var(--bg-sider) 82%);
       pointer-events: none;
     }
   }
@@ -631,8 +655,9 @@ div.header,
     flex: 0 0 @brand-logo-size;
     width: @brand-logo-size;
     height: @brand-logo-size;
-    border-radius: 6px;
+    border-radius: 8px;
     object-fit: contain;
+    box-shadow: 0 2px 8px rgba(4, 106, 130, 0.12);
   }
 
   .brand-name {
@@ -641,7 +666,8 @@ div.header,
     overflow: hidden;
     color: var(--gray-1000);
     font-size: 15px;
-    font-weight: 650;
+    font-weight: 700;
+    letter-spacing: 0.01em;
     line-height: 20px;
     text-overflow: ellipsis;
     white-space: nowrap;
@@ -662,7 +688,7 @@ div.header,
     width: 30px;
     height: 30px;
     border: 0;
-    border-radius: 7px;
+    border-radius: 8px;
     background: transparent;
     color: var(--gray-600);
     cursor: pointer;
@@ -684,6 +710,7 @@ div.header,
   }
 
   .nav-item {
+    position: relative;
     display: flex;
     align-items: center;
     justify-content: flex-start;
@@ -691,7 +718,7 @@ div.header,
     height: @sidebar-item-height;
     padding: 0 @sidebar-item-padding-x;
     border: 1px solid transparent;
-    border-radius: 8px;
+    border-radius: 10px;
     background-color: transparent;
     color: var(--gray-700);
     font-size: 14px;
@@ -699,7 +726,8 @@ div.header,
     transition:
       background-color 0.2s ease-in-out,
       border-color 0.2s ease-in-out,
-      color 0.2s ease-in-out;
+      color 0.2s ease-in-out,
+      box-shadow 0.2s ease-in-out;
     margin: 0;
     text-decoration: none;
     cursor: pointer;
@@ -709,15 +737,17 @@ div.header,
       flex: 0 0 @sidebar-icon-size;
       width: @sidebar-icon-size;
       height: @sidebar-icon-size;
+      color: var(--gray-600);
+      transition: color 0.2s ease;
     }
 
     .nav-text {
       min-width: 0;
       max-width: 140px;
-      margin-left: 8px;
+      margin-left: 9px;
       overflow: hidden;
       line-height: 20px;
-      font-weight: 450;
+      font-weight: inherit;
       text-overflow: ellipsis;
       white-space: nowrap;
       transition:
@@ -754,15 +784,40 @@ div.header,
 
     &:hover {
       border-color: transparent;
-      background-color: var(--gray-50);
-      color: var(--gray-900);
+      background-color: var(--bg-sider-hover);
+      color: var(--gray-1000);
+
+      .icon {
+        color: var(--main-color);
+      }
     }
 
     &.active {
       border-color: transparent;
-      background-color: color-mix(in srgb, var(--gray-100) 6%, var(--gray-100));
+      background: linear-gradient(
+        90deg,
+        color-mix(in srgb, var(--main-500) 16%, var(--bg-sider)) 0%,
+        color-mix(in srgb, var(--main-500) 5%, var(--bg-sider)) 100%
+      );
+      box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--main-500) 10%, transparent);
       font-weight: 600;
-      color: var(--gray-1000);
+      color: var(--main-800);
+
+      &::before {
+        content: '';
+        position: absolute;
+        top: 7px;
+        bottom: 7px;
+        left: 0;
+        width: 3px;
+        border-radius: 0 4px 4px 0;
+        background: var(--gradient-primary);
+        box-shadow: 0 0 8px rgba(1, 136, 166, 0.35);
+      }
+
+      .icon {
+        color: var(--main-color);
+      }
     }
 
     &.api-docs {
@@ -788,20 +843,21 @@ div.header,
       }
     }
     &.user-info {
-      height: 40px;
+      height: 42px;
       padding: 0;
       overflow: hidden;
-      border: 0;
-      border-radius: 0;
+      border: 1px solid transparent;
+      border-radius: 10px;
       background: transparent;
       box-shadow: none;
 
       &:hover,
       &:focus-within,
       &:has(.is-open) {
-        border-radius: 8px;
-        background: var(--gray-50);
-        box-shadow: inset 0 0 0 1px var(--gray-200);
+        border-color: var(--border-surface);
+        border-radius: 10px;
+        background: var(--gray-0);
+        box-shadow: var(--shadow-card);
       }
 
       :deep(.user-info-component) {
@@ -813,7 +869,7 @@ div.header,
         height: 40px;
         padding: 0 4px;
         box-sizing: border-box;
-        border-radius: 8px;
+        border-radius: 9px;
         color: var(--gray-800);
         transition:
           background-color 0.2s ease,

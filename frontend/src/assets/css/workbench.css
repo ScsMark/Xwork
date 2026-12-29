@@ -1,0 +1,231 @@
+/*
+ * 工作台统一视觉层
+ * 只覆盖视觉变量与通用组件外观，不改动业务布局与交互逻辑。
+ */
+
+body {
+  font-size: 14px;
+  line-height: 1.6;
+  background: var(--bg-page);
+}
+
+/* 页面与主内容区统一使用冷灰蓝底色，纯白卡片在其上形成分层。 */
+#app-router-view {
+  background: var(--bg-page);
+}
+
+::selection {
+  background: color-mix(in srgb, var(--main-500) 24%, transparent);
+}
+
+/* ---------- 按钮 ---------- */
+.ant-btn {
+  font-weight: 500;
+  box-shadow: none;
+  transition:
+    background-color 0.18s ease,
+    border-color 0.18s ease,
+    color 0.18s ease,
+    box-shadow 0.18s ease,
+    transform 0.18s ease;
+}
+
+.ant-btn-default {
+  border-color: var(--border-surface);
+  background: var(--gray-0);
+  color: var(--gray-800);
+}
+
+.ant-btn-default:not(:disabled):not(.ant-btn-disabled):hover {
+  border-color: var(--border-surface-hover);
+  background: var(--gray-0);
+  color: var(--main-700);
+}
+
+.ant-btn-primary:not(.ant-btn-dangerous):not(:disabled):not(.ant-btn-disabled) {
+  border-color: transparent !important;
+  background: var(--gradient-primary) !important;
+  color: #ffffff !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.22),
+    0 4px 12px rgba(4, 106, 130, 0.2) !important;
+}
+
+.ant-btn-primary:not(.ant-btn-dangerous):not(:disabled):not(.ant-btn-disabled):hover {
+  background: var(--gradient-primary-hover) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.26),
+    0 6px 16px rgba(4, 106, 130, 0.28) !important;
+  transform: translateY(-1px);
+}
+
+.ant-btn-primary:not(.ant-btn-dangerous):not(:disabled):not(.ant-btn-disabled):active {
+  transform: translateY(0);
+  box-shadow:
+    inset 0 1px 2px rgba(0, 0, 0, 0.14),
+    0 2px 6px rgba(4, 106, 130, 0.18) !important;
+}
+
+.ant-btn:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 3px var(--color-focus-ring) !important;
+}
+
+/* ---------- 输入与选择控件 ---------- */
+.ant-input,
+.ant-input-affix-wrapper,
+.ant-input-number,
+.ant-picker,
+.ant-select-single:not(.ant-select-customize-input) .ant-select-selector,
+.ant-select-multiple .ant-select-selector {
+  border-radius: var(--radius-control) !important;
+  border-color: var(--border-surface) !important;
+  background: var(--gray-0);
+}
+
+.ant-input:hover,
+.ant-input-affix-wrapper:hover,
+.ant-input-number:hover,
+.ant-picker:hover,
+.ant-select:not(.ant-select-disabled):hover .ant-select-selector {
+  border-color: var(--border-surface-hover) !important;
+}
+
+.ant-input:focus,
+.ant-input-focused,
+.ant-input-affix-wrapper:focus,
+.ant-input-affix-wrapper-focused,
+.ant-input-number-focused,
+.ant-picker-focused,
+.ant-select-focused:not(.ant-select-disabled):not(.ant-select-customize-input) .ant-select-selector {
+  border-color: var(--main-500) !important;
+  box-shadow: 0 0 0 3px var(--color-focus-ring) !important;
+}
+
+.ant-input::placeholder,
+.ant-select-selection-placeholder {
+  color: var(--gray-400);
+}
+
+/* ---------- 浮层 ---------- */
+.ant-modal .ant-modal-content {
+  border: 1px solid var(--border-surface);
+  border-radius: var(--radius-dialog) !important;
+  background: var(--gray-0);
+  box-shadow:
+    0 24px 64px rgba(16, 24, 40, 0.18),
+    var(--shadow-popover) !important;
+}
+
+.ant-dropdown .ant-dropdown-menu,
+.ant-select-dropdown,
+.ant-picker-dropdown .ant-picker-panel-container,
+.ant-popover .ant-popover-inner,
+.ant-dropdown-menu-submenu .ant-dropdown-menu {
+  border: 1px solid var(--border-surface);
+  border-radius: 12px !important;
+  box-shadow: var(--shadow-popover) !important;
+  overflow: hidden;
+}
+
+.ant-dropdown .ant-dropdown-menu-item,
+.ant-select-item {
+  border-radius: 8px;
+}
+
+/* ---------- 卡片 ---------- */
+.ant-card {
+  border-color: var(--border-surface);
+  border-radius: var(--radius-card);
+  background: var(--gray-0);
+  box-shadow: var(--shadow-card);
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease,
+    transform 0.2s ease;
+}
+
+.ant-card .ant-card-head {
+  border-bottom-color: var(--border-surface);
+}
+
+.surface-card {
+  border: 1px solid var(--border-surface);
+  border-radius: var(--radius-card);
+  background: var(--gray-0);
+  box-shadow: var(--shadow-card);
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease,
+    transform 0.2s ease,
+    background-color 0.2s ease;
+}
+
+.surface-card:hover {
+  border-color: var(--border-surface-hover);
+  box-shadow: var(--shadow-card-hover);
+  transform: translateY(-2px);
+}
+
+/* ---------- 表格 ---------- */
+.ant-table-wrapper .ant-table {
+  border-radius: var(--radius-card);
+  background: var(--gray-0);
+}
+
+.ant-table-wrapper .ant-table-container {
+  border-radius: var(--radius-card);
+}
+
+.ant-table-wrapper .ant-table-thead > tr > th {
+  padding-top: 11px !important;
+  padding-bottom: 11px !important;
+  border-bottom: 1px solid var(--border-surface) !important;
+  background: color-mix(in srgb, var(--main-500) 5%, var(--gray-25)) !important;
+  color: var(--gray-600) !important;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.ant-table-wrapper .ant-table-thead > tr > th::before {
+  display: none !important;
+}
+
+.ant-table-wrapper .ant-table-tbody > tr > td {
+  border-bottom-color: var(--border-surface) !important;
+}
+
+.ant-table-wrapper .ant-table-tbody > tr:not(.ant-table-placeholder):hover > td {
+  background: color-mix(in srgb, var(--main-500) 7%, var(--gray-0)) !important;
+}
+
+.ant-table-wrapper .ant-table-tbody > tr.ant-table-row-selected > td {
+  background: color-mix(in srgb, var(--main-500) 10%, var(--gray-0)) !important;
+}
+
+/* ---------- 标签与强调色 ---------- */
+.card-tag.tag-gold {
+  background: var(--color-accent-gold-bg);
+  color: var(--second-700);
+}
+
+/* 保持选中、聚焦状态的青色一致，避免仅靠极浅底色表达。 */
+:where(a, button, [role='button']):focus-visible {
+  outline-color: var(--main-500);
+}
+
+/* ---------- 深浅主题细分 ---------- */
+:root.dark .ant-btn-default {
+  background: var(--gray-10);
+  color: var(--gray-800);
+}
+
+:root.dark .ant-btn-default:not(:disabled):hover {
+  background: var(--gray-20);
+}
+
+:root.dark .ant-modal .ant-modal-content {
+  box-shadow:
+    0 28px 72px rgba(0, 0, 0, 0.5),
+    var(--shadow-popover) !important;
+}

@@ -130,7 +130,7 @@ defineExpose({ loading })
 <style scoped lang="less">
 .dashboard-container {
   background-color: var(--gray-25);
-  min-height: calc(100vh - 64px);
+  min-height: calc(100vh / var(--ui-scale, 1) - 64px);
   overflow-x: hidden;
 }
 

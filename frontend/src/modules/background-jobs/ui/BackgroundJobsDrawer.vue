@@ -399,7 +399,7 @@ function canCancel(job) {
   display: flex;
   flex-direction: column;
   gap: 16px;
-  max-height: min(70vh, 720px);
+  max-height: min(calc(70 * var(--vh)), 720px);
   min-height: 0;
   overflow: hidden;
 }

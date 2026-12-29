@@ -69,13 +69,16 @@ defineEmits(['click'])
   min-width: 0;
   padding: 16px;
   border: 1px solid var(--border-surface);
-  border-radius: 8px;
+  border-radius: 12px;
   background: var(--gray-0);
   color: inherit;
   text-align: left;
+  box-shadow: var(--shadow-card);
   transition:
     border-color 0.2s ease,
-    background-color 0.2s ease;
+    background-color 0.2s ease,
+    box-shadow 0.2s ease,
+    transform 0.2s ease;
 
   &.compact {
     padding: 10px;
@@ -83,7 +86,10 @@ defineEmits(['click'])
 
   &:hover {
     outline: none;
-    background: var(--gray-10);
+    border-color: color-mix(in srgb, var(--main-500) 26%, var(--border-surface));
+    background: var(--gray-0);
+    box-shadow: var(--shadow-card-hover);
+    transform: translateY(-2px);
   }
 
   &:focus-visible {

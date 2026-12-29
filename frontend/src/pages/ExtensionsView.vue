@@ -4,6 +4,7 @@
       v-if="!isDetailPage"
       v-model:active-key="activeTab"
       title="扩展"
+      description="管理知识库、技能与连接器，按需装配智能体能力"
       :tabs="extensionTabs"
       :loading="activeChildLoading"
       :show-border="true"

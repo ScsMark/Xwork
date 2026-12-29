@@ -84,7 +84,7 @@
       v-model:open="basicInfoVisible"
       class="mcp-basic-info-modal"
       :footer="null"
-      width="min(680px, calc(100vw - 32px))"
+      width="min(680px, calc(100 * var(--vw) - 32px))"
       centered
       :closable="!previewServer?.can_manage"
       :destroy-on-close="true"
@@ -427,7 +427,7 @@ defineExpose({ fetchServers, loading })
   flex-direction: column;
   flex: 1;
   gap: 20px;
-  max-height: min(56vh, 520px);
+  max-height: min(calc(56 * var(--vh)), 520px);
   overflow-y: auto;
 }
 

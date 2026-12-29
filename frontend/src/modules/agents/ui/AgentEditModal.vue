@@ -1030,7 +1030,7 @@ defineExpose({
 .agent-modal-content {
   display: grid;
   grid-template: minmax(0, 1fr) / minmax(0, 1fr);
-  height: min(72vh, 640px);
+  height: min(calc(72 * var(--vh)), 640px);
   min-height: 0;
   overflow: hidden;
   background: var(--gray-0);
@@ -1039,7 +1039,7 @@ defineExpose({
     background: transparent;
     height: auto;
     min-height: 0;
-    max-height: min(68vh, calc(100dvh - 200px));
+    max-height: min(68vh, calc(100dvh / var(--ui-scale, 1) - 200px));
 
   }
 }
@@ -1371,11 +1371,11 @@ defineExpose({
   }
 
   .agent-modal-content {
-    height: min(78vh, 680px);
+    height: min(calc(78 * var(--vh)), 680px);
 
     &.create-mode {
       height: auto;
-      max-height: calc(100dvh - 210px);
+      max-height: calc(100dvh / var(--ui-scale, 1) - 210px);
       .agent-icon-upload { margin-top: 0; }
     }
   }

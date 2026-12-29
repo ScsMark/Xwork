@@ -479,16 +479,19 @@ const handleDeleteProject = async (projectId) => {
   pointer-events: none;
 }
 .session-panel-shell .session-navigation-content {
-  --session-navigation-bg: var(--gray-0);
+  --session-navigation-bg: var(--bg-sider);
   position: absolute;
   top: 0;
   bottom: 0;
   left: 0;
   width: var(--session-panel-width);
   pointer-events: auto;
-  background: var(--session-navigation-bg);
-  // 左缘紧贴图标栏的 border-right，不再自绘 border-left，避免出现双层边框
-  border-right: 1px solid var(--gray-100);
+  background: var(--bg-sider);
+  // 左缘紧贴图标栏，用柔和阴影代替硬边框
+  border-right: 0;
+  box-shadow:
+    1px 0 0 var(--border-surface),
+    8px 0 26px rgba(16, 24, 40, 0.06);
   transition:
     opacity 0.16s ease,
     transform 0.16s ease,
@@ -503,11 +506,14 @@ const handleDeleteProject = async (projectId) => {
     pointer-events: none;
   }
   &.session-panel-floating {
-    top: 4px;
-    bottom: 4px;
-    left: 4px;
-    border: 1px solid var(--gray-150);
-    border-radius: 8px;
+    --session-navigation-bg: var(--gray-0);
+    top: 6px;
+    bottom: 6px;
+    left: 6px;
+    border: 1px solid var(--border-surface);
+    border-radius: 14px;
+    background: var(--gray-0);
+    box-shadow: var(--shadow-popover);
   }
   .sidebar-sessions {
     margin-top: 0;
@@ -574,15 +580,15 @@ const handleDeleteProject = async (projectId) => {
     width: 32px;
     height: 32px;
     border: 0;
-    border-radius: 6px;
+    border-radius: 8px;
     background: transparent;
     color: var(--gray-600);
     cursor: pointer;
     &:hover,
     &.active,
     &[aria-expanded='true'] {
-      background: var(--gray-100);
-      color: var(--gray-900);
+      background: var(--bg-sider-hover);
+      color: var(--main-700);
     }
     &:focus-visible {
       outline: 2px solid var(--main-color);
@@ -601,27 +607,34 @@ const handleDeleteProject = async (projectId) => {
   height: 32px;
   padding: 0 6px;
   border: 1px solid transparent;
-  border-radius: 8px;
+  border-radius: 10px;
   color: var(--gray-700);
   text-decoration: none;
+  transition:
+    background-color 0.18s ease,
+    color 0.18s ease,
+    box-shadow 0.18s ease;
   .icon {
     flex: 0 0 16px;
     width: 16px;
     height: 16px;
+    color: var(--main-color);
   }
   .nav-text {
     margin-left: 8px;
     font-size: 14px;
-    font-weight: 450;
+    font-weight: 500;
     line-height: 20px;
   }
   &:hover {
-    background: var(--gray-50);
-    color: var(--gray-900);
+    background: var(--bg-sider-hover);
+    color: var(--gray-1000);
   }
   &.active {
-    background: var(--gray-100);
-    color: var(--gray-1000);
+    background: color-mix(in srgb, var(--main-500) 11%, var(--gray-0));
+    box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--main-500) 12%, transparent);
+    color: var(--main-800);
+    font-weight: 600;
   }
   &:focus-visible {
     outline: 2px solid var(--main-color);

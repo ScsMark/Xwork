@@ -633,7 +633,7 @@ defineExpose({ scopes, validate })
 }
 
 .selection-dropdown {
-  width: min(280px, calc(100vw - 64px));
+  width: min(280px, calc(100 * var(--vw) - 64px));
   padding: 10px;
   border: 1px solid var(--gray-200);
   border-radius: 8px;

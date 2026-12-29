@@ -9,6 +9,7 @@
 @import './empty.less';
 @import './management-controls.less';
 @import './settings.less';
+@import './workbench.css';
 
 :root {
   --header-height: 45px;
@@ -26,12 +27,12 @@
 
 body {
   display: flow-root;
-  min-height: 100vh;
+  min-height: calc(100vh / var(--ui-scale, 1));
   color: var(--gray-900);
   background: var(--bg-page);
   line-height: 1.6;
   font-family: var(--font-family);
-  font-size: 15px;
+  font-size: 14px;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
@@ -122,7 +123,7 @@ body {
 
 .config-dropdown-overlay .config-dropdown-panel {
   min-width: 188px;
-  max-width: min(260px, calc(100vw - 24px));
+  max-width: min(260px, calc(100 * var(--vw) - 24px));
   padding: 4px;
   background: var(--gray-0);
   border: 1px solid var(--gray-100);

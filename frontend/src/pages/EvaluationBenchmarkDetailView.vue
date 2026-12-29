@@ -679,7 +679,7 @@ onUnmounted(() => {
 .benchmark-run-select {
   width: max-content;
   min-width: 150px;
-  max-width: min(360px, 38vw);
+  max-width: min(360px, calc(38 * var(--vw)));
   padding: 0;
   color: var(--gray-900);
   font-size: 14px;
@@ -1001,7 +1001,7 @@ onUnmounted(() => {
 
 @media (max-width: 900px) {
   .benchmark-run-select {
-    max-width: min(300px, 40vw);
+    max-width: min(300px, calc(40 * var(--vw)));
   }
 
   .benchmark-summary-metrics,
@@ -1022,7 +1022,7 @@ onUnmounted(() => {
   .benchmark-run-select {
     width: max-content;
     min-width: 0;
-    max-width: min(260px, 70vw);
+    max-width: min(260px, calc(70 * var(--vw)));
   }
 
   .benchmark-run-identity {

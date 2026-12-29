@@ -1673,7 +1673,7 @@ watch(
   display: flex;
   align-items: flex-start;
   overflow: auto;
-  padding: clamp(16px, 15vh, 160px) 16px 16px;
+  padding: clamp(16px, calc(15 * var(--vh)), 160px) 16px 16px;
 }
 
 .panel-start-actions {

@@ -692,7 +692,7 @@ onUnmounted(() => {
 
 <style lang="less" scoped>
 .login-view {
-  min-height: 100vh;
+  min-height: calc(100vh / var(--ui-scale, 1));
   width: 100%;
   position: relative;
   display: flex;

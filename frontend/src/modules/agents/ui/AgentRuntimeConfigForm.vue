@@ -1031,7 +1031,7 @@ defineExpose({ closeSelectionModal })
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
       gap: 12px;
-      max-height: 60vh;
+      max-height: calc(60 * var(--vh));
       overflow-y: auto;
       border-radius: 8px;
       margin-bottom: 16px;

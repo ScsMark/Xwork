@@ -1,6 +1,6 @@
 <template>
   <div class="workspace-overview">
-    <PageHeader title="空间概览" show-border
+    <PageHeader title="空间概览" description="汇总个人空间文件、容量与最近使用" show-border
       ><template #actions><slot name="actions" /></template
     ></PageHeader>
     <div class="overview-sections">

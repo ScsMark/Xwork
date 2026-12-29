@@ -1327,7 +1327,7 @@ const formattedToolArgs = computed(() => formatToolApprovalArgs(activeToolReques
 
 @media (max-width: 520px) {
   .approval-modal {
-    width: calc(100vw - 12px);
+    width: calc(100 * var(--vw) - 12px);
     min-width: 0;
   }
 

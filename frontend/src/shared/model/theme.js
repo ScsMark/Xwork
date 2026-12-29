@@ -3,6 +3,15 @@ import { defineStore } from 'pinia'
 import { theme } from 'ant-design-vue'
 import { usePreferredDark } from '@vueuse/core'
 
+/** 字号按整体界面缩放实现：所有 px 控件、浮层与页面同比例放大，避免只放大局部文字。 */
+export const FONT_SCALES = [
+  { value: 'small', label: '小', hint: '90%', zoom: 0.9 },
+  { value: 'normal', label: '标准', hint: '100%', zoom: 1 },
+  { value: 'large', label: '大', hint: '110%', zoom: 1.1 },
+  { value: 'xlarge', label: '特大', hint: '120%', zoom: 1.2 }
+]
+const fontScaleValues = FONT_SCALES.map((item) => item.value)
+
 export const useThemeStore = defineStore('theme', () => {
   const modes = ['light', 'dark', 'auto']
   const savedMode = localStorage.getItem('theme')
@@ -12,6 +21,32 @@ export const useThemeStore = defineStore('theme', () => {
   const themeLabel = computed(() => ({
     light: '浅色模式', dark: '深色模式', auto: '自动（跟随浏览器）'
   })[themeMode.value])
+
+  const savedFontScale = localStorage.getItem('font-scale')
+  const fontScale = ref(fontScaleValues.includes(savedFontScale) ? savedFontScale : 'normal')
+  const fontScaleOption = computed(
+    () => FONT_SCALES.find((item) => item.value === fontScale.value) || FONT_SCALES[1]
+  )
+  const fontScaleLabel = computed(() => fontScaleOption.value.label)
+  const fontZoom = computed(() => fontScaleOption.value.zoom)
+
+  /** 将字号倍率同步到根节点变量与页面缩放，布局高度由 --ui-scale 抵消。 */
+  function applyFontScale() {
+    const scale = fontZoom.value
+    if (typeof document === 'undefined') return
+    document.documentElement.style.setProperty('--ui-scale', String(scale))
+    if (document.body) document.body.style.zoom = scale === 1 ? '' : String(scale)
+  }
+
+  /** 保存字号档位，非法值回落到标准字号。 */
+  function setFontScale(value) {
+    const next = fontScaleValues.includes(value) ? value : 'normal'
+    fontScale.value = next
+    localStorage.setItem('font-scale', next)
+  }
+
+  applyFontScale()
+  watch(fontZoom, applyFontScale, { flush: 'sync' })
 
   /** 从当前 CSS 色板装配控件主题，提供算法需要的实际色值。 */
   function createTheme() {
@@ -38,18 +73,21 @@ export const useThemeStore = defineStore('theme', () => {
         colorTextLightSolid: css('--color-text-inverse'),
         colorBgContainer: css('--gray-0'),
         colorBgElevated: css('--color-bg-elevated'),
-        colorBgLayout: css(isDark.value ? '--bg-page' : '--gray-50'),
-        colorBorder: css('--gray-200'),
-        colorBorderSecondary: css('--gray-150'),
-        colorSplit: css('--gray-150'),
+        colorBgLayout: css('--bg-page'),
+        colorBorder: css('--border-surface-hover'),
+        colorBorderSecondary: css('--border-surface'),
+        colorSplit: css('--border-surface'),
         colorFillAlter: css('--gray-25'),
-        controlOutline: css('--main-100'),
+        controlOutline: css('--color-focus-ring'),
         borderRadius: 8,
-        controlHeight: 32,
-        controlHeightSM: 24,
+        borderRadiusLG: 12,
+        borderRadiusSM: 6,
+        controlHeight: 36,
+        controlHeightSM: 28,
         controlHeightLG: 40,
         boxShadow: css('--shadow-popover'),
         boxShadowSecondary: css('--shadow-popover'),
+        boxShadowTertiary: css('--shadow-card'),
         wireframe: false
       },
       components: {
@@ -57,27 +95,46 @@ export const useThemeStore = defineStore('theme', () => {
           controlOutlineWidth: 0,
           colorPrimary: css('--main-color'),
           borderRadius: parseFloat(css('--radius-control')),
-          colorTextLightSolid: css('--color-on-primary'),
-          colorPrimaryHover: css(isDark.value ? '--main-600' : '--main-800'),
-          colorPrimaryActive: css(isDark.value ? '--main-800' : '--main-900'),
+          colorTextLightSolid: '#ffffff',
+          colorPrimaryHover: css(isDark.value ? '--main-500' : '--main-600'),
+          colorPrimaryActive: css(isDark.value ? '--main-400' : '--main-800'),
           colorError: css('--color-error-700'),
           colorErrorHover: css('--color-error-700'),
-          colorErrorActive: css('--color-error-900')
+          colorErrorActive: css('--color-error-900'),
+          primaryShadow: '0 4px 12px rgba(4, 106, 130, 0.18)'
         },
-        Modal: { borderRadiusLG: parseFloat(css('--radius-dialog')), fontSizeHeading5: 18 },
+        Input: {
+          activeBorderColor: css('--main-500'),
+          hoverBorderColor: css('--border-surface-hover'),
+          activeShadow: `0 0 0 3px ${css('--color-focus-ring')}`
+        },
+        Select: {
+          controlItemBgActive: css('--main-50'),
+          controlItemBgHover: css('--gray-50'),
+          activeBorderColor: css('--main-500'),
+          hoverBorderColor: css('--border-surface-hover'),
+          activeOutlineColor: css('--color-focus-ring')
+        },
+        Modal: {
+          borderRadiusLG: parseFloat(css('--radius-dialog')),
+          fontSizeHeading5: 20,
+          contentBg: css('--gray-0'),
+          headerBg: css('--gray-0')
+        },
         Tooltip: {
           colorBgDefault: css('--gray-900'),
           colorTextLightSolid: css('--gray-0')
         },
         Tag: { borderRadiusSM: 4 },
         Table: {
-          colorBgContainer: css('--gray-0')
+          colorBgContainer: css('--gray-0'),
+          headerBg: css('--gray-25'),
+          headerColor: css('--gray-600'),
+          rowHoverBg: css('--main-30'),
+          borderColor: css('--border-surface'),
+          cellPaddingBlock: 12
         },
         Form: { colorTextHeading: css('--gray-800') },
-        Select: {
-          controlItemBgActive: css('--gray-100'),
-          controlItemBgHover: css('--gray-50')
-        },
         Dropdown: {
           colorPrimary: css('--gray-900'),
           controlItemBgActive: css('--gray-100'),
@@ -145,6 +202,12 @@ export const useThemeStore = defineStore('theme', () => {
     isDark,
     currentTheme,
     toggleTheme,
-    setTheme
+    setTheme,
+    fontScale,
+    fontScaleLabel,
+    fontScaleOption,
+    fontZoom,
+    fontScaleOptions: FONT_SCALES,
+    setFontScale
   }
 })

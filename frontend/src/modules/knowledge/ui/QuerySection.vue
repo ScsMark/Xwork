@@ -399,11 +399,11 @@ defineExpose({ generateSampleQuestions, clearQuestions })
   }
   .has-preview .query-main {
     flex: none;
-    max-height: 60vh;
+    max-height: calc(60 * var(--vh));
   }
   .query-document-preview {
     flex: none;
-    height: 60vh;
+    height: calc(60 * var(--vh));
   }
 }
 

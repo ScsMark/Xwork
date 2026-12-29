@@ -4,7 +4,10 @@
       <div class="page-header-loading-bar"></div>
     </div>
     <div class="page-header-left">
-      <h1 v-if="title" class="page-header-title">{{ title }}</h1>
+      <div v-if="title || description" class="page-header-copy">
+        <h1 v-if="title" class="page-header-title">{{ title }}</h1>
+        <p v-if="description" class="page-header-desc">{{ description }}</p>
+      </div>
       <nav
         v-if="tabs.length > 0"
         class="page-header-tabs"
@@ -46,6 +49,7 @@ import { RouterLink } from 'vue-router'
 
 defineProps({
   title: { type: String, default: '' },
+  description: { type: String, default: '' },
   activeKey: { type: String, default: '' },
   tabs: { type: Array, default: () => [] },
   loading: { type: Boolean, default: false },
@@ -68,81 +72,103 @@ function emitChange(item) {
   justify-content: space-between;
   flex-wrap: wrap;
   flex-shrink: 0;
-  gap: 8px 16px;
-  min-height: 48px;
-  padding: 8px var(--page-padding);
-  background-color: var(--gray-0);
+  gap: 10px 16px;
+  min-height: 60px;
+  padding: 12px var(--page-padding);
+  background: color-mix(in srgb, var(--bg-page) 88%, transparent);
+  backdrop-filter: blur(12px);
   position: sticky;
   top: 0;
   z-index: 1000;
 
   &--bordered {
-    border-bottom: 1px solid var(--gray-100);
+    border-bottom: 1px solid var(--border-surface);
+    box-shadow: 0 4px 16px rgba(16, 24, 40, 0.03);
   }
 }
 
 .page-header-left {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 10px 14px;
   min-width: 0;
   max-width: 100%;
   flex-wrap: wrap;
 }
 
+.page-header-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
 .page-header-title {
   margin: 0;
-  font-size: 16px;
-  font-weight: 600;
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
   color: var(--gray-2000);
   white-space: nowrap;
+}
+
+.page-header-desc {
+  margin: 0;
+  color: var(--gray-600);
+  font-size: 13px;
+  line-height: 1.5;
 }
 
 .page-header-tabs {
   display: inline-flex;
   align-items: center;
-  gap: 2px;
-  padding-left: 12px;
-  margin-left: 2px;
-  border-left: 1px solid var(--gray-200);
-  min-height: 18px;
+  gap: 4px;
+  padding: 3px;
+  border: 1px solid var(--border-surface);
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--gray-0) 72%, transparent);
+  min-height: 34px;
   line-height: 18px;
   flex-wrap: wrap;
   min-width: 0;
 }
 
 .page-header-tabs--standalone {
-  padding-left: 0;
+  padding-left: 3px;
   margin-left: 0;
-  border-left: 0;
+  border-left: 1px solid var(--border-surface);
 }
 
 .tab-item {
   display: inline-flex;
   align-items: center;
   height: 28px;
-  padding: 0 10px;
+  padding: 0 11px;
   border: 1px solid transparent;
-  border-radius: 6px;
+  border-radius: 7px;
   background: transparent;
   color: var(--gray-600);
-  font-size: 14px;
+  font-size: 13px;
   font-weight: 500;
   line-height: 1;
   text-decoration: none;
   cursor: pointer;
   transition:
     background-color 0.2s ease,
-    color 0.2s ease;
+    color 0.2s ease,
+    box-shadow 0.2s ease;
 
   &:hover {
-    color: var(--gray-900);
-    background-color: var(--gray-50);
+    color: var(--main-800);
+    background-color: color-mix(in srgb, var(--main-500) 7%, transparent);
   }
 
   &.active {
-    color: var(--gray-2000);
-    background-color: color-mix(in srgb, var(--gray-800) 6%, var(--gray-0));
+    color: var(--main-800);
+    background: color-mix(in srgb, var(--main-500) 12%, var(--gray-0));
+    box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--main-500) 12%, transparent);
+    font-weight: 600;
   }
 }
 
@@ -186,17 +212,19 @@ function emitChange(item) {
     padding-top: 12px;
     padding-bottom: 12px;
   }
+  .page-header-title {
+    font-size: 19px;
+    white-space: normal;
+  }
   .page-header-left {
     flex-wrap: wrap;
     width: 100%;
-    gap: 12px;
+    gap: 10px;
   }
   .page-header-tabs {
     width: 100%;
     min-width: 0;
     margin: 0;
-    padding: 0;
-    border-left: 0;
     height: auto;
     overflow-x: auto;
   }

@@ -122,7 +122,7 @@
       :width="560"
       :destroy-on-close="true"
       :wrap-props="{ 'aria-modal': 'true' }"
-      :body-style="{ maxHeight: '60vh', overflowY: 'auto' }"
+      :body-style="{ maxHeight: 'calc(60 * var(--vh))', overflowY: 'auto' }"
       :after-close="() => detailTrigger?.focus()"
     >
       <template v-if="selected">

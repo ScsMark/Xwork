@@ -197,14 +197,16 @@ const renameChat = () => {
   display: flex;
   align-items: center;
   width: 100%;
-  height: 32px;
+  height: 34px;
+  margin-bottom: 2px;
   overflow: hidden;
   border: 1px solid transparent;
-  border-radius: 8px;
+  border-radius: 9px;
   background: transparent;
   transition:
     background-color 0.2s ease,
-    color 0.2s ease;
+    color 0.2s ease,
+    box-shadow 0.2s ease;
 
   &.nested {
     .session-select {
@@ -213,7 +215,7 @@ const renameChat = () => {
   }
 
   &:hover {
-    background: var(--gray-50);
+    background: var(--bg-sider-hover);
 
     .actions-mask,
     .session-actions {
@@ -221,7 +223,7 @@ const renameChat = () => {
     }
 
     .actions-mask {
-      background: linear-gradient(to right, transparent, var(--gray-50) 28px);
+      background: linear-gradient(to right, transparent, var(--bg-sider-hover) 28px);
     }
 
     .more-btn {
@@ -235,13 +237,17 @@ const renameChat = () => {
   }
 
   &.active {
-    background-color: color-mix(in srgb, var(--gray-100) 6%, var(--gray-100));
-    color: var(--gray-1000);
+    background: linear-gradient(
+      90deg,
+      color-mix(in srgb, var(--main-500) 14%, var(--bg-sider)) 0%,
+      color-mix(in srgb, var(--main-500) 5%, var(--bg-sider)) 100%
+    );
+    box-shadow: inset 2px 0 0 var(--main-600);
+    color: var(--main-800);
 
     .session-title {
       font-weight: 600;
     }
-
   }
 
   &.has-status {
@@ -281,13 +287,14 @@ const renameChat = () => {
   width: 100%;
   min-width: 0;
   height: 100%;
-  padding: 0 8px;
+  padding: 0 10px;
   border: 0;
   background: transparent;
   color: inherit;
   cursor: pointer;
   font: inherit;
   font-size: 13px;
+  line-height: 1.5;
   text-align: left;
 
   &:focus-visible {
@@ -403,7 +410,7 @@ const renameChat = () => {
 }
 
 .pinned-indicator {
-  color: var(--gray-400);
+  color: var(--color-accent-gold);
 }
 
 @keyframes thread-status-spin {

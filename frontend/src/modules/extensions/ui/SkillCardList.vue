@@ -1536,7 +1536,7 @@ defineExpose({
 
 .skill-preview-body {
   min-height: 260px;
-  max-height: min(56vh, 520px);
+  max-height: min(calc(56 * var(--vh)), 520px);
   padding: 14px 16px;
   overflow-y: auto;
   border: 1px solid var(--gray-150);
@@ -1676,7 +1676,7 @@ defineExpose({
   }
 
   .skills-list-viewport {
-    max-height: min(42vh, 420px);
+    max-height: min(calc(42 * var(--vh)), 420px);
     overflow-y: auto;
     overscroll-behavior: contain;
     background: var(--gray-0);
@@ -1788,7 +1788,7 @@ defineExpose({
 @media (max-width: 600px) {
   .remote-install-panel {
     .skills-list-viewport {
-      max-height: 40vh;
+      max-height: calc(40 * var(--vh));
       overflow-y: auto;
     }
 

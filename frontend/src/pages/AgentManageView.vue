@@ -33,6 +33,6 @@ onBeforeRouteUpdate((to) => {
   height: 100%;
   min-height: 0;
   overflow: hidden;
-  background: var(--gray-0);
+  background: var(--bg-page);
 }
 </style>

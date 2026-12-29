@@ -234,7 +234,7 @@ function selectAttention({ key }) {
 }
 .file-summary-panel {
   width: 248px;
-  max-width: calc(100vw - 32px);
+  max-width: calc(100 * var(--vw) - 32px);
   padding: 8px 4px 4px;
   border: 1px solid var(--gray-150);
   border-radius: 8px;

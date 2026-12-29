@@ -598,7 +598,7 @@ defineExpose({ refreshGraph, clearFocus })
 
   .type-stats-card {
     width: 220px;
-    max-width: calc(100vw - 40px);
+    max-width: calc(100 * var(--vw) - 40px);
     overflow: hidden;
     transform-origin: bottom right;
   }

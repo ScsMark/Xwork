@@ -7,7 +7,7 @@
     :closable="false"
     :destroy-on-close="true"
     wrap-class-name="kb-file-chunks-modal"
-    :body-style="{ maxHeight: '80vh', overflowY: 'auto', padding: 0 }"
+    :body-style="{ maxHeight: 'calc(80 * var(--vh))', overflowY: 'auto', padding: 0 }"
     :aria-labelledby="titleId"
   >
     <header class="modal-header">
@@ -509,7 +509,7 @@ const getLineRange = (chunk) => {
 <style lang="less">
 .kb-file-chunks-modal {
   .ant-modal {
-    max-width: calc(100vw - 24px);
+    max-width: calc(100 * var(--vw) - 24px);
     padding-bottom: 0;
   }
 

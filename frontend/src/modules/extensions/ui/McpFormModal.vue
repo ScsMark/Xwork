@@ -7,8 +7,8 @@
     :maskClosable="false"
     :keyboard="!formLoading"
     :closable="!formLoading"
-    :body-style="{ maxHeight: 'min(68dvh, 600px)', overflowY: 'auto', overflowX: 'hidden' }"
-    width="min(680px, calc(100vw - 32px))"
+    :body-style="{ maxHeight: 'min(calc(68 * var(--dvh)), 600px)', overflowY: 'auto', overflowX: 'hidden' }"
+    width="min(680px, calc(100 * var(--vw) - 32px))"
     centered
     class="mcp-form-modal"
   >

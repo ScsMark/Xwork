@@ -3,7 +3,7 @@
     v-model:open="visible"
     :title="null"
     width="90%"
-    :style="{ maxWidth: '980px', minWidth: '320px', top: '5vh' }"
+    :style="{ maxWidth: '980px', minWidth: '320px', top: 'calc(5 * var(--vh))' }"
     :footer="null"
     :closable="false"
     @cancel="handleClose"
@@ -85,6 +85,16 @@
             <Globe class="icon" :size="18" />
             <span>网络搜索</span>
           </button>
+          <button
+            type="button"
+            class="sider-item"
+            :class="{ activesec: activeTab === 'appearance' }"
+            :aria-pressed="activeTab === 'appearance'"
+            @click="activeTab = 'appearance'"
+          >
+            <Palette class="icon" :size="18" />
+            <span>外观设置</span>
+          </button>
         </div>
       </div>
 
@@ -148,6 +158,15 @@
           :aria-pressed="activeTab === 'webSearch'"
           @click="activeTab = 'webSearch'"
         >网络搜索</button>
+        <button
+          type="button"
+          class="nav-item"
+          :class="{ active: activeTab === 'appearance' }"
+          :aria-pressed="activeTab === 'appearance'"
+          @click="activeTab = 'appearance'"
+        >
+          外观设置
+        </button>
       </div>
 
       <!-- 内容区域 -->
@@ -177,6 +196,9 @@
           <div v-show="activeTab === 'webSearch'" v-if="userStore.isSuperAdmin && loadedTabs.has('webSearch')">
             <WebSearchSettingsSection />
           </div>
+          <div v-show="activeTab === 'appearance'" v-if="loadedTabs.has('appearance')">
+            <AppearanceSettingsSection />
+          </div>
         </div>
       </div>
     </div>
@@ -184,12 +206,13 @@
 </template>
 
 <script setup>
-import { computed, onMounted, ref, watch } from 'vue'
+import { computed, ref, watch } from 'vue'
 import { useUserStore } from '@/modules/identity'
 import {
   CircleUser,
   Globe,
   KeyRound,
+  Palette,
   Settings,
   ShieldCheck,
   ScanText,
@@ -207,6 +230,9 @@ const BasicSettingsSection = createAsyncPanel(() => import('@/modules/settings/u
 const SecuritySettingsSection = createAsyncPanel(() => import('@/modules/settings/ui/SecuritySettingsSection.vue'))
 const OCRSettingsSection = createAsyncPanel(() => import('@/modules/settings/ui/OCRSettingsSection.vue'))
 const WebSearchSettingsSection = createAsyncPanel(() => import('@/modules/settings/ui/WebSearchSettingsSection.vue'))
+const AppearanceSettingsSection = createAsyncPanel(
+  () => import('@/modules/settings/ui/AppearanceSettingsSection.vue')
+)
 
 const props = defineProps({
   visible: {
@@ -234,6 +260,7 @@ const availableTabs = computed(() => {
   const tabs = []
   if (userStore.isLoggedIn) tabs.push('account', 'apiKeys')
   if (userStore.isSuperAdmin) tabs.push('base', 'security', 'ocr', 'webSearch')
+  tabs.push('appearance')
   return tabs
 })
 
@@ -242,7 +269,9 @@ const setActiveTab = (preferredTab) => {
     activeTab.value = preferredTab
     return
   }
-  activeTab.value = userStore.isSuperAdmin ? 'base' : availableTabs.value[0]
+  if (userStore.isSuperAdmin) activeTab.value = 'base'
+  else if (availableTabs.value.includes('account')) activeTab.value = 'account'
+  else activeTab.value = 'appearance'
 }
 
 const handleClose = () => {
@@ -300,7 +329,7 @@ watch(
 
 .settings-container {
   display: flex;
-  height: min(84vh, 840px);
+  height: min(calc(84 * var(--vh)), 840px);
   width: 100%;
   position: relative;
 
@@ -354,12 +383,16 @@ watch(
 
   .sider-item {
     width: 100%;
-    padding: 6px 12px; /* Matches SettingView .sider > * */
+    padding: 8px 12px;
     cursor: pointer;
-    transition: all 0.1s; /* Matches SettingView */
+    transition:
+      background-color 0.18s ease,
+      color 0.18s ease,
+      box-shadow 0.18s ease;
     text-align: left;
-    font-size: 15px; /* Matches SettingView */
-    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 500;
+    border-radius: 9px;
     color: var(--gray-700);
     display: flex;
     align-items: center;
@@ -367,15 +400,28 @@ watch(
 
     .icon {
       font-size: 14px; /* Slightly adjusted to align better, SettingView uses h() icon defaults */
+      color: var(--gray-500);
+      transition: color 0.18s ease;
     }
 
     &:hover {
-      background: var(--gray-50);
+      background: var(--gray-100);
+      color: var(--gray-900);
     }
 
     &.activesec {
-      background: var(--gray-150);
-      color: var(--main-700);
+      background: linear-gradient(
+        90deg,
+        color-mix(in srgb, var(--main-500) 13%, var(--gray-0)) 0%,
+        color-mix(in srgb, var(--main-500) 4%, var(--gray-0)) 100%
+      );
+      box-shadow: inset 2px 0 0 var(--main-600);
+      color: var(--main-800);
+      font-weight: 600;
+
+      .icon {
+        color: var(--main-color);
+      }
     }
   }
 
@@ -388,8 +434,8 @@ watch(
 }
 
 :root.dark .settings-modal .ant-modal-content {
-  border-color: var(--gray-200);
-  box-shadow: none;
+  border-color: var(--border-surface);
+  box-shadow: 0 28px 72px rgba(0, 0, 0, 0.5), var(--shadow-popover);
 }
 
 :root.dark .settings-modal .settings-content-wrapper {

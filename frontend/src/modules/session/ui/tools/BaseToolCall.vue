@@ -294,8 +294,10 @@ const hasResult = computed(() => {
 .tool-call-display {
   min-width: 0;
   max-width: 100%;
-  border: 1px solid var(--gray-100);
-  border-radius: 8px;
+  border: 1px solid var(--border-surface);
+  border-radius: 10px;
+  background: var(--gray-0);
+  box-shadow: 0 1px 2px rgba(16, 24, 40, 0.03);
   overflow: hidden;
   transition: all 0.2s ease;
   margin-bottom: 8px;
@@ -511,8 +513,8 @@ const hasResult = computed(() => {
   .tool-content.has-command {
     margin: 4px 0 8px 23px;
     padding: 0;
-    border: 1px solid var(--gray-150);
-    border-radius: 8px;
+    border: 1px solid var(--border-surface);
+    border-radius: 10px;
     background: var(--gray-25);
 
     .shell-panel {

@@ -1,6 +1,6 @@
 <template>
   <div ref="page" class="workspace-devices" tabindex="-1" role="region" aria-label="设备与运行环境">
-    <PageHeader title="设备与运行环境" show-border />
+    <PageHeader title="设备与运行环境" description="查看可用设备与运行环境" show-border />
     <div class="workspace-devices-scroll">
       <div class="workspace-devices-body">
         <div class="workspace-device-column">

@@ -54,6 +54,7 @@
           <form class="entry-shell entry-composer" @submit.prevent="goToChat">
             <textarea
               id="home-prompt"
+              ref="promptRef"
               v-model="prompt"
               aria-label="问题或任务"
               rows="2"
@@ -74,6 +75,19 @@
               </div>
             </div>
           </form>
+          <div class="quick-prompts" aria-label="快捷任务">
+            <span class="quick-label">快速开始</span>
+            <button
+              v-for="item in quickPrompts"
+              :key="item.label"
+              type="button"
+              class="quick-prompt"
+              @click="applyQuickPrompt(item)"
+            >
+              <component :is="item.icon" :size="14" aria-hidden="true" />
+              <span>{{ item.label }}</span>
+            </button>
+          </div>
         </div>
       </main>
       <footer class="site-footer page-width">
@@ -84,9 +98,19 @@
 </template>
 
 <script setup>
-import { computed, onMounted, ref } from 'vue'
+import { computed, nextTick, onMounted, ref } from 'vue'
 import { useRouter } from 'vue-router'
-import { ArrowUp, ChevronDown, Monitor, Moon, Sun } from '@lucide/vue'
+import {
+  ArrowUp,
+  ChevronDown,
+  FileText,
+  ListChecks,
+  Monitor,
+  Moon,
+  Search,
+  Sun,
+  WandSparkles
+} from '@lucide/vue'
 import { useInfoStore } from '@/modules/settings/model/info'
 import { healthApi } from '@/apis/system_api'
 import KnowledgeFlow from '@/modules/home/ui/KnowledgeFlow.vue'
@@ -100,8 +124,42 @@ const infoStore = useInfoStore()
 const isLoading = ref(true)
 const error = ref(null)
 const prompt = ref('')
+const promptRef = ref(null)
 const openingChat = ref(false)
 const inputFocused = ref(false)
+const quickPrompts = [
+  {
+    label: '梳理本周进展',
+    prompt: '帮我梳理本周的工作进展，提炼关键成果和待跟进事项。',
+    icon: ListChecks
+  },
+  {
+    label: '总结长文档',
+    prompt: '帮我总结这份文档的核心结论和关键数据，输出结构化要点。',
+    icon: FileText
+  },
+  {
+    label: '查知识库资料',
+    prompt: '帮我从知识库中查找相关制度与资料，并标注依据。',
+    icon: Search
+  },
+  {
+    label: '拆解项目计划',
+    prompt: '帮我把这个目标拆解成可执行的项目计划和里程碑。',
+    icon: WandSparkles
+  }
+]
+/** 将示例任务填入输入框，并保持焦点便于直接修改。 */
+function applyQuickPrompt(item) {
+  prompt.value = item.prompt
+  inputFocused.value = true
+  nextTick(() => {
+    const input = promptRef.value
+    if (!input) return
+    input.focus()
+    input.setSelectionRange(input.value.length, input.value.length)
+  })
+}
 const titleLines = computed(() => {
   const title = infoStore.branding.title || ''
   const split = title.indexOf('，')
@@ -153,12 +211,18 @@ onMounted(loadData)
 .home-container {
   position: relative;
   isolation: isolate;
-  min-height: 100dvh;
+  min-height: calc(100dvh / var(--ui-scale, 1));
   display: flex;
   flex-direction: column;
   overflow: clip;
   color: var(--gray-900);
-  background: var(--gray-10);
+  background:
+    radial-gradient(
+      ellipse 78% 48% at 50% 34%,
+      color-mix(in srgb, var(--main-500) 7%, transparent),
+      transparent 68%
+    ),
+    var(--bg-page);
 }
 .page-width {
   width: min(1440px, 100%);
@@ -175,12 +239,12 @@ button {
 }
 a:focus-visible,
 button:focus-visible {
-  outline: 2px solid var(--gray-700);
-  outline-offset: 5px;
+  outline: 2px solid var(--main-500);
+  outline-offset: 4px;
 }
 .loading-container,
 .error-container {
-  min-height: 100dvh;
+  min-height: calc(100dvh / var(--ui-scale, 1));
   display: grid;
   place-content: center;
   padding: 32px;
@@ -203,15 +267,18 @@ button:focus-visible {
   align-items: center;
   gap: 12px;
   font-size: 20px;
-  font-weight: 600;
+  font-weight: 700;
   line-height: 1;
-  color: var(--gray-700);
+  letter-spacing: 0.01em;
+  color: var(--gray-900);
   min-width: 0;
   overflow-wrap: anywhere;
 }
 .brand img {
   object-fit: contain;
   flex-shrink: 0;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(4, 106, 130, 0.12);
 }
 .brand > span {
   font-weight: inherit;
@@ -223,23 +290,29 @@ button:focus-visible {
   flex-shrink: 0;
 }
 .header-chat {
-  height: 32px;
-  padding: 0 14px;
+  height: 36px;
+  padding: 0 16px;
   border: 1px solid transparent;
-  border-radius: 7px;
+  border-radius: 10px;
   font-size: 13px;
+  font-weight: 600;
 }
 .theme-toggle {
-  width: 32px;
-  height: 32px;
-  border: 0;
+  width: 36px;
+  height: 36px;
+  border: 1px solid var(--border-surface);
   border-radius: 50%;
   color: var(--gray-600);
-  background: transparent;
+  background: color-mix(in srgb, var(--gray-0) 72%, transparent);
+  transition:
+    background-color 0.18s ease,
+    border-color 0.18s ease,
+    color 0.18s ease;
 }
 .theme-toggle:hover {
-  background: var(--gray-100);
-  color: var(--gray-900);
+  background: var(--gray-0);
+  border-color: var(--border-surface-hover);
+  color: var(--main-700);
 }
 .home-main {
   position: relative;
@@ -259,7 +332,7 @@ button:focus-visible {
   text-align: center;
   font-size: 30px;
   line-height: 1.5;
-  font-weight: 400;
+  font-weight: 500;
   color: var(--gray-600);
   overflow-wrap: anywhere;
 }
@@ -271,13 +344,21 @@ button:focus-visible {
   font-weight: inherit;
 }
 .hero-title .title-accent {
-  margin-top: 5px;
+  margin-top: 4px;
   font-size: 48px;
-  font-weight: 600;
+  font-weight: 700;
+  letter-spacing: -0.01em;
   color: var(--gray-1000);
 }
 .title-accent > span {
   position: relative;
+  display: inline-block;
+  font-weight: inherit;
+  color: transparent;
+  background: var(--gradient-title);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
 }
 .title-accent > span::after {
   content: '';
@@ -285,29 +366,39 @@ button:focus-visible {
   bottom: -9px;
   left: 15%;
   right: 15%;
-  height: 5px;
-  border-top: 1px solid var(--gray-400);
-  border-radius: 50%;
+  height: 1px;
+  border: 0;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    color-mix(in srgb, var(--main-500) 55%, transparent),
+    transparent
+  );
   transform: rotate(-2deg);
 }
 .entry-shell {
   overflow: hidden;
-  padding: 20px 20px 14px;
-  border: 1px solid var(--gray-200);
-  border-radius: 24px;
-  background: var(--gray-0);
+  padding: 22px 22px 16px;
+  border: 1px solid color-mix(in srgb, var(--main-500) 18%, var(--border-surface));
+  border-radius: 28px;
+  background: linear-gradient(
+    180deg,
+    var(--gray-0) 0%,
+    color-mix(in srgb, var(--main-500) 3%, var(--gray-0)) 100%
+  );
   box-shadow:
-    0 2px 5px var(--shadow-0),
-    0 14px 40px -16px var(--shadow-2);
+    0 0 0 1px var(--gray-0),
+    var(--shadow-composer);
   transition:
     border-color 180ms ease,
     box-shadow 180ms ease;
 }
 .entry-shell:focus-within {
-  border-color: var(--gray-300);
+  border-color: color-mix(in srgb, var(--main-500) 48%, var(--border-surface));
   box-shadow:
-    0 2px 5px var(--shadow-0),
-    0 14px 40px -16px var(--shadow-3);
+    0 0 0 1px var(--gray-0),
+    0 0 0 4px var(--color-focus-ring),
+    var(--shadow-composer);
 }
 #home-prompt {
   display: block;
@@ -342,33 +433,98 @@ button:focus-visible {
 .entry-model {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
-  font-size: 14px;
+  gap: 6px;
+  height: 32px;
+  padding: 0 10px;
+  border: 1px solid var(--border-surface);
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--gray-0) 78%, var(--gray-50));
+  font-size: 13px;
   color: var(--gray-600);
 }
 .primary-button {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 36px;
-  height: 36px;
+  width: 40px;
+  height: 40px;
   padding: 0;
   border: 1px solid transparent;
   border-radius: 50%;
-  transition: border-color 180ms ease;
+  transition:
+    transform 180ms ease,
+    box-shadow 180ms ease,
+    filter 180ms ease;
 }
 button.header-chat,
+button.primary-button {
+  background: var(--gradient-primary);
+  border-color: transparent;
+  color: #ffffff;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.22),
+    0 6px 16px rgba(4, 106, 130, 0.22);
+}
 button.header-chat:hover,
+button.primary-button:hover {
+  background: var(--gradient-primary-hover);
+  border-color: transparent;
+  color: #ffffff;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.28),
+    0 8px 20px rgba(4, 106, 130, 0.3);
+  transform: translateY(-1px);
+}
 button.header-chat:active,
-button.header-chat:focus-visible,
-button.primary-button,
-button.primary-button:hover,
-button.primary-button:active,
-button.primary-button:focus-visible {
-  background: var(--gray-10000);
-  border-color: var(--gray-10000);
-  color: var(--gray-0);
-  box-shadow: none;
+button.primary-button:active {
+  background: var(--gradient-primary-hover);
+  color: #ffffff;
+  transform: translateY(0);
+}
+.quick-prompts {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 16px;
+}
+.quick-label {
+  margin-right: 2px;
+  color: var(--gray-500);
+  font-size: 12px;
+}
+.quick-prompt {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 32px;
+  padding: 0 12px;
+  border: 1px solid var(--border-surface);
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--gray-0) 86%, transparent);
+  color: var(--gray-700);
+  font-size: 12px;
+  line-height: 1;
+  box-shadow: 0 1px 2px rgba(16, 24, 40, 0.03);
+  transition:
+    background-color 180ms ease,
+    border-color 180ms ease,
+    color 180ms ease,
+    box-shadow 180ms ease,
+    transform 180ms ease;
+
+  svg {
+    color: var(--main-600);
+  }
+
+  &:hover {
+    border-color: color-mix(in srgb, var(--main-500) 32%, var(--border-surface));
+    background: var(--gray-0);
+    color: var(--main-700);
+    box-shadow: 0 4px 12px rgba(4, 106, 130, 0.1);
+    transform: translateY(-1px);
+  }
 }
 .site-footer {
   position: relative;
@@ -377,7 +533,7 @@ button.primary-button:focus-visible {
   justify-content: center;
   min-height: 72px;
   color: var(--gray-500);
-  font-size: 11px;
+  font-size: 12px;
 }
 .site-footer p {
   margin: 0;
@@ -404,11 +560,30 @@ button.primary-button:focus-visible {
   .hero-title .title-accent {
     font-size: 40px;
   }
+  .entry-shell {
+    padding: 18px 16px 14px;
+    border-radius: 24px;
+  }
+  .quick-label {
+    display: none;
+  }
+  .quick-prompt {
+    height: 30px;
+    padding: 0 10px;
+  }
   .home-main {
-    padding-block: 50px 80px;
+    padding-block: 44px 72px;
   }
   .site-footer {
     min-height: 70px;
+  }
+}
+@media (max-width: 560px) {
+  .entry-toolbar {
+    gap: 12px;
+  }
+  .entry-model {
+    display: none;
   }
 }
 @media (max-height: 760px) {

@@ -650,7 +650,7 @@ watch([() => props.filePath, () => props.file?.previewType, () => props.file?.co
   min-width: 0;
   border-radius: 8px;
   overflow: hidden;
-  max-height: 90vh;
+  max-height: calc(90 * var(--vh));
   display: flex;
   flex-direction: column;
   min-height: 0;
@@ -997,7 +997,7 @@ watch([() => props.filePath, () => props.file?.previewType, () => props.file?.co
   display: block;
   white-space: pre;
   color: inherit;
-  min-height: calc(80vh - 40px);
+  min-height: calc(80 * var(--vh) - 40px);
   background: var(--gray-0);
 }
 
@@ -1011,7 +1011,7 @@ watch([() => props.filePath, () => props.file?.previewType, () => props.file?.co
   display: block;
   max-width: 100%;
   height: 100%;
-  max-height: calc(80vh - 32px);
+  max-height: calc(80 * var(--vh) - 32px);
   object-fit: contain;
   border-radius: 6px;
 }

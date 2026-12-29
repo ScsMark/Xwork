@@ -45,11 +45,11 @@ const emit = defineEmits(['close'])
     height: 100%;
     padding: 0;
     margin: 0;
-    max-width: 100vw;
+    max-width: calc(100 * var(--vw));
   }
 
   .ant-modal-content {
-    height: 100dvh;
+    height: calc(100dvh / var(--ui-scale, 1));
     padding: 0;
     background: transparent;
     box-shadow: none;
@@ -64,8 +64,8 @@ const emit = defineEmits(['close'])
   }
 
   .chat-image-viewer-image {
-    max-width: 90vw;
-    max-height: 90vh;
+    max-width: calc(90 * var(--vw));
+    max-height: calc(90 * var(--vh));
     object-fit: contain;
     border-radius: 4px;
   }

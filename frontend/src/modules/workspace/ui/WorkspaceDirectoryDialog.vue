@@ -477,7 +477,7 @@ onUnmounted(() => {
 }
 
 .directory-content {
-  height: clamp(300px, 48vh, 480px);
+  height: clamp(300px, calc(48 * var(--vh)), 480px);
 }
 
 .directory-columns {

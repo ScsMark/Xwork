@@ -1680,7 +1680,7 @@ import FallbackAvatar from '@/shared/ui/FallbackAvatar.vue'
 
 <style scoped lang="less">
 .file-failure-content {
-  width: min(360px, calc(100vw - 48px));
+  width: min(360px, calc(100 * var(--vw) - 48px));
 }
 .file-failure-heading {
   display: block;

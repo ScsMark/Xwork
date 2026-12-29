@@ -182,7 +182,7 @@ useOutsidePointerdown(openState, [triggerRef, panelRef])
   display: flex;
   flex-direction: column;
   min-width: 0;
-  max-width: calc(100vw - 24px);
+  max-width: calc(100 * var(--vw) - 24px);
   overflow: hidden;
 
   // 顶部表单与低视口统一滚动，避免搜索和页脚挤掉选项。

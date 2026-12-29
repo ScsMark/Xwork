@@ -60,20 +60,29 @@ const summary = computed(() => formatProcessDuration(props.durationMs))
   align-self: flex-start;
   align-items: center;
   gap: 6px;
-  min-height: 30px;
-  padding: 4px 0;
-  border: 0;
-  background: transparent;
+  min-height: 32px;
+  padding: 4px 10px;
+  border: 1px solid var(--border-surface);
+  border-radius: 10px;
+  background: var(--gray-25);
   color: var(--gray-600);
   cursor: pointer;
   font: inherit;
   font-size: 12px;
   text-align: left;
-  transition: color 0.18s ease;
+  box-shadow: 0 1px 2px rgba(16, 24, 40, 0.03);
+  transition:
+    color 0.18s ease,
+    background-color 0.18s ease,
+    border-color 0.18s ease,
+    box-shadow 0.18s ease;
 
   &:hover,
   &:focus-visible {
-    color: var(--gray-700);
+    border-color: var(--border-surface-hover);
+    background: var(--gray-0);
+    color: var(--main-700);
+    box-shadow: 0 2px 8px rgba(16, 24, 40, 0.06);
   }
 
   &:focus-visible {
@@ -128,5 +137,26 @@ const summary = computed(() => formatProcessDuration(props.durationMs))
 .process-content {
   display: flex;
   flex-direction: column;
+  margin-top: 6px;
+  padding: 10px 12px;
+  border: 1px solid transparent;
+  border-radius: 12px;
+  transition:
+    background-color 0.2s ease,
+    border-color 0.2s ease;
+
+  :deep(.message-box.ai) {
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+  }
+}
+
+.process-collapse-panel.is-expanded .process-content {
+  border-color: var(--border-surface);
+  background: var(--gray-25);
 }
 </style>

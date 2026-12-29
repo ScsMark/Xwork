@@ -3,11 +3,27 @@
 :root {
   --font-family: -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'Roboto', 'HarmonyOS Sans SC',
     'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
-  --radius-control: 6px;
-  --radius-dialog: 12px;
+  /* 字号设置缩放倍率；视口单位（vh/dvh/vw）统一按倍率换算为 1% 变量，避免放大后弹窗和布局溢出。 */
+  --ui-scale: 1;
+  --vh: calc(1vh / var(--ui-scale, 1));
+  --dvh: calc(1dvh / var(--ui-scale, 1));
+  --vw: calc(1vw / var(--ui-scale, 1));
+  --radius-control: 8px;
+  --radius-card: 12px;
+  --radius-dialog: 16px;
   --color-on-primary: #ffffff;
   --color-text-inverse: #ffffff;
-  --shadow-popover: 0 6px 20px rgba(0, 0, 0, 0.1), 0 1px 4px rgba(0, 0, 0, 0.06);
+  --shadow-popover: 0 12px 32px rgba(16, 24, 40, 0.12), 0 2px 6px rgba(16, 24, 40, 0.06);
+  --shadow-card: 0 1px 2px rgba(16, 24, 40, 0.04), 0 8px 24px rgba(16, 24, 40, 0.06);
+  --shadow-card-hover: 0 2px 4px rgba(16, 24, 40, 0.05), 0 14px 34px rgba(16, 24, 40, 0.09);
+  --shadow-sidebar: 6px 0 24px rgba(16, 24, 40, 0.05);
+  --shadow-composer: 0 1px 2px rgba(16, 24, 40, 0.04), 0 18px 44px rgba(16, 24, 40, 0.1);
+  --gradient-primary: linear-gradient(135deg, #046a82 0%, #0188a6 100%);
+  --gradient-primary-hover: linear-gradient(135deg, #035e74 0%, #017b96 100%);
+  --gradient-title: linear-gradient(120deg, #035065 0%, #046a82 46%, #0188a6 100%);
+  --color-focus-ring: rgba(4, 106, 130, 0.16);
+  --color-accent-gold: var(--second-500);
+  --color-accent-gold-bg: rgba(201, 152, 60, 0.12);
 
   --main-1000: #01151f;
   --main-900: #023944;
@@ -64,10 +80,10 @@
   --gray-500: #979999; /* 更柔和的中灰色 */
   --gray-400: #bdbfbf;
   --gray-300: #d7d9d9; /* 修正了原300/200重复 */
-  --gray-200: #e4e6e6; /* 稍微加深一点，便于分层 */
-  --gray-150: #eef0f0;
-  --gray-100: #eff2f2;
-  --gray-50: #f5f7f7;
+  --gray-200: #d6dfe5; /* 边框悬停与强分隔 */
+  --gray-150: #e5eaee;
+  --gray-100: #edf1f4;
+  --gray-50: #f5f7f8;
   --gray-40: #f6f8f8;
   --gray-30: #f7f9f9;
   --gray-25: #f8fafa;
@@ -75,8 +91,8 @@
   --gray-10: #fbfcfc;
   --gray-0: #ffffff;
 
-  --border-surface: var(--gray-150);
-  --border-surface-hover: var(--gray-300);
+  --border-surface: #e5eaee;
+  --border-surface-hover: #cfd9df;
 
   /* Semantic Color Scale - 语义色阶系统：背景 → 标准色 → 前景，深色模式保持用途。 */
   --color-primary-25: var(--main-30); /* 柔和背景 */
@@ -153,10 +169,10 @@
   --chart-palette-9: #d897c0;
   --chart-palette-10: #a0a0a0;
 
-  --bg-sider: var(--main-5);
-  --bg-sider-hover: var(--main-20);
-  /* 页面底色与表面色分离；浅色保持现状，深色由 base.dark.css 覆盖为更暗的底色。 */
-  --bg-page: var(--gray-0);
+  --bg-sider: #fbfdfd;
+  --bg-sider-hover: #eef5f7;
+  /* 页面底色与纯白卡片分层，保留青蓝主色与暖金辅助色。 */
+  --bg-page: #f3f6f8;
 
   /* 原生控件、表单与滚动条的 UA 渲染跟随主题；深色由 base.dark.css 覆盖为 dark。 */
   color-scheme: light;

@@ -342,13 +342,13 @@ const containerProps = computed(() =>
     ? { class: 'file-detail-embedded' }
     : {
         open: visible.value,
-        width: 'min(1000px, calc(100vw - 48px))',
+        width: 'min(1000px, calc(100 * var(--vw) - 48px))',
         footer: null,
         closable: false,
         maskClosable: true,
         keyboard: true,
         wrapClassName: 'file-detail',
-        bodyStyle: { height: '80vh', padding: '0', display: 'flex', flexDirection: 'column' }
+        bodyStyle: { height: 'calc(80 * var(--vh))', padding: '0', display: 'flex', flexDirection: 'column' }
       }
 )
 
@@ -1105,7 +1105,7 @@ onBeforeUnmount(() => {
 .markdown-editor-panel :deep(.agent-file-preview) { flex: 1; min-height: 0; }
 .markdown-editor-panel :deep(.file-content) { min-height: 0; }
 .markdown-draft-preview { flex: 1; min-height: 0; overflow: auto; border: 1px solid var(--gray-150); border-radius: 8px; }
-.latest-markdown-preview { height: 48vh; overflow: auto; border: 1px solid var(--gray-150); border-radius: 8px; }
+.latest-markdown-preview { height: calc(48 * var(--vh)); overflow: auto; border: 1px solid var(--gray-150); border-radius: 8px; }
 .markdown-editor-panel :deep(.ant-alert) { flex-shrink: 0; }
 @media (max-width: 800px) {
   .markdown-editor-panel { padding: 12px; }

@@ -10,14 +10,14 @@
 <style scoped lang="less">
 .sidebar-page-layout {
   --sidebar-page-heading-height: 44px;
-  --sidebar-page-nav-width: clamp(188px, 15vw, 240px);
+  --sidebar-page-nav-width: clamp(188px, calc(15 * var(--vw)), 240px);
   display: grid;
   grid-template-columns: var(--sidebar-page-nav-width) minmax(0, 1fr);
   flex: 1;
   height: 100%;
   min-height: 0;
   overflow: hidden;
-  background: var(--gray-0);
+  background: var(--bg-page);
 }
 
 .sidebar-page-content {

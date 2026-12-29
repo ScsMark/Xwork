@@ -1401,13 +1401,39 @@ defineExpose({
   display: grid;
   width: 100%;
   margin: 0 auto;
-  border: 1px solid var(--gray-150);
-  border-radius: 1.4rem;
-  box-shadow: 0 2px 8px var(--shadow-1);
-  transition: all 0.3s ease;
-  background: var(--gray-0);
+  border: 1px solid color-mix(in srgb, var(--main-500) 16%, var(--border-surface));
+  border-radius: 22px;
+  box-shadow:
+    0 0 0 1px var(--gray-0),
+    0 2px 6px rgba(16, 24, 40, 0.04),
+    0 14px 34px rgba(16, 24, 40, 0.08);
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease,
+    background-color 0.2s ease;
+  background: linear-gradient(
+    180deg,
+    var(--gray-0) 0%,
+    color-mix(in srgb, var(--main-500) 3%, var(--gray-0)) 100%
+  );
   gap: 0px;
   position: relative;
+
+  &:hover:not(.dragging-files) {
+    border-color: color-mix(in srgb, var(--main-500) 30%, var(--border-surface));
+    box-shadow:
+      0 0 0 1px var(--gray-0),
+      0 2px 8px rgba(16, 24, 40, 0.05),
+      0 16px 38px rgba(16, 24, 40, 0.1);
+  }
+
+  &:focus-within:not(.dragging-files) {
+    border-color: color-mix(in srgb, var(--main-500) 50%, var(--border-surface));
+    box-shadow:
+      0 0 0 1px var(--gray-0),
+      0 0 0 4px var(--color-focus-ring),
+      0 16px 38px rgba(16, 24, 40, 0.1);
+  }
 
   /* Default: Multi-line layout with top/bottom slots */
   padding: 0.8rem 0.75rem 0.6rem 0.75rem;
@@ -1482,10 +1508,10 @@ defineExpose({
   margin: 0;
   margin-bottom: 0.5rem;
   color: var(--gray-1000);
-  font-size: 15px;
+  font-size: 14px;
   outline: none;
   resize: none;
-  line-height: 1.5;
+  line-height: 1.6;
   font-family: inherit;
   min-height: 44px; /* Default min-height for multi-line */
   max-height: 200px;
@@ -1500,7 +1526,7 @@ defineExpose({
   }
 
   &::placeholder {
-    color: var(--gray-300);
+    color: var(--gray-400);
   }
 
   &.mention-editor {
@@ -1511,7 +1537,7 @@ defineExpose({
       position: absolute;
       left: 0;
       top: 0;
-      color: var(--gray-300);
+      color: var(--gray-400);
       pointer-events: none;
     }
   }
@@ -1529,30 +1555,35 @@ defineExpose({
 }
 
 .send-button.ant-btn-icon-only {
-  height: 32px;
-  width: 32px;
+  height: 34px;
+  width: 34px;
   cursor: pointer;
-  background-color: var(--main-500);
+  background: var(--gradient-primary);
   border-radius: 50%;
   border: none;
   transition: all 0.2s ease;
-  box-shadow: 0 2px 6px var(--shadow-2);
-  color: var(--gray-0);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.2),
+    0 4px 12px rgba(4, 106, 130, 0.22);
+  color: #ffffff;
   padding: 0;
   display: flex;
   align-items: center;
   justify-content: center;
   font-size: 14px;
 
-  &:hover {
-    background-color: var(--main-color);
-    box-shadow: 0 4px 8px var(--shadow-3);
-    color: var(--gray-0);
+  &:hover:not(:disabled) {
+    background: var(--gradient-primary-hover);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.26),
+      0 6px 16px rgba(4, 106, 130, 0.28);
+    color: #ffffff;
+    transform: translateY(-1px);
   }
 
-  &:active {
-    box-shadow: 0 2px 4px var(--shadow-2);
-    // 移除点击动画效果
+  &:active:not(:disabled) {
+    box-shadow: 0 2px 6px rgba(4, 106, 130, 0.2);
+    transform: translateY(0);
   }
 
   &:disabled {
@@ -1565,48 +1596,57 @@ defineExpose({
 
 @media (max-width: 520px) {
   .input-box {
-    border-radius: 15px;
+    border-radius: 18px;
     padding: 0.625rem 0.875rem;
   }
 }
 
 :global(:root.dark .input-box) {
-  border: 0;
-  box-shadow: none;
-  transition: background-color 0.15s ease;
-}
-
-:global(:root.dark .input-box:not(.dragging-files)) {
-  background: var(--gray-30);
+  border: 1px solid var(--border-surface);
+  background: var(--gray-10);
+  box-shadow: var(--shadow-composer);
+  transition:
+    background-color 0.15s ease,
+    border-color 0.15s ease,
+    box-shadow 0.15s ease;
 }
 
 :global(:root.dark .input-box:not(.dragging-files):hover) {
-  background: var(--gray-40);
+  border-color: var(--border-surface-hover);
+  background: var(--gray-20);
 }
 
 :global(:root.dark .input-box:not(.dragging-files):focus-within) {
-  background: var(--gray-50);
+  border-color: var(--main-500);
+  background: var(--gray-20);
+  box-shadow:
+    0 0 0 4px var(--color-focus-ring),
+    var(--shadow-composer);
 }
 
 :global(:root.dark .send-button.ant-btn-icon-only) {
-  background: var(--gray-1000);
-  color: var(--bg-page);
-  box-shadow: none;
+  background: var(--gradient-primary);
+  color: #ffffff;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.2),
+    0 4px 12px rgba(4, 106, 130, 0.26);
 }
 
 :global(:root.dark .send-button.ant-btn-icon-only:hover:not(:disabled)) {
-  background: var(--gray-800);
-  color: var(--bg-page);
-  box-shadow: none;
+  background: var(--gradient-primary-hover);
+  color: #ffffff;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.26),
+    0 6px 16px rgba(4, 106, 130, 0.32);
 }
 
 :global(:root.dark .send-button.ant-btn-icon-only:active:not(:disabled)) {
-  background: var(--gray-700);
-  box-shadow: none;
+  background: var(--gradient-primary-hover);
+  box-shadow: 0 2px 6px rgba(4, 106, 130, 0.22);
 }
 
 :global(:root.dark .send-button.ant-btn-icon-only:focus-visible) {
-  outline: 2px solid var(--gray-400);
+  outline: 2px solid var(--main-300);
   outline-offset: 3px;
 }
 

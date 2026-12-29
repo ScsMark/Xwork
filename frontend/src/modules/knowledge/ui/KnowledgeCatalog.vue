@@ -3,6 +3,7 @@
     <PageHeader
       v-if="!props.embedded"
       title="知识库"
+      description="统一管理知识库文档、检索配置与评测"
       :active-key="knowledgeActiveView"
       :tabs="knowledgeViewItems"
       :loading="knowledgeBaseState.listLoading"

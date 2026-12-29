@@ -15,7 +15,7 @@ import SandboxBrowserViewer from '@/modules/sandbox/ui/SandboxBrowserViewer.vue'
 .browser-window {
   display: flex;
   flex-direction: column;
-  height: 100dvh;
+  height: calc(100dvh / var(--ui-scale, 1));
   min-height: 0;
   padding: 12px;
   background: var(--gray-0);

@@ -1,6 +1,6 @@
 <template>
   <div class="infra-view">
-    <PageHeader title="基础设施" :loading="loading" :show-border="true">
+    <PageHeader title="基础设施" description="查看执行节点与服务运行状态" :loading="loading" :show-border="true">
       <template #actions>
         <a-button type="text" :loading="loading" @click="refreshAll">
           <template #icon><RefreshCw class="action-icon" /></template>

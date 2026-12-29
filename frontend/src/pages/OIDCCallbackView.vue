@@ -83,7 +83,7 @@ onMounted(async () => {
 
 <style lang="less" scoped>
 .oidc-callback-view {
-  min-height: 100vh;
+  min-height: calc(100vh / var(--ui-scale, 1));
   width: 100%;
   display: flex;
   align-items: center;

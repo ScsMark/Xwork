@@ -75,7 +75,7 @@ onUnmounted(() => {
 <style scoped>
 .route-loading,
 .route-error {
-  min-height: 100dvh;
+  min-height: calc(100dvh / var(--ui-scale, 1));
   display: grid;
   place-items: center;
   padding: 24px;
@@ -115,7 +115,7 @@ onUnmounted(() => {
   z-index: 1000;
   inset: auto 24px 24px auto;
   min-height: auto;
-  max-width: calc(100vw - 48px);
+  max-width: calc(100 * var(--vw) - 48px);
   border: 1px solid var(--gray-150);
   border-radius: 12px;
   box-shadow: var(--shadow-popover);

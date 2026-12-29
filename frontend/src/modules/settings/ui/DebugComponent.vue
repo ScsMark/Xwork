@@ -7,8 +7,8 @@
     :maskClosable="true"
     :destroyOnClose="true"
     width="94%"
-    style="max-width: 1400px; top: 2.5vh; padding-bottom: 0"
-    :bodyStyle="{ padding: 0, height: '95vh', overflow: 'hidden' }"
+    style="max-width: 1400px; top: calc(2.5 * var(--vh)); padding-bottom: 0"
+    :bodyStyle="{ padding: 0, height: 'calc(95 * var(--vh))', overflow: 'hidden' }"
     class="debug-modal"
     wrap-class-name="debug-modal-wrap"
   >
@@ -1347,8 +1347,8 @@ const copyTestCasePrompt = async (tc) => {
 .debug-panel-wrapper {
   display: flex;
   flex-direction: column;
-  height: 95vh;
-  max-height: 95vh;
+  height: calc(95 * var(--vh));
+  max-height: calc(95 * var(--vh));
   background: var(--gray-0);
   border-radius: 8px;
   overflow: hidden;
@@ -1359,8 +1359,8 @@ const copyTestCasePrompt = async (tc) => {
     left: 0;
     right: 0;
     bottom: 0;
-    width: 100vw;
-    height: 100vh;
+    width: calc(100 * var(--vw));
+    height: calc(100vh / var(--ui-scale, 1));
     border-radius: 0;
     z-index: 10000;
   }
@@ -2454,15 +2454,15 @@ const copyTestCasePrompt = async (tc) => {
 <style lang="less">
 .ant-modal.debug-modal {
   max-width: 1400px;
-  top: 2.5vh !important;
+  top: calc(2.5 * var(--vh)) !important;
   padding-bottom: 0 !important;
 
   .ant-modal-content {
     padding: 0 !important;
     border-radius: 8px !important;
     overflow: hidden !important;
-    height: 95vh !important;
-    max-height: 95vh !important;
+    height: calc(95 * var(--vh)) !important;
+    max-height: calc(95 * var(--vh)) !important;
     display: flex !important;
     flex-direction: column !important;
     border: 1px solid var(--gray-300) !important;

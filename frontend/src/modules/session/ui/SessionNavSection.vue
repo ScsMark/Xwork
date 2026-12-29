@@ -428,7 +428,8 @@ const confirmDeleteProject = (project) => {
   display: flex;
   min-height: 0;
   flex-direction: column;
-  margin-top: 16px;
+  margin-top: 10px;
+  padding-top: 4px;
   overflow: hidden;
 }
 .history-panel {
@@ -478,14 +479,15 @@ const confirmDeleteProject = (project) => {
   align-items: center;
   gap: 4px;
   width: 100%;
-  padding: 4px 8px;
+  padding: 5px 8px;
   border: 0;
-  border-radius: 4px;
+  border-radius: 6px;
   background: transparent;
-  color: var(--gray-600);
+  color: var(--gray-500);
   cursor: pointer;
-  font-size: 14px;
+  font-size: 12px;
   font-weight: 600;
+  letter-spacing: 0.06em;
   text-align: left;
   &:hover,
   &:focus-visible {
@@ -523,11 +525,12 @@ const confirmDeleteProject = (project) => {
   position: relative;
   display: flex;
   align-items: center;
-  min-height: 30px;
+  min-height: 32px;
   border-radius: 8px;
   color: var(--gray-800);
+  transition: background-color 0.18s ease;
   &:hover {
-    background: var(--gray-50);
+    background: var(--bg-sider-hover);
   }
   &:hover,
   &:focus-within {
