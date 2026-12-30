@@ -452,7 +452,7 @@ const selectedProjectId = ref(AUTO_PROJECT_ID)
 const threadCreationRequest = ref(null)
 
 const currentAgentId = computed(() => {
-  if (currentChatId.value) return currentThread.value?.agent.id
+  if (currentChatId.value) return currentThread.value?.agent?.id
   return props.agentId || selectedAgentId.value
 })
 
@@ -573,7 +573,7 @@ const handleToolApprovalModeSelect = async (mode) => {
 }
 
 const currentThreadAgentName = computed(() => {
-  const threadAgentId = currentThread.value?.agent.id
+  const threadAgentId = currentThread.value?.agent?.id
   if (threadAgentId && agents.value?.length) {
     const threadAgent = agents.value.find((agent) => agent.agent_id === threadAgentId)
     if (threadAgent?.name) {
@@ -1291,7 +1291,7 @@ watch(currentChatId, (threadId, oldThreadId) => {
 
   .message-input-wrapper {
     width: 100%;
-    max-width: 800px;
+    max-width: 840px;
     margin: 0 auto;
 
     .message-input-stage {
@@ -1554,15 +1554,26 @@ watch(currentChatId, (threadId, oldThreadId) => {
     max-width: min(224px, 50cqi);
   }
 
+  @container thread-chat (max-width: 680px) {
+    padding-inline: 10px;
+
+    &.start-screen {
+      width: calc(100% - 20px);
+      max-height: calc(100% - 20px);
+      padding: 8px 2px 12px;
+    }
+  }
+
   &.start-screen {
     position: absolute;
     top: 50%;
     left: 50%;
     transform: translate(-50%, -50%);
     bottom: auto;
+    box-sizing: border-box;
     max-width: 860px;
-    width: min(92%, 860px);
-    max-height: calc(100dvh / var(--ui-scale, 1) - 24px);
+    width: min(calc(100% - 32px), 860px);
+    max-height: calc(100% - 32px);
     overflow-y: auto;
     overscroll-behavior: contain;
     scrollbar-width: thin;

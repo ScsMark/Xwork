@@ -29,15 +29,18 @@
     ]"
   >
     <!-- 用户消息 -->
-    <div
+    <button
       v-if="message.type === 'human'"
+      type="button"
       class="message-copy-btn human-copy"
-      @click="copyToClipboard(message.content)"
       :class="{ 'is-copied': isCopied }"
+      :aria-label="isCopied ? '已复制消息' : '复制消息'"
+      :title="isCopied ? '已复制' : '复制消息'"
+      @click="copyToClipboard(message.content)"
     >
       <Check v-if="isCopied" size="14" />
       <Copy v-else size="14" />
-    </div>
+    </button>
     <UserMessageText
       v-if="message.type === 'human'"
       :key="message.id"
@@ -229,16 +232,15 @@ const messageContent = computed(() => MessageProcessor.parseAssistantMessageBody
   letter-spacing: 0.25px;
 
   &.human {
-    max-width: 82%;
+    max-width: min(82%, calc(100% - 40px));
     color: #ffffff;
     background: var(--gradient-primary);
     align-self: flex-end;
     border: 1px solid transparent;
     border-radius: 18px 18px 4px 18px;
-    padding: 10px 16px;
-    box-shadow:
-      inset 0 1px 0 rgba(255, 255, 255, 0.16),
-      0 6px 18px rgba(23, 108, 107, 0.18);
+    padding: 11px 16px;
+    line-height: 1.7;
+    box-shadow: 0 6px 18px rgba(23, 108, 107, 0.14);
 
     :deep(.mention-ref-token) {
       color: rgba(255, 255, 255, 0.94);
@@ -258,9 +260,37 @@ const messageContent = computed(() => MessageProcessor.parseAssistantMessageBody
     margin: 8px 0;
     padding: 16px 20px;
     background: var(--gray-0);
-    border: 1px solid var(--border-surface);
-    border-radius: 16px 16px 16px 4px;
+    border: 1px solid var(--border, var(--border-surface));
+    border-radius: 14px 14px 14px 4px;
     box-shadow: var(--shadow-card);
+    line-height: 1.78;
+    letter-spacing: 0.012em;
+
+    :deep(.message-md) {
+      h1, h2, h3, h4 {
+        margin: 1.15em 0 0.5em;
+        color: var(--gray-1000);
+        font-weight: 650;
+        line-height: 1.35;
+        letter-spacing: -0.01em;
+        &:first-child { margin-top: 0; }
+      }
+      h1 { font-size: 20px; }
+      h2 { font-size: 17px; }
+      h3, h4 { font-size: 15px; }
+      blockquote {
+        margin: 12px 0;
+        padding: 8px 12px;
+        border-left: 3px solid var(--main-400);
+        border-radius: 0 8px 8px 0;
+        background: color-mix(in srgb, var(--main-500) 6%, transparent);
+        color: var(--gray-800);
+      }
+      a:hover {
+        text-decoration: underline;
+        text-underline-offset: 3px;
+      }
+    }
   }
 
   &.human.has-attachments {
@@ -268,9 +298,15 @@ const messageContent = computed(() => MessageProcessor.parseAssistantMessageBody
   }
 
   .message-copy-btn {
+    width: 26px;
+    height: 26px;
+    padding: 0;
+    border: 1px solid var(--border, var(--border-surface));
+    border-radius: 7px;
+    background: color-mix(in srgb, var(--gray-0) 92%, transparent);
     cursor: pointer;
-    color: var(--gray-400);
-    transition: all 0.2s ease;
+    color: var(--gray-500);
+    transition: color 0.18s ease, border-color 0.18s ease, opacity 0.18s ease;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -278,18 +314,26 @@ const messageContent = computed(() => MessageProcessor.parseAssistantMessageBody
     flex-shrink: 0;
 
     &:hover {
-      color: var(--main-color);
+      border-color: var(--border-surface-hover);
+      color: var(--main-700);
+      background: var(--gray-0);
+    }
+
+    &:focus-visible {
+      opacity: 1;
+      outline: 2px solid var(--main-500);
+      outline-offset: 2px;
     }
 
     &.is-copied {
-      color: var(--color-success-500);
+      color: var(--color-success-600, var(--color-success-500));
       opacity: 1;
     }
 
     &.human-copy {
       position: absolute;
-      left: -28px;
-      bottom: 8px;
+      left: -34px;
+      bottom: 6px;
     }
   }
 
@@ -395,6 +439,11 @@ const messageContent = computed(() => MessageProcessor.parseAssistantMessageBody
 }
 
 // 多模态消息样式
+@media (hover: none), (pointer: coarse) {
+  .message-box .message-copy-btn {
+    opacity: 1;
+  }
+}
 .message-image {
   display: flex;
   flex-wrap: wrap;

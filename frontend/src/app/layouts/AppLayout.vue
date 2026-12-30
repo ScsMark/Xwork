@@ -59,7 +59,13 @@ const collapseSidebarButton = ref(null)
 const sessionArea = ref(null)
 // 测量包含侧栏预留空间的宽度，固定后不会反向触发收起。
 const { width: sessionAreaWidth } = useElementSize(sessionArea, undefined, { box: 'border-box' })
-const compactViewport = useMediaQuery('(max-width: 767px)')
+const layoutRef = ref(null)
+// body zoom 缩放字号时按根布局的实际 CSS 宽度判断紧凑模式，而不是物理窗口宽度。
+const { width: layoutWidth } = useElementSize(layoutRef, undefined, { box: 'border-box' })
+const compactMedia = useMediaQuery('(max-width: 767px)')
+const compactViewport = computed(() =>
+  layoutWidth.value > 0 ? layoutWidth.value < 768 : compactMedia.value
+)
 const compactSidebarExpanded = ref(false)
 const sidebarCollapsed = computed(() =>
   compactViewport.value ? !compactSidebarExpanded.value : sidebarPreference.value
@@ -337,8 +343,13 @@ provide('settingsModal', {
 
 <template>
   <div
+    ref="layoutRef"
     class="app-layout"
-    :class="{ 'sidebar-collapsed': sidebarCollapsed, 'agent-layout': isAgentView }"
+    :class="{
+      'sidebar-collapsed': sidebarCollapsed,
+      'agent-layout': isAgentView,
+      'is-compact-viewport': compactViewport
+    }"
   >
     <div class="header">
       <div class="sidebar-brand" @click.stop>
@@ -519,8 +530,8 @@ provide('settingsModal', {
   display: flex;
   flex-direction: row;
   width: 100%;
-  height: calc(100vh / var(--ui-scale, 1));
-  min-width: var(--min-width);
+  height: calc(100dvh / var(--ui-scale, 1));
+  min-width: min(var(--min-width), 100%);
 }
 
 div.header,
@@ -1072,6 +1083,12 @@ div.header,
 @media (max-width: 767px) {
   .app-layout {
     min-width: 0;
+  }
+}
+.app-layout.is-compact-viewport {
+  min-width: 0;
+  #app-router-view {
+    --session-panel-width: min(250px, max(180px, calc(100vw / var(--ui-scale, 1) - 76px)));
   }
 }
 </style>

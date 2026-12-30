@@ -145,13 +145,32 @@
           </div>
         </div>
         <div class="tree-scope-pane">
-          <div v-if="!threadId" class="empty">创建对话后可查看项目文件夹</div>
-          <div v-else-if="loadingFiles || (!filesystemLoaded && !filesystemError)" class="empty" role="status">正在加载文件系统...</div>
-          <div v-else-if="filesystemError" class="empty error-state">
-            <div>{{ filesystemError }}</div>
+          <div v-if="!threadId" class="empty">
+            <span class="empty-icon-wrap" aria-hidden="true"><Folder :size="22" /></span>
+            <strong class="empty-title">暂未关联对话</strong>
+            <span class="empty-desc">创建或打开一个对话后，即可查看项目文件。</span>
+          </div>
+          <div
+            v-else-if="loadingFiles || (!filesystemLoaded && !filesystemError)"
+            class="empty is-loading"
+            role="status"
+            aria-live="polite"
+          >
+            <div class="file-skeleton-list" aria-hidden="true">
+              <span v-for="index in 5" :key="index" class="file-skeleton-row"></span>
+            </div>
+            <span class="empty-desc">正在加载项目文件…</span>
+          </div>
+          <div v-else-if="filesystemError" class="empty error-state" role="alert">
+            <strong class="empty-title">项目文件读取失败</strong>
+            <span class="empty-desc">{{ filesystemError }}</span>
             <a-button type="link" size="small" @click="refreshFileSystem">重试</a-button>
           </div>
-          <div v-else-if="!fileTreeData.length" class="empty">项目文件夹为空</div>
+          <div v-else-if="!fileTreeData.length" class="empty">
+            <span class="empty-icon-wrap" aria-hidden="true"><Folder :size="22" /></span>
+            <strong class="empty-title">项目文件夹为空</strong>
+            <span class="empty-desc">上传文件或让智能体生成文件后，会显示在这里。</span>
+          </div>
           <div v-else class="file-tree-container">
             <FileTreeComponent
               v-model:selectedKeys="selectedKeys"
@@ -218,14 +237,27 @@
           </div>
         </div>
         <div class="tree-scope-pane">
-          <div v-if="workspaceLoading && !workspaceTreeData.length" class="empty">正在加载个人空间...</div>
-          <div v-else-if="workspaceError" class="empty error-state">
-            <div>{{ workspaceError }}</div>
-            <a-button type="link" size="small" @click="refreshWorkspaceTree()">
-              重试
-            </a-button>
+          <div
+            v-if="workspaceLoading && !workspaceTreeData.length"
+            class="empty is-loading"
+            role="status"
+            aria-live="polite"
+          >
+            <div class="file-skeleton-list" aria-hidden="true">
+              <span v-for="index in 5" :key="index" class="file-skeleton-row"></span>
+            </div>
+            <span class="empty-desc">正在加载个人空间…</span>
           </div>
-          <div v-else-if="!workspaceTreeData.length" class="empty">个人空间为空</div>
+          <div v-else-if="workspaceError" class="empty error-state" role="alert">
+            <strong class="empty-title">个人空间读取失败</strong>
+            <span class="empty-desc">{{ workspaceError }}</span>
+            <a-button type="link" size="small" @click="refreshWorkspaceTree()">重试</a-button>
+          </div>
+          <div v-else-if="!workspaceTreeData.length" class="empty">
+            <span class="empty-icon-wrap" aria-hidden="true"><Folders :size="22" /></span>
+            <strong class="empty-title">个人空间为空</strong>
+            <span class="empty-desc">个人文件与常用资料会显示在这里。</span>
+          </div>
           <div v-else class="file-tree-container">
             <FileTreeComponent
               v-model:selectedKeys="workspaceSelectedKeys"
@@ -273,7 +305,10 @@
           :showDownload="true"
           @download="downloadFile(activePreviewTab)"
         />
-        <div v-else class="preview-empty">正在加载文件内容...</div>
+        <div v-else class="preview-empty" role="status" aria-live="polite">
+          <div class="preview-skeleton" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+          <span>正在加载文件内容…</span>
+        </div>
       </div>
       <SandboxBrowserViewer
         v-if="normalizedSections.some((section) => section.type === 'browser')"
@@ -1796,13 +1831,79 @@ watch(
   flex-direction: column;
   align-items: center;
   justify-content: center;
+  gap: 8px;
   text-align: center;
   color: var(--gray-500);
   padding: 24px;
-  font-size: 14px;
+  font-size: 13px;
+}
+
+.empty-title {
+  color: var(--gray-800);
+  font-size: 13.5px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.empty-desc {
+  max-width: 240px;
+  color: var(--gray-500);
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.empty-icon-wrap {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  margin-bottom: 2px;
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--main-500) 9%, var(--gray-0));
+  color: var(--main-600);
+}
+
+.file-skeleton-list,
+.preview-skeleton {
+  width: min(240px, 90%);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 6px;
+
+  span,
+  i {
+    height: 14px;
+    border-radius: 6px;
+    background: linear-gradient(
+      90deg,
+      var(--gray-100) 25%,
+      var(--gray-50) 50%,
+      var(--gray-100) 75%
+    );
+    background-size: 200% 100%;
+    animation: agent-panel-skeleton 1.6s ease-in-out infinite;
+  }
+
+  span:nth-child(2),
+  i:nth-child(2) { width: 86%; }
+  span:nth-child(3),
+  i:nth-child(3) { width: 72%; }
+  span:nth-child(4),
+  i:nth-child(4) { width: 92%; }
+  span:nth-child(5) { width: 64%; }
+}
+
+.preview-skeleton i { height: 16px; }
+
+@keyframes agent-panel-skeleton {
+  0%, 100% { background-position: 100% 0; }
+  50% { background-position: 0 0; }
 }
 
 .preview-empty {
+  margin: 12px;
   border: 1px dashed var(--gray-200);
   border-radius: 12px;
   background: linear-gradient(180deg, var(--gray-25) 0%, var(--gray-0) 100%);

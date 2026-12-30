@@ -384,5 +384,34 @@ html {
 
 /* 统一细滚动条，避免浅底上出现过重的系统滚动条。 */
 * {
+  scrollbar-width: thin;
   scrollbar-color: color-mix(in srgb, var(--gray-400) 60%, transparent) transparent;
+}
+
+.ant-empty-description {
+  color: var(--ink-3, var(--gray-600)) !important;
+}
+
+/* 自定义原生按钮补齐可见键盘焦点，不干扰组件自带的定制样式。 */
+:where(button:not(.ant-btn), [role='button']):focus-visible {
+  outline: 2px solid var(--main-500);
+  outline-offset: 2px;
+}
+
+/* 尊重系统减少动态效果设置：关闭位移、闪烁与循环过渡。 */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .surface-card:hover,
+  .ant-btn-primary:not(:disabled):hover,
+  .start-task:hover {
+    transform: none !important;
+  }
 }

@@ -5,10 +5,22 @@
     :class="{ 'is-loading-history': earlierMessagesLoading }"
     @scroll.passive="handleWorkspaceScroll"
   >
-    <div v-if="isLoadingMessages" class="session-loading" role="status" aria-label="正在加载对话">
-      <a-spin aria-hidden="true" />
-    </div>
     <div class="chat-box">
+      <div
+        v-if="isLoadingMessages"
+        class="session-loading"
+        role="status"
+        aria-live="polite"
+        aria-label="正在加载对话"
+      >
+        <div class="history-skeleton" aria-hidden="true">
+          <div class="skeleton-turn skeleton-turn-user"><span></span></div>
+          <div class="skeleton-turn skeleton-turn-ai"><i></i><i></i><i></i></div>
+          <div class="skeleton-turn skeleton-turn-user short"><span></span></div>
+          <div class="skeleton-turn skeleton-turn-ai"><i></i><i></i></div>
+        </div>
+        <span class="session-loading-text">正在加载对话…</span>
+      </div>
       <button
         v-if="historyPages[threadId]?.hasMore"
         type="button"
@@ -503,35 +515,93 @@ defineExpose({
 }
 
 .session-loading {
-  position: absolute;
-  top: calc(var(--chat-top-inset, 0px) + 8px);
-  left: 50%;
-  transform: translateX(-50%);
-  z-index: 2;
+  width: 100%;
   display: flex;
+  flex-direction: column;
   align-items: center;
-  justify-content: center;
-  padding: 6px 10px;
-  background: var(--gray-0);
-  border: 1px solid var(--gray-150);
-  border-radius: 8px;
-  box-shadow: 0 1px 4px var(--shadow-2);
-  pointer-events: none;
+  gap: 14px;
+  padding: 14px 0 20px;
+  color: var(--gray-500);
+  font-size: 12.5px;
+}
 
-  :deep(.ant-spin) {
-    display: flex;
-    line-height: 1;
+.history-skeleton {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  padding: 4px 0;
+}
+
+.skeleton-turn {
+  display: flex;
+  flex-direction: column;
+
+  span,
+  i {
+    position: relative;
+    display: block;
+    overflow: hidden;
+    border-radius: 8px;
+    background: color-mix(in srgb, var(--gray-200) 65%, var(--gray-0));
+
+    &::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--gray-0) 75%, transparent), transparent);
+      animation: history-skeleton-shimmer 1.8s ease-in-out infinite;
+    }
   }
+}
+
+.skeleton-turn-user {
+  align-items: flex-end;
+  span {
+    width: min(240px, 56%);
+    height: 38px;
+    border-radius: 16px 16px 4px 16px;
+    background: color-mix(in srgb, var(--main-500) 10%, var(--gray-0));
+  }
+  &.short span {
+    width: min(150px, 40%);
+    height: 32px;
+  }
+}
+
+.skeleton-turn-ai {
+  padding: 14px 18px;
+  gap: 10px;
+  border: 1px solid var(--border-surface);
+  border-radius: 16px 16px 16px 4px;
+  background: var(--gray-0);
+
+  i {
+    height: 11px;
+    &:nth-child(1) { width: 38%; }
+    &:nth-child(2) { width: 92%; }
+    &:nth-child(3) { width: 68%; }
+  }
+}
+
+@keyframes history-skeleton-shimmer {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(100%); }
 }
 
 .chat-box {
   width: 100%;
-  max-width: 800px;
+  max-width: 840px;
+  box-sizing: border-box;
   margin: 0 auto;
   flex-grow: 1;
-  padding: 1rem 2rem;
+  padding: 1.25rem 24px 1.5rem;
   display: flex;
   flex-direction: column;
+}
+
+.group-box + .group-box {
+  margin-top: 6px;
 }
 
 .group-box,
@@ -599,6 +669,8 @@ defineExpose({
 }
 
 .chat-main {
+  container-type: inline-size;
+  container-name: thread-chat;
   flex: 1 1 0;
   display: flex;
   flex-direction: column;
@@ -618,8 +690,21 @@ defineExpose({
 }
 
 .history-load-btn {
-  border: 0;
-  background: transparent;
+  border: 1px solid var(--border-surface);
+  background: color-mix(in srgb, var(--gray-0) 85%, transparent);
+  border-radius: 999px;
+  align-self: center;
+  padding-inline: 14px;
   cursor: pointer;
+}
+
+@container thread-chat (max-width: 640px) {
+  .chat-box {
+    padding: 1rem 14px 1.25rem;
+  }
+  .message-group-time {
+    margin: 18px 0 12px;
+    font-size: 12px;
+  }
 }
 </style>

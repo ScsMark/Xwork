@@ -311,6 +311,23 @@ const enhanceCodeBlocks = () => {
   })
 }
 
+/** 宽表放进独立横向滚动容器，避免在窄对话列里把中文表头逐字折行。 */
+const enhanceTables = () => {
+  const root = previewRef.value
+  if (!root) return
+
+  root.querySelectorAll('table').forEach((table) => {
+    if (table.closest('.markdown-table-scroll, .yuxi-widget')) return
+    const parent = table.parentNode
+    if (!parent) return
+
+    const wrapper = document.createElement('div')
+    wrapper.className = 'markdown-table-scroll'
+    parent.insertBefore(wrapper, table)
+    wrapper.appendChild(table)
+  })
+}
+
 /** 正文更新保留仍挂载的图片 URL，移除或卸载时释放。 */
 const revokeImageBlobUrls = (onlyDetached = false) => {
   imageBlobUrls.forEach((img, url) => {
@@ -388,6 +405,7 @@ watch(
     revokeImageBlobUrls(true)
     enhanceDocumentImages()
     if (codeCopy) enhanceCodeBlocks()
+    enhanceTables()
     decorateMarkdownReferences(previewRef.value, props.references)
     await highlightSourceLines()
   },
@@ -641,7 +659,8 @@ const showCopiedFeedback = (btn, label = '已复制') => {
   }
 
   strong {
-    font-weight: 500;
+    font-weight: 600;
+    color: var(--gray-1000);
   }
 
   p:last-child {
@@ -756,19 +775,22 @@ const showCopiedFeedback = (btn, label = '已复制') => {
   }
 
   :not(pre) > code {
-    padding: 1px 5px;
-    border-radius: 4px;
+    padding: 2px 6px;
+    border: 1px solid var(--gray-150);
+    border-radius: 5px;
     background-color: var(--gray-25);
+    color: var(--main-700);
+    font-size: 0.88em;
   }
 
   pre.shiki {
     margin: 12px 0;
-    padding: 12px 14px;
-    border: 1px solid var(--gray-100);
-    border-radius: 8px;
+    padding: 14px 16px;
+    border: 1px solid var(--gray-150);
+    border-radius: 10px;
     overflow: auto;
     font-size: 13px;
-    line-height: 1.5;
+    line-height: 1.6;
   }
 
   &:not(.is-dark) pre.shiki {
@@ -854,23 +876,41 @@ const showCopiedFeedback = (btn, label = '已复制') => {
     }
   }
 
-  table {
+  .markdown-table-scroll {
     width: 100%;
-    border-collapse: collapse;
-    margin: 1rem 0;
-    font-size: 0.8rem;
+    max-width: 100%;
+    margin: 12px 0;
+    overflow-x: auto;
+    border: 1px solid var(--border-surface, var(--gray-200));
+    border-radius: 10px;
+    background: var(--gray-0);
+    -webkit-overflow-scrolling: touch;
+  }
+
+  table {
     display: table;
+    width: 100%;
+    min-width: 520px;
+    margin: 0;
+    border: none;
+    border-radius: 0;
+    border-collapse: separate;
+    border-spacing: 0;
+    background: var(--gray-0);
+    font-size: 0.86rem;
+    line-height: 1.55;
   }
 
   th,
   td {
-    padding: 0.5rem 0;
+    padding: 9px 12px;
     text-align: left;
     border: none;
+    border-bottom: 1px solid var(--border-surface, var(--gray-200));
+    vertical-align: top;
   }
 
   td {
-    border-bottom: 1px solid var(--gray-100);
     color: var(--gray-800);
   }
 
@@ -879,9 +919,10 @@ const showCopiedFeedback = (btn, label = '已复制') => {
   }
 
   th {
-    border-bottom: 1px solid var(--gray-200);
+    background: var(--panel-2, var(--gray-25));
     color: var(--gray-800);
     font-weight: 600;
+    white-space: nowrap;
   }
 
   img {

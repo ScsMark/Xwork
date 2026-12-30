@@ -313,6 +313,7 @@
         }"
       >
         <AgentPanel
+          v-if="filePanelEverOpened"
           :key="accountVersion"
           :thread-id="currentChatId"
           :active-run-id="currentThreadState?.activeRunId || null"
@@ -444,12 +445,14 @@ import {
   shouldPollAgentPanelFilesystem
 } from '../model/agentPanelSections'
 import { useSessionPanel } from '../model/useSessionPanel'
-import AgentPanel from './workspace/AgentPanel.vue'
+import { createAsyncPanel } from '@/shared/lib/asyncPanel'
 import ContextUsagePanel from './ContextUsagePanel.vue'
 import ContextUsageRing from './ContextUsageRing.vue'
 import CooperationAttention from './CooperationAttention.vue'
 import CooperationTree from './CooperationTree.vue'
 import SessionThreadView from './SessionThreadView.vue'
+
+const AgentPanel = createAsyncPanel(() => import('./workspace/AgentPanel.vue'))
 
 const props = defineProps({
   visible: { type: Boolean, default: true },
@@ -534,6 +537,11 @@ const {
   statePanelOpen,
   containerWidth: computed(() => localUIState.chatContentWidth)
 })
+// 文件面板首次打开后再加载并挂载，关闭后继续保留标签与预览状态。
+const filePanelEverOpened = ref(isFilePanelOpen.value)
+watch(isFilePanelOpen, (open) => {
+  if (open) filePanelEverOpened.value = true
+}, { immediate: true })
 const mainThreadVisible = computed(() =>
   workspaceActive.value && (!isAgentPanelMaximized.value || agentPanelActiveSectionKey.value === 'main-session')
 )
@@ -1115,6 +1123,8 @@ watch(
   --header-height: 40px;
 
   position: relative;
+  container-type: inline-size;
+  container-name: chat-workspace;
   flex: 1;
   display: flex;
   flex-direction: column;
@@ -1330,7 +1340,7 @@ watch(
 
 .side-panel--state .state-panel {
   height: auto;
-  max-height: calc(100vh / var(--ui-scale, 1) - 16px);
+  max-height: calc(100% - 16px);
 }
 
 .side-panel--state.is-embedded {
@@ -1546,6 +1556,42 @@ watch(
   :deep(.agent-option-icon) {
     flex-shrink: 0;
     color: var(--gray-600);
+  }
+}
+
+/* 工作区按实际容器宽度适配：字号放大或中屏打开侧栏时不再挤压对话列。 */
+@container chat-workspace (max-width: 980px) {
+  .chat-content-container.has-file-panel .chat-main {
+    margin-right: 0;
+    min-width: 0;
+  }
+
+  .chat.has-file-panel .chat-header {
+    padding-right: 8px;
+  }
+
+  .side-panel--file.is-visible {
+    min-width: 0;
+    max-width: calc(100% - 16px);
+  }
+
+  .session-title {
+    max-width: clamp(96px, 30cqi, 200px);
+  }
+}
+
+@container chat-workspace (max-width: 560px) {
+  .chat-header .hide-text {
+    display: none;
+  }
+
+  .chat-header .session-title {
+    max-width: 120px;
+  }
+
+  .chat-header .header__left,
+  .chat-header .header__right {
+    gap: 4px;
   }
 }
 </style>

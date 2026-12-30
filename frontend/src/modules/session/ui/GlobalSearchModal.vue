@@ -24,7 +24,17 @@
               @keydown.enter.prevent="!$event.isComposing && confirmSelection()"
               :aria-label="activeMode === 'file' ? '搜索文件' : '搜索对话'"
             />
-            <button type="button" class="global-search-close" aria-label="关闭" @click="close">
+            <button
+              v-if="searchText"
+              type="button"
+              class="global-search-clear"
+              aria-label="清空搜索"
+              title="清空搜索"
+              @click="clearSearch"
+            >
+              <X :size="13" aria-hidden="true" />
+            </button>
+            <button type="button" class="global-search-close" aria-label="关闭搜索" title="关闭 (Esc)" @click="close">
               <X :size="20" />
             </button>
           </div>
@@ -37,6 +47,8 @@
               class="global-search-mode-option"
               :class="{ active: activeMode === mode }"
               role="tab"
+              :id="`global-search-tab-${mode}`"
+              aria-controls="global-search-panel"
               :aria-selected="activeMode === mode"
               @click="switchMode(mode)"
             >
@@ -48,6 +60,9 @@
 
           <div
             v-if="activeMode === 'file'"
+            id="global-search-panel"
+            role="tabpanel"
+            :aria-labelledby="modes.length > 1 ? `global-search-tab-${activeMode}` : undefined"
             ref="resultListRef"
             class="global-search-body"
           >
@@ -87,11 +102,18 @@
 
             <div v-else-if="fileSearchError" class="global-search-error">{{ fileSearchError }}</div>
 
-            <div v-else-if="!isSearching" class="global-search-empty">{{ fileEmptyMessage }}</div>
+            <div v-else-if="!isSearching" class="global-search-empty" role="status">
+              <span class="global-search-empty-icon" aria-hidden="true"><File :size="22" /></span>
+              <strong>{{ fileEmptyContent.title }}</strong>
+              <span v-if="fileEmptyContent.hint" class="global-search-empty-hint">{{ fileEmptyContent.hint }}</span>
+            </div>
           </div>
 
           <div
             v-else
+            id="global-search-panel"
+            role="tabpanel"
+            :aria-labelledby="modes.length > 1 ? `global-search-tab-${activeMode}` : undefined"
             ref="resultListRef"
             class="global-search-body"
             @scroll="handleSessionScroll"
@@ -137,7 +159,11 @@
                 <div v-if="isLoadingMore" class="global-search-loading-more">加载中...</div>
               </div>
 
-              <div v-else class="global-search-empty">未找到相关对话</div>
+              <div v-else class="global-search-empty" role="status">
+                <span class="global-search-empty-icon" aria-hidden="true"><MessageCircle :size="22" /></span>
+                <strong>未找到相关对话</strong>
+                <span class="global-search-empty-hint">试试更短的关键词，或切换搜索范围</span>
+              </div>
             </template>
 
             <template v-else>
@@ -169,11 +195,24 @@
                 </button>
               </template>
 
-              <div v-if="recentRows.length === 0" class="global-search-empty default-empty">
-                暂无对话历史
+              <div v-if="recentRows.length === 0" class="global-search-empty default-empty" role="status">
+                <span class="global-search-empty-icon" aria-hidden="true"><MessageCircle :size="22" /></span>
+                <strong>暂无对话历史</strong>
+                <span class="global-search-empty-hint">输入关键词搜索历史对话，或新建一个对话</span>
               </div>
             </template>
           </div>
+
+          <footer class="global-search-footer" aria-hidden="true">
+            <span class="global-search-hints">
+              <span><kbd>↑</kbd><kbd>↓</kbd> 选择</span>
+              <span><kbd>Enter</kbd> 打开</span>
+              <span><kbd>Esc</kbd> 关闭</span>
+            </span>
+            <span v-if="isSearchMode && !isSearching && sessionResults.length" class="global-search-count">
+              共 {{ sessionResults.length }}{{ hasMore ? '+' : '' }} 条
+            </span>
+          </footer>
         </section>
       </div>
     </Transition>
@@ -284,10 +323,14 @@ const inputPlaceholder = computed(() =>
   activeMode.value === 'file' ? props.filePlaceholder : '搜索对话...'
 )
 
-/** 文件搜索范围由实际查询的调用方说明。 */
-const fileEmptyMessage = computed(() => {
-  const text = trimmedSearchText.value ? '未找到相关文件' : '输入关键词搜索文件'
-  return props.fileScopeHint ? `${text}。${props.fileScopeHint}` : text
+const fileEmptyContent = computed(() => {
+  const query = trimmedSearchText.value
+  return {
+    title: query ? '未找到相关文件' : '输入关键词搜索文件',
+    hint: query
+      ? props.fileScopeHint || '换个关键词试试'
+      : props.fileScopeHint || ''
+  }
 })
 
 const threadTimestamp = (thread) => {
@@ -350,6 +393,11 @@ const resetState = (clearSearchText = true) => {
 
 const close = () => {
   emit('update:open', false)
+}
+
+const clearSearch = () => {
+  searchText.value = ''
+  nextTick(() => searchInputRef.value?.focus())
 }
 
 const switchMode = (mode) => {
@@ -714,6 +762,24 @@ onUnmounted(() => {
   border-bottom: 1px solid var(--gray-100);
 }
 
+.global-search-clear {
+  flex: 0 0 22px;
+  width: 22px;
+  height: 22px;
+  margin-right: 6px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--gray-100);
+  color: var(--gray-500);
+  cursor: pointer;
+  &:hover { background: var(--gray-200); color: var(--gray-800); }
+  &:focus-visible { outline: 2px solid var(--main-500); outline-offset: 2px; }
+}
+
 .global-search-input {
   flex: 1 1 auto;
   min-width: 0;
@@ -904,10 +970,86 @@ onUnmounted(() => {
 }
 
 .global-search-empty {
-  padding: 48px 16px;
-  color: var(--gray-500);
-  font-size: 14px;
+  min-height: 220px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 36px 20px;
+  color: var(--gray-700);
   text-align: center;
+
+  strong {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--gray-800);
+  }
+}
+
+.global-search-empty-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 46px;
+  height: 46px;
+  margin-bottom: 3px;
+  border-radius: 14px;
+  background: var(--accent-soft, rgba(23, 108, 107, 0.09));
+  color: var(--main-600);
+}
+
+.global-search-empty-hint {
+  color: var(--gray-500);
+  font-size: 12.5px;
+}
+
+.global-search-footer {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 36px;
+  padding: 6px 16px;
+  border-top: 1px solid var(--gray-100);
+  background: color-mix(in srgb, var(--gray-25) 65%, var(--gray-0));
+  color: var(--gray-500);
+  font-size: 11.5px;
+
+  .global-search-hints {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .global-search-hints > span {
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+  }
+
+  kbd {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 19px;
+    height: 19px;
+    padding: 0 5px;
+    border: 1px solid var(--border-surface);
+    border-radius: 5px;
+    background: var(--gray-0);
+    color: var(--gray-600);
+    font-family: inherit;
+    font-size: 10.5px;
+    line-height: 1;
+  }
+}
+
+.global-search-count {
+  flex-shrink: 0;
+  font-variant-numeric: tabular-nums;
 }
 
 .global-search-error {

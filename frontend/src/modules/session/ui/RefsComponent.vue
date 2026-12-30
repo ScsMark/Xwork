@@ -35,16 +35,24 @@
         <Bot size="12" /> {{ displayModelName }}
       </span>
       <!-- 复制 -->
-      <span class="item btn" @click="copyText(msg.content)" title="复制">
-        <Check v-if="isCopied" size="12" />
-        <Copy v-else size="12" />
-      </span>
+      <button
+        type="button"
+        class="item btn copy-btn"
+        :aria-label="isCopied ? '已复制回答' : '复制回答'"
+        :title="isCopied ? '已复制' : '复制回答'"
+        @click="copyText(msg.content)"
+      >
+        <Check v-if="isCopied" size="13" aria-hidden="true" />
+        <Copy v-else size="13" aria-hidden="true" />
+      </button>
 
-      <!-- 对话结束时间 / 执行耗时：纯文本，紧挨复制按钮展示 -->
-      <span
+      <!-- 对话结束时间 / 执行耗时 -->
+      <button
         v-if="messageFinishedAt"
+        type="button"
         class="time-entry"
         :class="{ toggleable: hasMessageDuration }"
+        :disabled="!hasMessageDuration"
         @click="toggleTimeDisplay"
         :title="
           hasMessageDuration
@@ -56,7 +64,7 @@
       >
         <span v-if="showingDuration && messageDurationLabel">{{ messageDurationLabel }}</span>
         <span v-else>{{ messageFinishedAt }}</span>
-      </span>
+      </button>
 
       <div
         v-if="referenceEntry?.available || hasSources || (referenceEntry?.error && !referenceEntry.loaded)"
@@ -357,10 +365,12 @@ async function rate(rating, event) {
     background: var(--gray-50);
     color: var(--gray-700);
     padding: 6px 8px;
+    border: 1px solid transparent;
     border-radius: 8px;
-    font-size: 13px;
+    font-family: inherit;
+    font-size: 12.5px;
     user-select: none;
-    transition: all 0.2s ease;
+    transition: background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease;
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -375,7 +385,17 @@ async function rate(rating, event) {
       &:active {
         background: var(--gray-200);
       }
+      &:focus-visible {
+        outline: 2px solid var(--main-500);
+        outline-offset: 2px;
+      }
     }
+  }
+
+  .copy-btn {
+    min-width: 28px;
+    height: 28px;
+    padding: 0 7px;
   }
 
   .tags {
@@ -413,10 +433,16 @@ async function rate(rating, event) {
     }
 
     .time-entry {
-      color: var(--gray-400);
+      padding: 3px 2px;
+      border: 0;
+      border-radius: 5px;
+      background: transparent;
+      font: inherit;
+      font-size: 12px;
+      color: var(--gray-500);
       font-variant-numeric: tabular-nums;
       user-select: none;
-      // 默认隐藏，悬浮 refs 行或所在 Run 分组时才显示
+      // 默认隐藏，悬浮或键盘聚焦 refs 行时显示
       opacity: 0;
       visibility: hidden;
       transition:
@@ -427,14 +453,20 @@ async function rate(rating, event) {
         cursor: pointer;
 
         &:hover {
-          color: var(--gray-700);
+          color: var(--main-700);
         }
+      }
+
+      &:focus-visible {
+        outline: 2px solid var(--main-500);
+        outline-offset: 2px;
       }
     }
   }
 
-  // 悬浮 refs 行时显示时间
-  &:hover .time-entry {
+  // 悬浮或键盘聚焦时显示时间
+  &:hover .time-entry,
+  &:focus-within .time-entry {
     opacity: 1;
     visibility: visible;
   }
@@ -449,4 +481,10 @@ async function rate(rating, event) {
 }
 .feedback-error { color: var(--color-error-500); margin: 0; }
 .feedback-status { font-size: 12px; }
+@media (hover: none) {
+  .refs .time-entry {
+    opacity: 1;
+    visibility: visible;
+  }
+}
 </style>

@@ -111,7 +111,7 @@ import { useInfoStore } from '@/modules/settings/model/info'
 import { healthApi } from '@/apis/system_api'
 import KnowledgeFlow from '@/modules/home/ui/KnowledgeFlow.vue'
 import HomeAgentPreview from '@/modules/home/ui/HomeAgentPreview.vue'
-import { QUICK_PROMPTS } from '@/modules/home/model/quickPrompts'
+import { QUICK_PROMPTS } from '@/modules/home'
 import { entryDraftHandoff } from '@/modules/session/model/thread_draft'
 import { useThemeStore } from '@/shared/model/theme'
 

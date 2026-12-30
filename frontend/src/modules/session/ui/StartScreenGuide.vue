@@ -93,7 +93,7 @@
 <script setup>
 import { computed } from 'vue'
 import { RouterLink } from 'vue-router'
-import { QUICK_PROMPTS } from '@/modules/home/model/quickPrompts'
+import { QUICK_PROMPTS } from '@/modules/home'
 import { formatSessionDate, getSessionTimestamp } from '../model/sessionDates'
 
 const props = defineProps({
@@ -154,6 +154,8 @@ function hideBrokenIcon(event) {
 
 <style lang="less" scoped>
 .start-guide {
+  container-type: inline-size;
+  container-name: start-guide;
   display: flex;
   flex-direction: column;
   gap: 10px;
@@ -472,7 +474,20 @@ function hideBrokenIcon(event) {
   text-align: center;
 }
 
-@media (max-width: 760px) {
+@container start-guide (max-width: 880px) {
+  .start-task {
+    gap: 8px;
+    padding: 9px;
+  }
+
+  .start-task-icon {
+    flex-basis: 26px;
+    width: 26px;
+    height: 26px;
+  }
+}
+
+@container start-guide (max-width: 760px) {
   .start-task-list {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
@@ -482,9 +497,13 @@ function hideBrokenIcon(event) {
   }
 }
 
-@media (max-width: 620px) {
+@container start-guide (max-width: 620px) {
   .start-guide-columns {
     grid-template-columns: minmax(0, 1fr);
+  }
+
+  .start-guide-hint {
+    display: none;
   }
 }
 
