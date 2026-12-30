@@ -197,16 +197,16 @@ const renameChat = () => {
   display: flex;
   align-items: center;
   width: 100%;
-  height: 36px;
-  margin-bottom: 3px;
+  height: 34px;
+  margin-bottom: 2px;
   overflow: hidden;
   border: 1px solid transparent;
-  border-radius: 10px;
+  border-radius: 8px;
   background: transparent;
   transition:
-    background-color 0.2s ease,
-    color 0.2s ease,
-    box-shadow 0.2s ease;
+    background-color 0.18s ease,
+    color 0.18s ease,
+    box-shadow 0.18s ease;
 
   &.nested {
     .session-select {
@@ -237,19 +237,13 @@ const renameChat = () => {
   }
 
   &.active {
-    border-color: color-mix(in srgb, var(--main-500) 13%, transparent);
-    background: linear-gradient(
-      92deg,
-      color-mix(in srgb, var(--main-500) 15%, var(--bg-sider)) 0%,
-      color-mix(in srgb, var(--main-500) 6%, var(--bg-sider)) 100%
-    );
-    box-shadow:
-      inset 3px 0 0 var(--main-600),
-      0 4px 12px -10px color-mix(in srgb, var(--main-700) 45%, transparent);
-    color: var(--main-800);
+    border-color: transparent;
+    background: var(--accent-soft, rgba(23, 108, 107, 0.1));
+    box-shadow: none;
+    color: var(--accent-strong, var(--main-800));
 
     .session-title {
-      font-weight: 600;
+      font-weight: 650;
     }
   }
 
@@ -413,7 +407,7 @@ const renameChat = () => {
 }
 
 .pinned-indicator {
-  color: var(--color-accent-gold);
+  color: var(--accent-2, var(--color-accent-gold));
 }
 
 @keyframes thread-status-spin {

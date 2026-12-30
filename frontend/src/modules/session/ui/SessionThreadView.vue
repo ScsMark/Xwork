@@ -246,6 +246,16 @@
           </div>
         </div>
 
+        <StartScreenGuide
+          v-if="showStartScreen"
+          :agents="agents || []"
+          :threads="chatThreads"
+          :current-agent-id="currentAgentId"
+          @select-prompt="applyStartPrompt"
+          @select-agent="selectStartAgent"
+          @select-thread="selectStartThread"
+        />
+
         <AttachmentTmpUploadModal
           v-model:open="attachmentUploadModalOpen"
           :initial-files="attachmentInitialFiles"
@@ -264,6 +274,7 @@
 <script setup>
 import { computed, nextTick, onDeactivated, onUnmounted, provide, reactive, ref, watch } from 'vue'
 import { message } from 'ant-design-vue'
+import { useRouter } from 'vue-router'
 import { ArrowUpFromLine, CornerDownRight, Play, Trash2, X } from '@lucide/vue'
 import { storeToRefs } from 'pinia'
 import { agentApi, threadApi } from '@/apis'
@@ -306,6 +317,7 @@ import AttachmentTmpUploadModal from './AttachmentTmpUploadModal.vue'
 import HumanApprovalModal from './HumanApprovalModal.vue'
 import ToolApprovalModeSelector from './ToolApprovalModeSelector.vue'
 import ThreadTimeline from './ThreadTimeline.vue'
+import StartScreenGuide from './StartScreenGuide.vue'
 
 const props = defineProps({
   initialThreadId: { type: String, default: '' },
@@ -326,13 +338,14 @@ const emit = defineEmits([
   'terminal',
   'artifact-saved'
 ])
+const router = useRouter()
 const agentStore = useAgentStore()
 const chatThreadsStore = useChatThreadsStore()
 const configStore = useConfigStore()
 const userStore = useUserStore()
 const authToken = () => userStore.token
 const { agents, selectedAgentId, agentDetails, availableKnowledgeBases } = storeToRefs(agentStore)
-const { threadCreationInFlight } = storeToRefs(chatThreadsStore)
+const { threads: chatThreads, threadCreationInFlight } = storeToRefs(chatThreadsStore)
 const currentChatId = ref(props.initialThreadId || null)
 const creatingDraft = computed(() => props.isNewSession && threadCreationInFlight.value)
 const showStartScreen = computed(
@@ -367,6 +380,27 @@ const agentInputAreaRef = ref(null)
 function appendEntryDraft(text) {
   userInput.value = [userInput.value, text].filter(Boolean).join('\n\n')
   nextTick(() => agentInputAreaRef.value?.focus())
+}
+
+/** 空态快捷任务只填入输入框，保留用户修改与发送前的确认空间。 */
+function applyStartPrompt(text) {
+  if (!text) return
+  userInput.value = text
+  nextTick(() => agentInputAreaRef.value?.focus())
+}
+
+function selectStartAgent(agentId) {
+  if (!agentId || threadCreationInFlight.value) return
+  if (agentId === currentAgentId.value) {
+    agentInputAreaRef.value?.focus()
+    return
+  }
+  router.push({ name: 'AgentComp', query: { agent_id: agentId } })
+}
+
+function selectStartThread(threadId) {
+  if (!threadId || threadCreationInFlight.value) return
+  router.push({ name: 'AgentCompWithThreadId', params: { thread_id: threadId } })
 }
 
 /** 按钮作为独立的用户消息发送，不消费编辑器草稿与附件。 */
@@ -1220,16 +1254,16 @@ watch(currentChatId, (threadId, oldThreadId) => {
 @import '@/modules/session/ui/composerStyles.less';
 
 .chat-greeting-input {
-  padding: 10px 0;
+  padding: 4px 0;
   text-align: center;
-  margin-bottom: calc(6 * var(--vh));
+  margin-bottom: calc(2.4 * var(--vh));
 
   h1 {
     font-family: var(--font-display);
-    font-size: 2rem;
+    font-size: clamp(1.5rem, 3.2cqi, 2rem);
     font-weight: 700;
     letter-spacing: 0.005em;
-    line-height: 1.3;
+    line-height: 1.28;
     color: var(--ink-1, var(--gray-1000));
     margin: 0;
     text-wrap: balance;
@@ -1522,16 +1556,24 @@ watch(currentChatId, (threadId, oldThreadId) => {
 
   &.start-screen {
     position: absolute;
-    top: 45%;
+    top: 50%;
     left: 50%;
     transform: translate(-50%, -50%);
     bottom: auto;
-    max-width: 800px;
-    width: 90%;
+    max-width: 860px;
+    width: min(92%, 860px);
+    max-height: calc(100dvh / var(--ui-scale, 1) - 24px);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-width: thin;
     background: transparent;
-    padding: 0;
+    padding: 8px 6px 16px;
     border-top: none;
     z-index: 100; /* Ensure it's above other elements */
+
+    .message-input-wrapper {
+      max-width: 100%;
+    }
 
     &::before {
       content: '';

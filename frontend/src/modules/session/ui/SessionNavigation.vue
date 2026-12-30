@@ -58,6 +58,10 @@ const panelActionLabel = computed(() => {
   if (!props.canPin) return '关闭对话列表'
   return props.docked ? '收起对话侧栏' : '固定对话侧栏'
 })
+const searchShortcutLabel = computed(() => {
+  if (typeof navigator === 'undefined') return 'Ctrl K'
+  return /Mac|iPhone|iPad/i.test(navigator.platform || navigator.userAgent) ? '⌘K' : 'Ctrl K'
+})
 
 /** 侧栏与搜索只列顶层且未归档的会话；归档会话仍可经 URL 打开。 */
 const visibleThreads = computed(() =>
@@ -373,17 +377,6 @@ const handleDeleteProject = async (projectId) => {
           </router-link>
           <div class="session-panel-actions">
             <button
-              ref="sessionSearchButton"
-              type="button"
-              class="lucide-icon-btn"
-              :class="{ active: sessionSearchOpen }"
-              aria-label="搜索"
-              title="搜索"
-              @click="openSessionSearch"
-            >
-              <Search :size="17" aria-hidden="true" />
-            </button>
-            <button
               type="button"
               class="lucide-icon-btn"
               :aria-label="panelActionLabel"
@@ -394,6 +387,21 @@ const handleDeleteProject = async (projectId) => {
               <X v-else :size="17" aria-hidden="true" />
             </button>
           </div>
+        </div>
+        <div v-if="panel" class="session-panel-search">
+          <button
+            ref="sessionSearchButton"
+            type="button"
+            class="session-search-trigger"
+            aria-label="搜索对话与文件"
+            aria-keyshortcuts="Meta+K Control+K"
+            :title="`搜索对话与文件 (${searchShortcutLabel})`"
+            @click="openSessionSearch"
+          >
+            <Search :size="15" aria-hidden="true" />
+            <span class="session-search-text">搜索对话与文件</span>
+            <kbd class="session-search-shortcut" aria-hidden="true">{{ searchShortcutLabel }}</kbd>
+          </button>
         </div>
         <div v-if="panel" class="session-panel-nav">
           <RouterLink
@@ -597,7 +605,64 @@ const handleDeleteProject = async (projectId) => {
 }
 .session-panel-nav {
   flex-shrink: 0;
-  padding: 12px 10px 8px;
+  padding: 10px 10px 6px;
+}
+.session-panel-search {
+  flex-shrink: 0;
+  padding: 2px 10px 0;
+}
+.session-search-trigger {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  width: 100%;
+  height: 34px;
+  padding: 0 8px 0 10px;
+  border: 1px solid var(--border, var(--border-surface));
+  border-radius: 8px;
+  background: var(--surface-glass, rgba(255, 255, 255, 0.68));
+  color: var(--ink-3, var(--gray-600));
+  cursor: pointer;
+  transition:
+    background-color 0.18s ease,
+    border-color 0.18s ease,
+    color 0.18s ease,
+    box-shadow 0.18s ease;
+
+  &:hover {
+    border-color: var(--border-surface-hover);
+    background: var(--gray-0);
+    color: var(--ink-2, var(--gray-700));
+    box-shadow: 0 4px 12px -8px rgba(15, 35, 34, 0.24);
+  }
+
+  &:focus-visible {
+    outline: none;
+    border-color: var(--accent, var(--main-700));
+    box-shadow: 0 0 0 3px var(--color-focus-ring);
+  }
+}
+.session-search-text {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  font-size: 12.5px;
+  line-height: 1;
+  text-align: left;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.session-search-shortcut {
+  flex-shrink: 0;
+  padding: 2px 5px;
+  border: 1px solid var(--border, var(--border-surface));
+  border-radius: 5px;
+  background: var(--panel-2, var(--gray-50));
+  color: var(--ink-3, var(--gray-500));
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 550;
+  line-height: 1.2;
 }
 .session-panel-new-chat {
   display: flex;

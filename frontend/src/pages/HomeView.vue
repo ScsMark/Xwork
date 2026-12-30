@@ -103,18 +103,15 @@ import { useRouter } from 'vue-router'
 import {
   ArrowUp,
   ChevronDown,
-  FileText,
-  ListChecks,
   Monitor,
   Moon,
-  Search,
-  Sun,
-  WandSparkles
+  Sun
 } from '@lucide/vue'
 import { useInfoStore } from '@/modules/settings/model/info'
 import { healthApi } from '@/apis/system_api'
 import KnowledgeFlow from '@/modules/home/ui/KnowledgeFlow.vue'
 import HomeAgentPreview from '@/modules/home/ui/HomeAgentPreview.vue'
+import { QUICK_PROMPTS } from '@/modules/home/model/quickPrompts'
 import { entryDraftHandoff } from '@/modules/session/model/thread_draft'
 import { useThemeStore } from '@/shared/model/theme'
 
@@ -127,28 +124,7 @@ const prompt = ref('')
 const promptRef = ref(null)
 const openingChat = ref(false)
 const inputFocused = ref(false)
-const quickPrompts = [
-  {
-    label: '梳理本周进展',
-    prompt: '帮我梳理本周的工作进展，提炼关键成果和待跟进事项。',
-    icon: ListChecks
-  },
-  {
-    label: '总结长文档',
-    prompt: '帮我总结这份文档的核心结论和关键数据，输出结构化要点。',
-    icon: FileText
-  },
-  {
-    label: '查知识库资料',
-    prompt: '帮我从知识库中查找相关制度与资料，并标注依据。',
-    icon: Search
-  },
-  {
-    label: '拆解项目计划',
-    prompt: '帮我把这个目标拆解成可执行的项目计划和里程碑。',
-    icon: WandSparkles
-  }
-]
+const quickPrompts = QUICK_PROMPTS
 /** 将示例任务填入输入框，并保持焦点便于直接修改。 */
 function applyQuickPrompt(item) {
   prompt.value = item.prompt

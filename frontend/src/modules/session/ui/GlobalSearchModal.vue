@@ -131,7 +131,7 @@
                     </span>
                   </span>
                   <span class="result-date">{{
-                    formatResultDate(item.latest_match_at || new Date(item.session.last_active_at * 1000).toISOString())
+                    formatResultDate(item.latest_match_at || threadIsoTime(item.session))
                   }}</span>
                 </button>
                 <div v-if="isLoadingMore" class="global-search-loading-more">加载中...</div>
@@ -186,6 +186,7 @@ import { File, MessageCircle, MessageCirclePlus, X } from '@lucide/vue'
 import { threadApi } from '@/apis'
 import dayjs, { parseToShanghai } from '@/shared/lib/time'
 import FileTypeIcon from '@/shared/ui/FileTypeIcon.vue'
+import { getSessionTimestamp } from '../model/sessionDates'
 
 const SESSION_SEARCH_LIMIT = 20
 const RECENT_LIMIT = 30
@@ -289,16 +290,19 @@ const fileEmptyMessage = computed(() => {
   return props.fileScopeHint ? `${text}。${props.fileScopeHint}` : text
 })
 
+const threadTimestamp = (thread) => {
+  const timestamp = getSessionTimestamp(thread)
+  return Number.isFinite(timestamp) ? timestamp : Number.NEGATIVE_INFINITY
+}
+
+const threadIsoTime = (thread) => {
+  const timestamp = threadTimestamp(thread)
+  return Number.isFinite(timestamp) ? new Date(timestamp).toISOString() : ''
+}
+
 const sortedRecentThreads = computed(() => {
   return [...props.recentThreads]
-    .sort((a, b) => {
-      const first = parseToShanghai(new Date(a.last_active_at * 1000).toISOString())
-      const second = parseToShanghai(new Date(b.last_active_at * 1000).toISOString())
-      if (!first && !second) return 0
-      if (!first) return 1
-      if (!second) return -1
-      return second.valueOf() - first.valueOf()
-    })
+    .sort((a, b) => threadTimestamp(b) - threadTimestamp(a))
     .slice(0, RECENT_LIMIT)
 })
 
@@ -488,7 +492,7 @@ const searchFiles = async (query) => {
 }
 
 const getRecentGroupLabel = (thread) => {
-  const parsed = parseToShanghai(new Date(thread.last_active_at * 1000).toISOString())
+  const parsed = parseToShanghai(threadIsoTime(thread))
   if (!parsed) return '更早'
   const diffDays = dayjs().startOf('day').diff(parsed.startOf('day'), 'day')
   if (diffDays <= 7) return '前 7 天'

@@ -207,16 +207,39 @@
                 <button type="button" @click="$emit('retry-chats')">重试</button>
               </div>
               <template v-else>
-                <SessionNavItem
-                  v-for="chat in otherSessions"
-                  :key="chat.id"
-                  :chat="chat"
-                  :current-chat-id="currentChatId"
-                  @select-chat="$emit('select-chat', $event)"
-                  @archive-chat="$emit('archive-chat', $event)"
-                  @rename-chat="$emit('rename-chat', $event)"
-                  @toggle-pin="$emit('toggle-pin', $event)"
-                />
+                <div v-if="pinnedSessions.length" class="session-subgroup">
+                  <div class="history-subtitle">
+                    <Pin :size="11" aria-hidden="true" />
+                    置顶
+                  </div>
+                  <SessionNavItem
+                    v-for="chat in pinnedSessions"
+                    :key="chat.id"
+                    :chat="chat"
+                    :current-chat-id="currentChatId"
+                    @select-chat="$emit('select-chat', $event)"
+                    @archive-chat="$emit('archive-chat', $event)"
+                    @rename-chat="$emit('rename-chat', $event)"
+                    @toggle-pin="$emit('toggle-pin', $event)"
+                  />
+                </div>
+                <div
+                  v-for="group in recentDateGroups"
+                  :key="group.key"
+                  class="session-subgroup"
+                >
+                  <div v-if="group.label" class="history-subtitle">{{ group.label }}</div>
+                  <SessionNavItem
+                    v-for="chat in group.items"
+                    :key="chat.id"
+                    :chat="chat"
+                    :current-chat-id="currentChatId"
+                    @select-chat="$emit('select-chat', $event)"
+                    @archive-chat="$emit('archive-chat', $event)"
+                    @rename-chat="$emit('rename-chat', $event)"
+                    @toggle-pin="$emit('toggle-pin', $event)"
+                  />
+                </div>
                 <div v-if="!otherSessions.length && !hasMoreChats" class="list-state">
                   暂无对话历史
                 </div>
@@ -258,6 +281,7 @@ import {
   FolderClosed,
   FolderOpen,
   MoreVertical,
+  Pin,
   Plus,
   RefreshCw,
   SquarePen,
@@ -265,6 +289,7 @@ import {
 } from '@lucide/vue'
 import SessionNavItem from '@/modules/session/ui/SessionNavItem.vue'
 import { SESSION_ACTIVITY_LABELS } from '@/modules/session/model/sessionActivity'
+import { groupSessionsByDate } from '@/modules/session/model/sessionDates'
 import CollapseTransition from '@/shared/ui/CollapseTransition.vue'
 import { buildProjectSessionGroups } from '@/modules/projects'
 
@@ -329,6 +354,10 @@ const projectGroups = computed(() =>
   })
 )
 const otherSessions = computed(() => groupedNavigation.value.otherSessions)
+const pinnedSessions = computed(() => otherSessions.value.filter((chat) => chat.yuxi.is_pinned))
+const recentDateGroups = computed(() =>
+  groupSessionsByDate(otherSessions.value.filter((chat) => !chat.yuxi.is_pinned))
+)
 const currentChatGroup = computed(() =>
   groupedNavigation.value.groups.find((group) =>
     group.sessions.some((chat) => chat.id === props.currentChatId)
@@ -507,6 +536,26 @@ const confirmDeleteProject = (project) => {
     transform 0.2s ease;
   &.collapsed {
     transform: rotate(-90deg);
+  }
+}
+.session-subgroup + .session-subgroup {
+  margin-top: 6px;
+}
+.history-subtitle {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 8px 10px 4px;
+  color: var(--ink-3, var(--gray-500));
+  font-size: 10.5px;
+  font-weight: 650;
+  letter-spacing: 0.08em;
+  line-height: 1.4;
+  user-select: none;
+
+  svg {
+    color: var(--accent-2, var(--second-500));
+    opacity: 0.85;
   }
 }
 .session-list {

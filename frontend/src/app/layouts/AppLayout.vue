@@ -103,7 +103,24 @@ const getRemoteKnowledgeBase = async () => {
   }
 }
 
+const searchShortcutLabel = computed(() => {
+  if (typeof navigator === 'undefined') return 'Ctrl K'
+  return /Mac|iPhone|iPad/i.test(navigator.platform || navigator.userAgent) ? '⌘K' : 'Ctrl K'
+})
+
 const handleGlobalKeydown = (e) => {
+  // Ctrl/⌘ + K：任意页面唤起全局搜索，和侧栏搜索入口保持一致。
+  if (
+    (e.ctrlKey || e.metaKey) &&
+    !e.altKey &&
+    !e.shiftKey &&
+    e.key.toLowerCase() === 'k'
+  ) {
+    if (!userStore.isLoggedIn) return
+    e.preventDefault()
+    normalNavigationRef.value?.openSessionSearch?.()
+    return
+  }
   // Ctrl+Shift+D or Cmd+Shift+D: Toggle Debug Modal for SuperAdmin
   if ((e.ctrlKey || e.metaKey) && e.shiftKey && (e.key === 'D' || e.key === 'd')) {
     if (userStore.isSuperAdmin) {
@@ -345,7 +362,9 @@ provide('settingsModal', {
             type="button"
             class="sidebar-header-action"
             :class="{ active: normalNavigationRef?.sessionSearchOpen }"
-            aria-label="搜索"
+            :aria-label="`搜索对话与文件 (${searchShortcutLabel})`"
+            aria-keyshortcuts="Meta+K Control+K"
+            :title="`搜索对话与文件 (${searchShortcutLabel})`"
             @click="normalNavigationRef?.openSessionSearch()"
           >
             <Search size="17" />
