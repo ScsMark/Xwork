@@ -525,7 +525,7 @@ defineExpose({ generateSampleQuestions, clearQuestions })
   &:hover {
     background-color: var(--main-bright);
     border-color: var(--main-bright);
-    box-shadow: 0 4px 8px rgba(23, 108, 107, 0.25);
+    box-shadow: 0 4px 8px rgba(var(--accent-rgb), 0.25);
     transform: translateY(-1px);
   }
 

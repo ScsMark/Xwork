@@ -440,8 +440,8 @@ onUnmounted(cleanup)
 }
 .time-ranges button.active,
 .call-views button.active {
-  background: var(--main-600);
-  color: var(--gray-0);
+  background: var(--main-color);
+  color: var(--color-on-primary);
 }
 .time-ranges button:focus-visible,
 .call-views button:focus-visible,

@@ -20,7 +20,7 @@
 
 /* Chart Area Gradient - 图表区域渐变 */
 .chart-area-gradient-primary {
-  background: linear-gradient(180deg, rgba(57, 150, 174, 0.3) 0%, rgba(57, 150, 174, 0.05) 100%);
+  background: linear-gradient(180deg, rgba(var(--accent-rgb), 0.3) 0%, rgba(var(--accent-rgb), 0.05) 100%);
 }
 
 .chart-area-gradient-success {
@@ -37,7 +37,7 @@
 
 /* Chart Shadow Effects - 图表阴影效果 */
 .chart-shadow-primary {
-  box-shadow: 0 4px 12px rgba(57, 150, 174, 0.15);
+  box-shadow: 0 4px 12px rgba(var(--accent-rgb), 0.15);
 }
 
 .chart-shadow-success {

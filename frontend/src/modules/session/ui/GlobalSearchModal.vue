@@ -995,7 +995,7 @@ onUnmounted(() => {
   height: 46px;
   margin-bottom: 3px;
   border-radius: 14px;
-  background: var(--accent-soft, rgba(23, 108, 107, 0.09));
+  background: var(--accent-soft, rgba(var(--accent-rgb), 0.09));
   color: var(--main-600);
 }
 

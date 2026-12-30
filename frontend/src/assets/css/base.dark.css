@@ -19,6 +19,9 @@
   --accent-soft: rgba(108, 199, 189, 0.13);
   --on-accent: #082321;
   --glow: rgba(108, 199, 189, 0.24);
+  --accent-rgb: 108, 199, 189;
+  --shadow-ink-rgb: 3, 15, 14;
+  --btn-inset-highlight: rgba(255, 255, 255, 0.05);
   --world-1: #071d1c;
   --world-2: #0d3534;
   --world-3: #114845;

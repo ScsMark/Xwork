@@ -1405,9 +1405,9 @@ defineExpose({
   border-radius: 24px;
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.9),
-    0 1px 2px rgba(15, 35, 34, 0.06),
-    0 16px 38px -12px rgba(15, 35, 34, 0.16),
-    0 38px 78px -44px rgba(23, 108, 107, 0.26);
+    0 1px 2px rgba(var(--shadow-ink-rgb), 0.06),
+    0 16px 38px -12px rgba(var(--shadow-ink-rgb), 0.16),
+    0 38px 78px -44px rgba(var(--accent-rgb), 0.26);
   transition:
     border-color 0.2s ease,
     box-shadow 0.2s ease,
@@ -1425,9 +1425,9 @@ defineExpose({
     border-color: color-mix(in srgb, var(--main-500) 30%, var(--border-surface));
     box-shadow:
       inset 0 1px 0 rgba(255, 255, 255, 0.92),
-      0 1px 2px rgba(15, 35, 34, 0.06),
-      0 18px 42px -12px rgba(15, 35, 34, 0.18),
-      0 42px 84px -44px rgba(23, 108, 107, 0.3);
+      0 1px 2px rgba(var(--shadow-ink-rgb), 0.06),
+      0 18px 42px -12px rgba(var(--shadow-ink-rgb), 0.18),
+      0 42px 84px -44px rgba(var(--accent-rgb), 0.3);
   }
 
   &:focus-within:not(.dragging-files) {
@@ -1435,8 +1435,8 @@ defineExpose({
     box-shadow:
       inset 0 1px 0 rgba(255, 255, 255, 0.94),
       0 0 0 5px var(--color-focus-ring),
-      0 20px 46px -12px rgba(15, 35, 34, 0.2),
-      0 44px 88px -44px rgba(23, 108, 107, 0.34);
+      0 20px 46px -12px rgba(var(--shadow-ink-rgb), 0.2),
+      0 44px 88px -44px rgba(var(--accent-rgb), 0.34);
   }
 
   /* Default: Multi-line layout with top/bottom slots */
@@ -1568,7 +1568,7 @@ defineExpose({
   transition: all 0.2s ease;
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.24),
-    0 6px 16px -2px rgba(23, 108, 107, 0.34);
+    0 6px 16px -2px rgba(var(--accent-rgb), 0.34);
   color: #ffffff;
   padding: 0;
   display: flex;
@@ -1580,13 +1580,13 @@ defineExpose({
     background: var(--gradient-primary-hover);
     box-shadow:
       inset 0 1px 0 rgba(255, 255, 255, 0.26),
-      0 6px 16px rgba(23, 108, 107, 0.28);
+      0 6px 16px rgba(var(--accent-rgb), 0.28);
     color: #ffffff;
     transform: translateY(-1px);
   }
 
   &:active:not(:disabled) {
-    box-shadow: 0 2px 6px rgba(23, 108, 107, 0.2);
+    box-shadow: 0 2px 6px rgba(var(--accent-rgb), 0.2);
     transform: translateY(0);
   }
 
@@ -1633,7 +1633,7 @@ defineExpose({
   color: #ffffff;
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.2),
-    0 4px 12px rgba(23, 108, 107, 0.26);
+    0 4px 12px rgba(var(--accent-rgb), 0.26);
 }
 
 :global(:root.dark .send-button.ant-btn-icon-only:hover:not(:disabled)) {
@@ -1641,12 +1641,12 @@ defineExpose({
   color: #ffffff;
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.26),
-    0 6px 16px rgba(23, 108, 107, 0.32);
+    0 6px 16px rgba(var(--accent-rgb), 0.32);
 }
 
 :global(:root.dark .send-button.ant-btn-icon-only:active:not(:disabled)) {
   background: var(--gradient-primary-hover);
-  box-shadow: 0 2px 6px rgba(23, 108, 107, 0.22);
+  box-shadow: 0 2px 6px rgba(var(--accent-rgb), 0.22);
 }
 
 :global(:root.dark .send-button.ant-btn-icon-only:focus-visible) {

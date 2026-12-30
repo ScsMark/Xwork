@@ -1275,12 +1275,12 @@ const formattedToolArgs = computed(() => formatToolApprovalArgs(activeToolReques
 }
 
 .btn-approve {
-  background: var(--main-color);
-  color: var(--gray-0);
+  background: var(--gradient-primary);
+  color: var(--color-on-primary, #ffffff);
 }
 
 .btn-approve:hover:not(:disabled) {
-  background: var(--main-700);
+  background: var(--gradient-primary-hover);
 }
 
 .approval-processing {

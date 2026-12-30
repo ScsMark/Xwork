@@ -9,7 +9,7 @@ body {
   line-height: 1.55;
   color: var(--ink-2);
   background:
-    radial-gradient(circle at 12% -8%, rgba(23, 108, 107, 0.08), transparent 34%),
+    radial-gradient(circle at 12% -8%, rgba(var(--accent-rgb), 0.08), transparent 34%),
     linear-gradient(180deg, var(--page-top) 0%, var(--page-mid) 46%, var(--page-bottom) 100%);
   background-attachment: fixed;
 }
@@ -28,7 +28,7 @@ h3,
 }
 
 ::selection {
-  background: rgba(23, 108, 107, 0.22);
+  background: rgba(var(--accent-rgb), 0.22);
 }
 
 /* ---------- 按钮 ---------- */
@@ -62,16 +62,16 @@ h3,
   color: #ffffff !important;
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.16),
-    0 1px 2px rgba(10, 30, 29, 0.16),
-    0 10px 20px -10px rgba(15, 84, 83, 0.55) !important;
+    0 1px 2px rgba(var(--shadow-ink-rgb), 0.16),
+    0 10px 20px -10px rgba(var(--accent-rgb), 0.55) !important;
 }
 
 .ant-btn-primary:not(.ant-btn-dangerous):not(:disabled):not(.ant-btn-disabled):hover {
   background: var(--gradient-primary-hover) !important;
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.2),
-    0 2px 4px rgba(10, 30, 29, 0.16),
-    0 14px 24px -10px rgba(15, 84, 83, 0.6) !important;
+    0 2px 4px rgba(var(--shadow-ink-rgb), 0.16),
+    0 14px 24px -10px rgba(var(--accent-rgb), 0.6) !important;
   transform: translateY(-1px);
 }
 
@@ -79,7 +79,7 @@ h3,
   transform: translateY(0);
   box-shadow:
     inset 0 1px 2px rgba(0, 0, 0, 0.14),
-    0 2px 6px rgba(15, 84, 83, 0.2) !important;
+    0 2px 6px rgba(var(--accent-rgb), 0.2) !important;
 }
 
 .ant-btn:focus-visible {
@@ -242,8 +242,8 @@ html {
   border-color: var(--border-surface);
   background: linear-gradient(180deg, var(--gray-0) 0%, var(--gray-10) 100%);
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.8),
-    0 1px 2px rgba(15, 35, 34, 0.04);
+    inset 0 1px 0 var(--btn-inset-highlight),
+    0 1px 2px rgba(var(--shadow-ink-rgb), 0.04);
 }
 
 .ant-btn-default:not(.ant-btn-dangerous):not(:disabled):not(.ant-btn-disabled):hover {
@@ -252,7 +252,7 @@ html {
   color: var(--main-700);
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.86),
-    0 5px 12px -7px rgba(15, 35, 34, 0.22);
+    0 5px 12px -7px rgba(var(--shadow-ink-rgb), 0.22);
 }
 
 .ant-btn-default:not(.ant-btn-dangerous):not(:disabled):not(.ant-btn-disabled):active {
@@ -295,7 +295,7 @@ html {
 
 :root:not(.dark) .ant-segmented .ant-segmented-item-selected {
   background: var(--gray-0);
-  box-shadow: 0 1px 2px rgba(15, 35, 34, 0.08);
+  box-shadow: 0 1px 2px rgba(var(--shadow-ink-rgb), 0.08);
 }
 
 .ant-alert {
@@ -335,7 +335,7 @@ html {
 .ant-picker,
 .ant-select-single:not(.ant-select-customize-input) .ant-select-selector,
 .ant-select-multiple .ant-select-selector {
-  box-shadow: inset 0 1px 2px rgba(15, 35, 34, 0.025);
+  box-shadow: inset 0 1px 2px rgba(var(--shadow-ink-rgb), 0.025);
 }
 
 .ant-input:focus,
@@ -347,13 +347,13 @@ html {
 .ant-select-focused:not(.ant-select-disabled):not(.ant-select-customize-input) .ant-select-selector {
   box-shadow:
     0 0 0 4px var(--color-focus-ring),
-    inset 0 1px 2px rgba(15, 35, 34, 0.03) !important;
+    inset 0 1px 2px rgba(var(--shadow-ink-rgb), 0.03) !important;
 }
 
 /* ---------- 深浅主题细分 ---------- */
 :root.dark body {
   background:
-    radial-gradient(circle at 12% -8%, rgba(108, 199, 189, 0.08), transparent 34%),
+    radial-gradient(circle at 12% -8%, rgba(var(--accent-rgb), 0.1), transparent 34%),
     linear-gradient(180deg, var(--page-top) 0%, var(--page-mid) 50%, var(--page-bottom) 100%);
 }
 

@@ -225,8 +225,8 @@ function hideBrokenIcon(event) {
     border-color: color-mix(in srgb, var(--accent, var(--main-600)) 32%, var(--border-surface));
     background: var(--gray-0);
     box-shadow:
-      0 2px 4px rgba(15, 35, 34, 0.05),
-      0 12px 24px -14px rgba(15, 35, 34, 0.34);
+      0 2px 4px rgba(var(--shadow-ink-rgb), 0.05),
+      0 12px 24px -14px rgba(var(--shadow-ink-rgb), 0.34);
     transform: translateY(-1px);
   }
 
@@ -245,7 +245,7 @@ function hideBrokenIcon(event) {
   width: 28px;
   height: 28px;
   border-radius: 8px;
-  background: var(--accent-soft, rgba(23, 108, 107, 0.1));
+  background: var(--accent-soft, rgba(var(--accent-rgb), 0.1));
   color: var(--accent-strong, var(--main-700));
 }
 
@@ -342,7 +342,7 @@ function hideBrokenIcon(event) {
     color 0.16s ease;
 
   &:hover {
-    background: var(--accent-soft, rgba(23, 108, 107, 0.08));
+    background: var(--accent-soft, rgba(var(--accent-rgb), 0.08));
     color: var(--ink-1, var(--gray-1000));
   }
 
@@ -367,8 +367,8 @@ function hideBrokenIcon(event) {
   height: 26px;
   overflow: hidden;
   border-radius: 8px;
-  background: linear-gradient(145deg, var(--world-3, #17605b), var(--world-1, #0d3534));
-  color: var(--mint, #a9e5d8);
+  background: linear-gradient(145deg, var(--world-3, #3c78a8), var(--world-1, #135a59));
+  color: var(--mint, #c7d2fe);
   font-size: 11px;
   font-weight: 700;
 
@@ -412,7 +412,7 @@ function hideBrokenIcon(event) {
   flex-shrink: 0;
   padding: 1px 6px;
   border-radius: 999px;
-  background: var(--accent-soft, rgba(23, 108, 107, 0.1));
+  background: var(--accent-soft, rgba(var(--accent-rgb), 0.1));
   color: var(--accent-strong, var(--main-700));
   font-size: 10px;
   font-weight: 650;
@@ -447,7 +447,7 @@ function hideBrokenIcon(event) {
   flex-shrink: 0;
   padding: 1px 6px;
   border-radius: 999px;
-  background: var(--accent-soft, rgba(23, 108, 107, 0.1));
+  background: var(--accent-soft, rgba(var(--accent-rgb), 0.1));
   color: var(--accent-strong, var(--main-700));
   font-size: 10px;
   font-weight: 650;

@@ -172,7 +172,7 @@ function emitChange(item) {
   &.active {
     color: var(--ink-1, var(--main-800));
     background: var(--gray-0);
-    box-shadow: 0 1px 2px rgba(15, 35, 34, 0.08);
+    box-shadow: 0 1px 2px rgba(var(--shadow-ink-rgb), 0.08);
     font-weight: 650;
   }
 }

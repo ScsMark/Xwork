@@ -593,7 +593,7 @@ div.header,
     background:
       radial-gradient(
         ellipse 92% 82% at 16% 0%,
-        rgba(23, 108, 107, 0.14),
+        rgba(var(--accent-rgb), 0.14),
         transparent 72%
       );
     pointer-events: none;
@@ -687,8 +687,8 @@ div.header,
     border-radius: 9px;
     object-fit: contain;
     box-shadow:
-      0 1px 2px rgba(15, 35, 34, 0.16),
-      0 6px 14px -4px rgba(23, 108, 107, 0.28);
+      0 1px 2px rgba(var(--shadow-ink-rgb), 0.16),
+      0 6px 14px -4px rgba(var(--accent-rgb), 0.28);
   }
 
   .brand-name {
@@ -799,12 +799,12 @@ div.header,
       margin: 2px 2px 14px;
       border-color: transparent;
       border-radius: 8px;
-      background: var(--accent, var(--main-700));
-      color: var(--on-accent, #ffffff);
+      background: var(--gradient-primary);
+      color: var(--color-on-primary, #ffffff);
       font-weight: 650;
       box-shadow:
-        0 1px 2px rgba(10, 30, 29, 0.16),
-        0 10px 20px -10px rgba(15, 84, 83, 0.55);
+        0 1px 2px rgba(var(--shadow-ink-rgb), 0.16),
+        0 10px 20px -10px rgba(var(--accent-rgb), 0.55);
 
       .icon {
         color: currentColor;
@@ -812,11 +812,11 @@ div.header,
 
       &:hover {
         border-color: transparent;
-        background: var(--accent-strong, var(--main-800));
-        color: var(--on-accent, #ffffff);
+        background: var(--gradient-primary-hover);
+        color: var(--color-on-primary, #ffffff);
         box-shadow:
-          0 2px 4px rgba(10, 30, 29, 0.16),
-          0 14px 24px -10px rgba(15, 84, 83, 0.6);
+          0 2px 4px rgba(var(--shadow-ink-rgb), 0.16),
+          0 14px 24px -10px rgba(var(--accent-rgb), 0.6);
         transform: translateY(-1px);
       }
 
@@ -841,7 +841,7 @@ div.header,
 
     &.active {
       border-color: transparent;
-      background: var(--accent-soft, rgba(23, 108, 107, 0.1));
+      background: var(--accent-soft, rgba(var(--accent-rgb), 0.1));
       box-shadow: none;
       font-weight: 650;
       color: var(--accent-strong, var(--main-800));
@@ -892,7 +892,7 @@ div.header,
         border-color: var(--border-surface);
         border-radius: 8px;
         background: color-mix(in srgb, var(--gray-0) 62%, transparent);
-        box-shadow: 0 4px 12px -8px rgba(15, 35, 34, 0.28);
+        box-shadow: 0 4px 12px -8px rgba(var(--shadow-ink-rgb), 0.28);
       }
 
       :deep(.user-info-component) {
@@ -1047,7 +1047,7 @@ div.header,
       padding: 0 @sidebar-collapsed-icon-padding-x;
 
       &.active {
-        background: var(--accent-soft, rgba(23, 108, 107, 0.1));
+        background: var(--accent-soft, rgba(var(--accent-rgb), 0.1));
         border-color: transparent;
         box-shadow: none;
 

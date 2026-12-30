@@ -238,7 +238,7 @@ const renameChat = () => {
 
   &.active {
     border-color: transparent;
-    background: var(--accent-soft, rgba(23, 108, 107, 0.1));
+    background: var(--accent-soft, rgba(var(--accent-rgb), 0.1));
     box-shadow: none;
     color: var(--accent-strong, var(--main-800));
 

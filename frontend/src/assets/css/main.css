@@ -10,6 +10,7 @@
 @import './management-controls.less';
 @import './settings.less';
 @import './workbench.css';
+@import './palettes.css';
 
 :root {
   --header-height: 45px;

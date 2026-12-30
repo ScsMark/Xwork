@@ -799,6 +799,7 @@ const showCopiedFeedback = (btn, label = '已复制') => {
 
   &.is-dark pre.shiki {
     border-color: var(--gray-200);
+    background: var(--gray-25) !important;
   }
 
   .markdown-code-block {

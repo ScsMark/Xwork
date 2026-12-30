@@ -699,8 +699,8 @@ onUnmounted(() => {
   flex-direction: column;
   background-color: var(--bg-page);
   background-image:
-    radial-gradient(circle at 12% -8%, rgba(23, 108, 107, 0.08), transparent 34%),
-    radial-gradient(ellipse 42% 38% at 94% 94%, rgba(196, 99, 63, 0.055), transparent 70%);
+    radial-gradient(circle at 12% -8%, rgba(var(--accent-rgb), 0.08), transparent 34%),
+    radial-gradient(ellipse 42% 38% at 94% 94%, rgba(200, 90, 42, 0.06), transparent 70%);
   background-size: auto, auto;
 
   &.has-alert {
@@ -760,7 +760,7 @@ onUnmounted(() => {
   width: auto;
   object-fit: contain;
   border-radius: 8px;
-  filter: drop-shadow(0 6px 12px rgba(15, 84, 83, 0.22));
+  filter: drop-shadow(0 6px 12px rgba(var(--accent-rgb), 0.22));
 }
 
 .top-logo {
@@ -831,8 +831,8 @@ onUnmounted(() => {
     inset: 0;
     z-index: 1;
     background:
-      linear-gradient(180deg, rgba(10, 30, 29, 0.04) 0%, rgba(10, 30, 29, 0.28) 100%),
-      linear-gradient(132deg, rgba(13, 53, 52, 0.38) 0%, rgba(23, 96, 91, 0.12) 58%, transparent 100%);
+      linear-gradient(180deg, rgba(var(--shadow-ink-rgb), 0.04) 0%, rgba(var(--shadow-ink-rgb), 0.28) 100%),
+      linear-gradient(132deg, rgba(30, 27, 75, 0.42) 0%, rgba(67, 56, 202, 0.14) 58%, transparent 100%);
     pointer-events: none;
   }
 }

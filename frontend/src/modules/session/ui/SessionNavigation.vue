@@ -633,7 +633,7 @@ const handleDeleteProject = async (projectId) => {
     border-color: var(--border-surface-hover);
     background: var(--gray-0);
     color: var(--ink-2, var(--gray-700));
-    box-shadow: 0 4px 12px -8px rgba(15, 35, 34, 0.24);
+    box-shadow: 0 4px 12px -8px rgba(var(--shadow-ink-rgb), 0.24);
   }
 
   &:focus-visible {
@@ -672,11 +672,11 @@ const handleDeleteProject = async (projectId) => {
   padding: 0 11px;
   border: 1px solid transparent;
   border-radius: 8px;
-  background: var(--accent, var(--main-700));
+  background: var(--gradient-primary);
   box-shadow:
-    0 1px 2px rgba(10, 30, 29, 0.16),
-    0 10px 20px -10px rgba(15, 84, 83, 0.55);
-  color: var(--on-accent, #ffffff);
+    0 1px 2px rgba(var(--shadow-ink-rgb), 0.16),
+    0 10px 20px -10px rgba(var(--accent-rgb), 0.55);
+  color: var(--color-on-primary, #ffffff);
   text-decoration: none;
   transition:
     background-color 0.18s ease,
@@ -698,20 +698,20 @@ const handleDeleteProject = async (projectId) => {
   }
   &:hover {
     border-color: transparent;
-    background: var(--accent-strong, var(--main-800));
-    color: var(--on-accent, #ffffff);
+    background: var(--gradient-primary-hover);
+    color: var(--color-on-primary, #ffffff);
     box-shadow:
-      0 2px 4px rgba(10, 30, 29, 0.16),
-      0 14px 24px -10px rgba(15, 84, 83, 0.6);
+      0 2px 4px rgba(var(--shadow-ink-rgb), 0.16),
+      0 14px 24px -10px rgba(var(--accent-rgb), 0.6);
     transform: translateY(-1px);
   }
   &.active {
     border-color: transparent;
-    background: var(--accent, var(--main-700));
+    background: var(--gradient-primary);
     box-shadow:
-      0 1px 2px rgba(10, 30, 29, 0.16),
-      0 10px 20px -10px rgba(15, 84, 83, 0.55);
-    color: var(--on-accent, #ffffff);
+      0 1px 2px rgba(var(--shadow-ink-rgb), 0.16),
+      0 10px 20px -10px rgba(var(--accent-rgb), 0.55);
+    color: var(--color-on-primary, #ffffff);
     font-weight: 650;
   }
   &:focus-visible {

@@ -2053,7 +2053,7 @@ import FallbackAvatar from '@/shared/ui/FallbackAvatar.vue'
 .panel-action-btn.auto-refresh-btn.ant-btn-primary {
   background-color: var(--main-color);
   border-color: var(--main-color);
-  color: var(--gray-0);
+  color: var(--color-on-primary);
 }
 
 .panel-action-btn:hover {

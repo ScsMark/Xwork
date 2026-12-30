@@ -12,6 +12,96 @@ export const FONT_SCALES = [
 ]
 const fontScaleValues = FONT_SCALES.map((item) => item.value)
 
+/** 内置配色皮肤：classic 沿用基础样式，其余四套使用超低饱和极简皮肤。 */
+function cssColorToRgbChannels(color) {
+  if (!color) return ''
+  if (color.startsWith('#')) {
+    let hex = color.slice(1)
+    if (hex.length === 3) hex = hex.split('').map((c) => c + c).join('')
+    if (hex.length < 6) return ''
+    const n = parseInt(hex.slice(0, 6), 16)
+    return `${(n >> 16) & 255}, ${(n >> 8) & 255}, ${n & 255}`
+  }
+  const m = color.match(/rgba?\(\s*([\d.]+)[,\s]+([\d.]+)[,\s]+([\d.]+)/)
+  return m ? `${Number(m[1])}, ${Number(m[2])}, ${Number(m[3])}` : ''
+}
+
+export const PALETTES = [
+  {
+    value: 'ceramic',
+    label: '素白陶瓷',
+    hint: '纯粹黑白灰 · 极简耐看',
+    swatches: ['#fafaf9', '#ffffff', '#f1f1ef', '#2b2d30']
+  },
+  {
+    value: 'mist-blue',
+    label: '冷雾烟蓝',
+    hint: '一丝冰蓝气 · 清爽商务',
+    swatches: ['#f7f9fb', '#ffffff', '#edf3f8', '#355b7e']
+  },
+  {
+    value: 'celadon',
+    label: '薄雾青瓷',
+    hint: '极淡灰绿 · 呼应品牌',
+    swatches: ['#f7f9f8', '#ffffff', '#eef4f1', '#34614f']
+  },
+  {
+    value: 'oat',
+    label: '燕麦奶白',
+    hint: '温润暖米 · 纸感柔和',
+    swatches: ['#faf9f6', '#ffffff', '#f2efe9', '#473b30']
+  },
+  {
+    value: 'classic',
+    label: '经典青绿',
+    hint: '原平台青绿主题',
+    swatches: ['#e9eeed', '#ffffff', '#dcebe8', '#176c6b']
+  }
+]
+const paletteValues = PALETTES.map((item) => item.value)
+
+function readNumber(key, fallback, min, max) {
+  const stored = localStorage.getItem(key)
+  if (stored === null || stored === '') return fallback
+  const raw = Number(stored)
+  if (!Number.isFinite(raw)) return fallback
+  return Math.min(max, Math.max(min, raw))
+}
+
+/** 压缩本地上传背景图至最长边 1920px 的 JPEG，便于存入浏览器本地缓存。 */
+export async function compressBackgroundImage(file) {
+  if (!file || !file.type.startsWith('image/')) {
+    throw new Error('请选择 JPG、PNG、WebP 等图片文件')
+  }
+  if (file.size > 25 * 1024 * 1024) {
+    throw new Error('图片不能超过 25MB，请换一张较小的图片')
+  }
+  const objectUrl = URL.createObjectURL(file)
+  try {
+    const img = await new Promise((resolve, reject) => {
+      const el = new Image()
+      el.onload = () => resolve(el)
+      el.onerror = () => reject(new Error('图片读取失败，请换一张图片重试'))
+      el.src = objectUrl
+    })
+    const maxSide = 1920
+    const scale = Math.min(1, maxSide / Math.max(img.naturalWidth || 1, img.naturalHeight || 1))
+    const width = Math.max(1, Math.round((img.naturalWidth || 1) * scale))
+    const height = Math.max(1, Math.round((img.naturalHeight || 1) * scale))
+    const canvas = document.createElement('canvas')
+    canvas.width = width
+    canvas.height = height
+    const ctx = canvas.getContext('2d')
+    if (!ctx) throw new Error('当前浏览器不支持图片处理')
+    ctx.fillStyle = '#ffffff'
+    ctx.fillRect(0, 0, width, height)
+    ctx.drawImage(img, 0, 0, width, height)
+    return canvas.toDataURL('image/jpeg', 0.82)
+  } finally {
+    URL.revokeObjectURL(objectUrl)
+  }
+}
+
 export const useThemeStore = defineStore('theme', () => {
   const modes = ['light', 'dark', 'auto']
   const savedMode = localStorage.getItem('theme')
@@ -60,7 +150,7 @@ export const useThemeStore = defineStore('theme', () => {
         fontSize: 14,
         fontWeightStrong: 600,
         colorPrimary: css('--main-color'),
-        colorLink: css('--main-color'),
+        colorLink: css('--main-700'),
         colorLinkHover: css('--main-600'),
         colorLinkActive: css('--main-800'),
         colorSuccess: css('--color-success-500'),
@@ -102,7 +192,7 @@ export const useThemeStore = defineStore('theme', () => {
           colorError: css('--color-error-700'),
           colorErrorHover: css('--color-error-700'),
           colorErrorActive: css('--color-error-900'),
-          primaryShadow: '0 1px 2px rgba(10, 30, 29, 0.16), 0 10px 20px -10px rgba(15, 84, 83, 0.55)'
+          primaryShadow: '0 1px 2px rgba(var(--shadow-ink-rgb), 0.16), 0 10px 20px -10px rgba(var(--accent-rgb), 0.55)'
         },
         Input: {
           activeBorderColor: css('--main-500'),
@@ -124,7 +214,7 @@ export const useThemeStore = defineStore('theme', () => {
         },
         Tooltip: {
           colorBgDefault: css('--world-1'),
-          colorTextLightSolid: '#effaf7'
+          colorTextLightSolid: '#f4f5fb'
         },
         Tag: { borderRadiusSM: 999 },
         Table: {
@@ -187,12 +277,99 @@ export const useThemeStore = defineStore('theme', () => {
     }
   }
 
+  const savedPalette = localStorage.getItem('ui-palette')
+  const palette = ref(paletteValues.includes(savedPalette) ? savedPalette : 'ceramic')
+  const bgImage = ref(localStorage.getItem('ui-bg-image') || '')
+  const bgImageName = ref(localStorage.getItem('ui-bg-name') || '')
+  const bgEnabled = ref(localStorage.getItem('ui-bg-enabled') !== 'false')
+  const bgVisibility = ref(readNumber('ui-bg-visibility', 0.28, 0, 0.85))
+  const bgBlur = ref(readNumber('ui-bg-blur', 4, 0, 24))
+
+  /** 将皮肤选择同步到根节点属性；极简皮肤开启极简质感层。 */
+  function applyPaletteDom() {
+    if (typeof document === 'undefined') return
+    const root = document.documentElement
+    root.dataset.palette = palette.value
+    if (palette.value === 'classic') {
+      delete root.dataset.uiSkin
+    } else {
+      root.dataset.uiSkin = 'minimal'
+    }
+  }
+
+  /** 将背景图、遮罩浓度与模糊度同步为 CSS 变量；遮罩颜色取当前页面底色保证文字可读。 */
+  function applyCustomBackground() {
+    if (typeof document === 'undefined' || !document.body) return
+    const root = document.documentElement
+    const active = Boolean(bgImage.value && bgEnabled.value)
+    if (!active) {
+      delete root.dataset.customBg
+      return
+    }
+    root.dataset.customBg = '1'
+    const pageBg = getComputedStyle(root).getPropertyValue('--bg-page').trim()
+    const rgb = cssColorToRgbChannels(pageBg) || '250, 250, 249'
+    const veilAlpha = isDark.value ? 1 - bgVisibility.value * 0.9 : 1 - bgVisibility.value
+    root.style.setProperty('--custom-bg-image', `url("${bgImage.value}")`)
+    root.style.setProperty('--custom-bg-veil', `rgba(${rgb}, ${veilAlpha.toFixed(3)})`)
+    root.style.setProperty('--custom-bg-sider', `rgba(${rgb}, 0.78)`)
+    root.style.setProperty('--custom-bg-header-veil', `rgba(${rgb}, 0.86)`)
+    root.style.setProperty('--custom-bg-blur', `${bgBlur.value}px`)
+  }
+
+  function setPalette(value) {
+    palette.value = paletteValues.includes(value) ? value : 'ceramic'
+    localStorage.setItem('ui-palette', palette.value)
+  }
+
+  /** 设置自定义背景图；返回是否成功写入 localStorage。 */
+  function setBackgroundImage(dataUrl, name = '') {
+    bgImage.value = dataUrl
+    bgImageName.value = name || '自定义背景'
+    bgEnabled.value = true
+    localStorage.setItem('ui-bg-enabled', 'true')
+    localStorage.setItem('ui-bg-name', bgImageName.value)
+    try {
+      localStorage.setItem('ui-bg-image', dataUrl)
+      return true
+    } catch {
+      return false
+    }
+  }
+
+  function clearBackgroundImage() {
+    bgImage.value = ''
+    bgImageName.value = ''
+    localStorage.removeItem('ui-bg-image')
+    localStorage.removeItem('ui-bg-name')
+  }
+
+  function setBgEnabled(value) {
+    bgEnabled.value = Boolean(value)
+    localStorage.setItem('ui-bg-enabled', String(bgEnabled.value))
+  }
+
+  function setBgVisibility(value) {
+    bgVisibility.value = Math.min(0.85, Math.max(0, Number(value) || 0))
+    localStorage.setItem('ui-bg-visibility', String(bgVisibility.value))
+  }
+
+  function setBgBlur(value) {
+    bgBlur.value = Math.min(24, Math.max(0, Number(value) || 0))
+    localStorage.setItem('ui-bg-blur', String(bgBlur.value))
+  }
+
   updateDocumentTheme()
+  applyPaletteDom()
+  applyCustomBackground()
   const currentTheme = ref(createTheme())
-  watch(isDark, () => {
+  watch([isDark, palette], () => {
     updateDocumentTheme()
+    applyPaletteDom()
+    applyCustomBackground()
     currentTheme.value = createTheme()
   }, { flush: 'sync' })
+  watch([bgImage, bgEnabled, bgVisibility, bgBlur], applyCustomBackground, { flush: 'sync' })
 
   /** 按浅色、深色、自动轮换用户选择。 */
   function toggleTheme() {
@@ -227,6 +404,19 @@ export const useThemeStore = defineStore('theme', () => {
     fontScaleOption,
     fontZoom,
     fontScaleOptions: FONT_SCALES,
-    setFontScale
+    setFontScale,
+    palette,
+    palettes: PALETTES,
+    setPalette,
+    bgImage,
+    bgImageName,
+    bgEnabled,
+    bgVisibility,
+    bgBlur,
+    setBackgroundImage,
+    clearBackgroundImage,
+    setBgEnabled,
+    setBgVisibility,
+    setBgBlur
   }
 })

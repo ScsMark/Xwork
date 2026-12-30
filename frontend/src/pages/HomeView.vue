@@ -193,8 +193,8 @@ onMounted(loadData)
   overflow: clip;
   color: var(--ink-2, var(--gray-900));
   background:
-    radial-gradient(circle at 12% -8%, rgba(23, 108, 107, 0.08), transparent 34%),
-    radial-gradient(ellipse 42% 38% at 94% 96%, rgba(196, 99, 63, 0.055), transparent 70%),
+    radial-gradient(circle at 12% -8%, rgba(var(--accent-rgb), 0.08), transparent 34%),
+    radial-gradient(ellipse 42% 38% at 94% 96%, rgba(200, 90, 42, 0.06), transparent 70%),
     linear-gradient(180deg, var(--page-top) 0%, var(--page-mid) 46%, var(--page-bottom) 100%);
 }
 .home-container::before {
@@ -269,8 +269,8 @@ button:focus-visible {
   flex-shrink: 0;
   border-radius: 8px;
   box-shadow:
-    0 1px 2px rgba(10, 30, 29, 0.2),
-    0 8px 16px -8px rgba(15, 84, 83, 0.55);
+    0 1px 2px rgba(var(--shadow-ink-rgb), 0.2),
+    0 8px 16px -8px rgba(var(--accent-rgb), 0.55);
 }
 .brand > span {
   font-weight: inherit;
@@ -309,7 +309,7 @@ button:focus-visible {
   background: var(--surface-glass-strong);
   border-color: var(--border-surface-hover);
   color: var(--accent, var(--main-700));
-  box-shadow: 0 4px 12px -8px rgba(15, 35, 34, 0.28);
+  box-shadow: 0 4px 12px -8px rgba(var(--shadow-ink-rgb), 0.28);
   transform: translateY(-1px);
 }
 .home-main {
@@ -337,8 +337,8 @@ button:focus-visible {
   border-radius: 50%;
   background: radial-gradient(
     ellipse at center,
-    rgba(23, 108, 107, 0.13) 0%,
-    rgba(23, 108, 107, 0.04) 44%,
+    rgba(var(--accent-rgb), 0.13) 0%,
+    rgba(var(--accent-rgb), 0.04) 44%,
     transparent 72%
   );
   filter: blur(28px);
@@ -478,8 +478,8 @@ button.primary-button {
   color: #ffffff;
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.16),
-    0 1px 2px rgba(10, 30, 29, 0.16),
-    0 10px 20px -10px rgba(15, 84, 83, 0.55);
+    0 1px 2px rgba(var(--shadow-ink-rgb), 0.16),
+    0 10px 20px -10px rgba(var(--accent-rgb), 0.55);
 }
 button.header-chat:hover,
 button.primary-button:hover {
@@ -488,8 +488,8 @@ button.primary-button:hover {
   color: #ffffff;
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.2),
-    0 2px 4px rgba(10, 30, 29, 0.16),
-    0 14px 24px -10px rgba(15, 84, 83, 0.6);
+    0 2px 4px rgba(var(--shadow-ink-rgb), 0.16),
+    0 14px 24px -10px rgba(var(--accent-rgb), 0.6);
   transform: translateY(-1px);
 }
 button.header-chat:active,
@@ -542,7 +542,7 @@ button.primary-button:active {
     border-color: color-mix(in srgb, var(--accent, var(--main-500)) 34%, var(--border-surface));
     background: var(--surface-glass-strong);
     color: var(--accent-strong, var(--main-700));
-    box-shadow: 0 6px 16px -10px rgba(15, 35, 34, 0.3);
+    box-shadow: 0 6px 16px -10px rgba(var(--shadow-ink-rgb), 0.3);
     transform: translateY(-1px);
   }
 }
